@@ -392,6 +392,43 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .cta:disabled{opacity:.6}
 .hint{text-align:center;color:var(--muted);font-size:12.5px;margin-top:10px}
 
+/* ---------- Loyiha ishi (2026-11-30, egasi: hozircha faqat admin uchun, demo rejim) ---------- */
+#loyiha .lx-group{font-size:13px;font-weight:600;color:var(--muted);margin:22px 2px 8px}
+#loyiha .lx-in{display:block;width:100%;padding:13px 14px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:16px;outline:none}
+#loyiha .lx-in:focus{border-color:var(--violet)}
+#loyiha .lx-in::placeholder{color:var(--muted);opacity:.8}
+#loyiha textarea.lx-in{min-height:104px;resize:vertical;line-height:1.45}
+#loyiha select.lx-in{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+#loyiha .lx-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#loyiha .lx-file{display:flex;align-items:center;gap:12px;margin-top:10px;padding:13px 14px;border-radius:var(--r-md);border:1.5px dashed rgba(139,92,246,.55);background:var(--surface);cursor:pointer}
+#loyiha .lx-file input{display:none}
+#loyiha .lx-file .fi{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--chip);color:var(--chip-text);font-size:18px}
+#loyiha .lx-file b{display:block;font-size:14px}#loyiha .lx-file i{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+#loyiha .lx-fname{font-size:12.5px;color:#22C55E;margin:6px 2px 0;font-weight:600}
+#loyiha .lx-chips{display:flex;flex-wrap:wrap;gap:8px}
+#loyiha .lx-chips button{padding:10px 14px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:600}
+#loyiha .lx-chips button[aria-pressed="true"]{border-color:var(--violet);background:var(--chip);color:var(--chip-text)}
+#loyiha .rng{margin-top:52px;height:40px}
+#loyiha .lx-tog{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--surface);text-align:left;font-weight:600;font-size:14.5px}
+#loyiha .lx-tog+.lx-tog{margin-top:8px}
+#loyiha .lx-tog .ck{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800}
+#loyiha .lx-tog[aria-pressed="true"] .ck{background:linear-gradient(135deg,var(--blue),var(--violet));border-color:transparent}
+#loyiha .lx-tog[aria-pressed="true"] .ck::after{content:"✓"}
+#loyiha .lx-stack{display:grid;gap:8px}
+#loyiha .lx-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;margin-top:10px}
+#loyiha .lx-card small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
+#loyiha .lx-card ul{margin:0;padding-left:20px}#loyiha .lx-card li{margin:3px 0}
+#loyiha .lx-sec{display:flex;gap:10px;align-items:flex-start}
+#loyiha .lx-sec .n{flex:none;width:30px;height:30px;margin-top:8px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--violet))}
+#loyiha .lx-sec>div{flex:1;min-width:0}
+#loyiha .lx-hint{font-size:13px;color:var(--muted);margin:6px 2px 0;line-height:1.45}
+#loyiha .lx-assume{margin-top:12px;padding:11px 13px;border-radius:var(--r-sm);background:var(--chip);color:var(--chip-text);font-size:13px;line-height:1.45}
+#loyiha .lx-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,var(--bg) 62%,transparent)}
+#loyiha .lx-bar>div{max-width:448px;margin:0 auto;display:grid;gap:8px}
+#loyiha .lx-bar .cta{margin-top:0}
+#loyiha .lx-ghost{width:100%;padding:13px;border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--surface);font-weight:600;font-size:15px}
+#loyiha{padding-bottom:140px}
+
 /* ---------- Files / Profile ---------- */
 .page-title{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
 .page-sub{color:var(--muted);margin-bottom:18px}
@@ -1061,6 +1098,54 @@ body.tg-nopay .site-card{display:block}
     </div>
   </section>
 
+  <!-- LOYIHA ISHI (2026-11-30, faqat admin, demo) -->
+  <section class="screen" id="loyiha">
+    <button class="back" onclick="show('home')" data-i18n="back"></button>
+    <div id="lx1">
+      <div class="form-head"><div class="tool-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H18"/><path d="M8 7h6M8 11h6"/></svg></div><div><h1>Loyiha ishi</h1></div></div>
+      <div class="lx-group" style="margin-top:6px">Ustozning topshirig’i</div>
+      <textarea class="lx-in" id="lxTask" placeholder="Ustoz bergan topshiriq matnini yozing yoki rasmini yuklang. Masalan: ‘Amir Temur davlati haqida 10 betlik loyiha, rasmlar bilan’"></textarea>
+      <label class="lx-file"><span class="fi">📎</span><span><b>Topshiriq rasmini yuklash</b><i>JPG, PNG yoki PDF (ixtiyoriy)</i></span><input type="file" id="lxImg" accept="image/*,.pdf"></label>
+      <div class="lx-fname" id="lxImgName"></div>
+      <div class="lx-group"><label for="lxTopic">Mavzu</label></div>
+      <input class="lx-in" id="lxTopic" placeholder="Masalan: Fotosintez" autocomplete="off">
+      <div class="lx-two">
+        <div><div class="lx-group"><label for="lxGrade">Sinf / kurs</label></div><select class="lx-in" id="lxGrade"></select></div>
+        <div><div class="lx-group"><label for="lxSubj">Fan</label></div><input class="lx-in" id="lxSubj" list="lxSubjs" placeholder="Tanlang yoki yozing" autocomplete="off">
+          <datalist id="lxSubjs"><option>Biologiya<option>Tarix<option>Geografiya<option>Fizika<option>Kimyo<option>Ona tili<option>Adabiyot<option>Informatika<option>Ingliz tili<option>Matematika</datalist></div>
+      </div>
+      <div class="lx-group">Til</div>
+      <div class="lx-chips" data-lx="lang"><button type="button" aria-pressed="true">O’zbek</button><button type="button" aria-pressed="false">Yangi lotin</button><button type="button" aria-pressed="false">Qoraqalpoq</button><button type="button" aria-pressed="false">Rus</button><button type="button" aria-pressed="false">Ingliz</button></div>
+      <div class="lx-group">Hajmi</div>
+      <div class="rng">
+        <div class="rng-track"><div class="rng-fill" id="lxFill"></div></div>
+        <div id="lxTicks"></div>
+        <input autocomplete="off" type="range" id="lxRng" min="5" max="20" step="1" value="10" oninput="LX.setPages(+this.value)" aria-label="bet">
+        <div class="rng-bub" id="lxBub"></div>
+      </div>
+      <div class="lx-group">Qo’shimcha</div>
+      <button type="button" class="lx-tog" data-x="slides" aria-pressed="true"><span class="ck"></span>Taqdimot (slayd)</button>
+      <button type="button" class="lx-tog" data-x="defense" aria-pressed="true"><span class="ck"></span>Himoya savollari</button>
+      <div class="lx-group">Muqova (ixtiyoriy)</div>
+      <div class="lx-stack">
+        <input class="lx-in" id="lxSchool" placeholder="Maktab / muassasa" autocomplete="off">
+        <div class="lx-two"><input class="lx-in" id="lxPupil" placeholder="Ism, familiya" autocomplete="off"><input class="lx-in" id="lxTeacher" placeholder="Ustoz" autocomplete="off"></div>
+      </div>
+    </div>
+    <div id="lx2" hidden>
+      <div class="form-head"><div class="tool-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H18"/><path d="M8 7h6M8 11h6"/></svg></div><div><h1>Reja</h1></div></div>
+      <div class="lx-hint">Reja yoqmasa, o’zgartiring. Tasdiqlagandan keyin to’liq ish yoziladi.</div>
+      <div class="lx-card"><small>Ustoz talablari</small><ul id="lxReqs"></ul></div>
+      <div class="lx-card"><small>Sarlavha</small><input class="lx-in" id="lxTitle" autocomplete="off"></div>
+      <div id="lxPlan"></div>
+      <div class="lx-assume" id="lxAssume" hidden></div>
+    </div>
+    <div class="lx-bar"><div>
+      <button type="button" class="lx-ghost" id="lxBack" hidden onclick="LX.screen(1)">Orqaga</button>
+      <button type="button" class="cta" id="lxGo" onclick="LX.go()">Reja yaratish</button>
+    </div></div>
+  </section>
+
   <!-- FILES -->
   <section class="screen" id="files">
     <div class="page-title" data-i18n="filesTitle"></div>
@@ -1519,13 +1604,92 @@ function syncDesk(){
   if(c) c.classList.toggle('dk-hide',!(isAdmin()||SRV.quiz_cross===true));
 }
 window.addEventListener('resize',()=>{clearTimeout(window._dkT);window._dkT=setTimeout(syncDesk,120)});
+/* ---------- Loyiha ishi (2026-11-30, egasi: «men uchun och» — faqat admin; server ulanmaguncha demo) ---------- */
+const LX=(()=>{
+  const API_URL='';                               // server ulanganda: reja va yozish shu manzilga
+  const q=s=>document.querySelector('#loyiha '+s);
+  let pages=10, current=null, inited=false;
+  const PMIN=5, PMAX=20, PMARKS=[5,10,15,20];
+  function init(){
+    if(inited) return; inited=true;
+    $('lxGrade').innerHTML='<option value="">Tanlang</option>'+Array.from({length:11},(_,i)=>`<option>${i+1}-sinf</option>`).join('')+
+      ['Kollej 1-kurs','Kollej 2-kurs','Kollej 3-kurs','Universitet'].map(x=>`<option>${x}</option>`).join('');
+    document.querySelectorAll('#loyiha [data-lx]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button'); if(!b) return;
+      g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+    document.querySelectorAll('#loyiha .lx-tog').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+    $('lxImg').onchange=e=>$('lxImgName').textContent=e.target.files[0]?'✓ '+e.target.files[0].name:'';
+    setPages(pages);
+  }
+  function setPages(n){
+    pages=Math.max(PMIN,Math.min(PMAX,n));
+    const pct=v=>(v-PMIN)/(PMAX-PMIN)*100;
+    $('lxRng').value=pages; $('lxFill').style.width=pct(pages)+'%';
+    $('lxBub').style.left=pct(pages)+'%'; $('lxBub').textContent=pages+' bet';
+    $('lxTicks').innerHTML=PMARKS.map(m=>`<div class="rng-tick ${m<=pages?'on':''} ${m===pages?'cur':''}" style="left:${pct(m)}%"><b>${m}</b><i></i></div>`).join('');
+  }
+  const pick=k=>q(`[data-lx="${k}"] [aria-pressed="true"]`).textContent;
+  const has=k=>q(`.lx-tog[data-x="${k}"]`).getAttribute('aria-pressed')==='true';
+  function collect(){
+    return {topshiriq_matni:$('lxTask').value.trim(), mavzu:$('lxTopic').value.trim(), sinf:$('lxGrade').value, fan:$('lxSubj').value.trim(),
+      til:pick('lang'), hajm_bet:pages, slayd_soni:has('slides')?12:0, himoya:has('defense'),
+      muqova:{muassasa:$('lxSchool').value, ism:$('lxPupil').value, ustoz:$('lxTeacher').value},
+      rasm_nomi:$('lxImg').files[0]?$('lxImg').files[0].name:null};
+  }
+  async function call(bosqich,data){
+    if(!API_URL) return demo(bosqich,data);
+    const fd=new FormData(); fd.append('bosqich',bosqich); fd.append('data',JSON.stringify(data));
+    if($('lxImg').files[0]) fd.append('rasm',$('lxImg').files[0]);
+    if(tg) fd.append('initData',tg.initData);
+    const r=await fetch(API_URL,{method:'POST',body:fd}); if(!r.ok) throw new Error('Server xatosi'); return r.json();
+  }
+  function demo(b,d){
+    return new Promise(res=>setTimeout(()=>res({talablar:[d.hajm_bet+' bet','Rasmlar bilan','Adabiyotlar ro’yxati'],
+      taxminlar:['Ustoz shrift o’lchamini aytmagan, 14 deb olindi.'], aniqlashtirish:null, sarlavha:d.mavzu||'Loyiha ishi',
+      reja:[{nom:'Kirish',qisqa:'Mavzuning ahamiyati va maqsad',taxminiy_bet:1},{nom:'Asosiy tushunchalar',qisqa:'Asosiy atamalar va ta’riflar',taxminiy_bet:3},
+            {nom:'Jarayon va misollar',qisqa:'Qanday kechishi, hayotiy misollar',taxminiy_bet:4},{nom:'Xulosa',qisqa:'Asosiy natijalar',taxminiy_bet:1}]}),900));
+  }
+  function screen(n){
+    $('lx1').hidden=n!==1; $('lx2').hidden=n!==2; $('lxBack').hidden=n!==2;
+    $('lxGo').textContent=n===1?'Reja yaratish':'Tasdiqlash va yaratish'; window.scrollTo(0,0);
+  }
+  async function makePlan(){
+    const d=collect();
+    if(!d.mavzu&&!d.topshiriq_matni){toast('✍️','Mavzu yoki topshiriqni yozing'); return}
+    const go=$('lxGo'); go.textContent='Reja tuzilmoqda...'; go.disabled=true;
+    try{
+      current=await call('reja',d);
+      $('lxReqs').innerHTML=current.talablar.map(t=>`<li>${esc(t)}</li>`).join('');
+      $('lxTitle').value=current.sarlavha;
+      $('lxPlan').innerHTML=current.reja.map((p,i)=>`<div class="lx-card lx-sec"><span class="n">${i+1}</span><div><small>${i+1}-bo’lim</small><input class="lx-in" data-i="${i}" value="${esc(p.nom)}"><div class="lx-hint">${esc(p.qisqa)} · ~${esc(p.taxminiy_bet)} bet</div></div></div>`).join('');
+      const a=$('lxAssume'); a.hidden=!current.taxminlar.length; a.textContent=current.taxminlar.length?'Taxminlar: '+current.taxminlar.join('; '):'';
+      screen(2);
+    }catch(e){toast('⚠️','Xatolik: '+e.message); go.textContent='Reja yaratish'}
+    go.disabled=false;
+  }
+  async function createAll(){
+    const d=collect();
+    d.tasdiqlangan_reja={sarlavha:$('lxTitle').value, bolimlar:[...document.querySelectorAll('#lxPlan input')].map((x,i)=>({nom:x.value,qisqa:current.reja[i].qisqa}))};
+    const go=$('lxGo'); go.textContent='Ish yozilmoqda...'; go.disabled=true;
+    try{
+      await call('yozish',d);
+      if(!API_URL) toast('ℹ️','Demo rejim: server ulangandan keyin ish shu yerda yaratiladi.');
+      else if(tg) tg.close();
+    }catch(e){toast('⚠️','Xatolik: '+e.message)}
+    go.textContent='Tasdiqlash va yaratish'; go.disabled=false;
+  }
+  return {open(){init(); screen(1); show('loyiha')}, go(){ $('lx2').hidden?makePlan():createAll() }, screen, setPages};
+})();
+function loyihaCard(){                           // faqat admin (egasi) ko'radi
+  if(!isAdmin()) return '';
+  return `<button class="tool" onclick="LX.open()"><span class="tool-ic green">${IC.ish}</span><span><h2>Loyiha ishi</h2></span><span class="go">${IC.arrow}</span><span class="tbadge">SINOV</span></button>`;
+}
 function renderHome(){
   $('hello').innerHTML=esc(t('hello'))+(userName?', <span class="nm">'+esc(userName)+'!</span>':'!');
   $('hsStudent').setAttribute('aria-pressed',role==='student');
   $('hsTeacher').setAttribute('aria-pressed',role==='teacher');
   let h='<div class="tools">';
   if(role==='student'){
-    h+=tool('prez','prez',t('prez'),t('prezDesc'))+(ISH_LIVE||UNL?`<button class="tool" onclick="IX.open()"><span class="tool-ic blue">${IC.ish}</span><span><h2>${t('ish')}</h2><p>${t('ishDesc')}</p></span><span class="go">${IC.arrow}</span></button>${isQuiz()?quizCard():''}</div>`:`<button class="tool" onclick="ishSoon()"><span class="tool-ic blue">${IC.ish}</span><span><h2>${t('ish')}</h2><p>${t('ishDesc')}</p></span><span class="soon">${t('soonTag')}</span></button></div>`);
+    h+=tool('prez','prez',t('prez'),t('prezDesc'))+loyihaCard()+(ISH_LIVE||UNL?`<button class="tool" onclick="IX.open()"><span class="tool-ic blue">${IC.ish}</span><span><h2>${t('ish')}</h2><p>${t('ishDesc')}</p></span><span class="go">${IC.arrow}</span></button>${isQuiz()?quizCard():''}</div>`:`<button class="tool" onclick="ishSoon()"><span class="tool-ic blue">${IC.ish}</span><span><h2>${t('ish')}</h2><p>${t('ishDesc')}</p></span><span class="soon">${t('soonTag')}</span></button></div>`);
     const more=isQuiz()?crossRow():row('quiz',t('testS'),t('testSDesc'));
     if(more) h+=`<div class="sec-title">${t('more')}</div><div class="list">${more}</div>`;
   }else{
@@ -2490,8 +2654,8 @@ function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
   const sub=['topup','invite','paywait','payok'].includes(id);
   if(id!=='paywait') stopPoll();
-  ['home','files','profile'].forEach(n=>$('nav-'+n).classList.toggle('on',n===id||((id==='form'||id==='ish')&&n==='home')||(sub&&n==='profile')));
-  document.querySelector('nav').style.display=(id==='form'||id==='ish'||id==='qz'||sub)?'none':'';
+  ['home','files','profile'].forEach(n=>$('nav-'+n).classList.toggle('on',n===id||((id==='form'||id==='ish'||id==='loyiha')&&n==='home')||(sub&&n==='profile')));
+  document.querySelector('nav').style.display=(id==='form'||id==='ish'||id==='qz'||id==='loyiha'||sub)?'none':'';
   document.querySelector('header').style.display=['topup','paywait','payok','qz'].includes(id)?'none':'';   // to'lov oynalarida tepa qism kerak emas
   window.scrollTo(0,0);
 }
