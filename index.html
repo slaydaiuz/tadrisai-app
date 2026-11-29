@@ -372,6 +372,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .prow2 input{flex:1;padding:12px 13px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:15px;outline:none}
 .prow2 input:focus{border-color:var(--violet)}
 .pl-note{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.4}
+.about-in{display:block;width:100%;box-sizing:border-box;padding:12px 13px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:15px;outline:none;resize:vertical;min-height:84px}
+.about-in:focus{border-color:var(--violet)}
 .dhint{font-size:12.5px;color:var(--muted);margin:10px 2px 0;line-height:1.45}
 .opt-toggle{width:100%;display:flex;align-items:center;gap:12px;margin-top:22px;padding:13px 14px;border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--surface);text-align:left;color:var(--text)}
 .opt-toggle .ck{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:#fff;transition:all .2s}
@@ -898,6 +900,19 @@ body.tg-nopay .site-card{display:block}
       </div>
       <div class="dhint" id="dHint"></div>
     </div>
+    <div class="plan" id="srcBox">
+      <div class="group" data-i18n="srcTitle"></div>
+      <div class="seg2">
+        <button type="button" data-src="ai" onclick="setSrc('ai')"><span class="e">🤖</span><b data-i18n="srcAi"></b><span data-i18n="srcAiD"></span></button>
+        <button type="button" data-src="web" onclick="setSrc('web')"><span class="e">🌐</span><b data-i18n="srcWeb"></b><span data-i18n="srcWebD"></span></button>
+      </div>
+      <div class="dhint" id="sHint"></div>
+      <div class="planown" id="srcOwn">
+        <div class="pl-lbl" data-i18n="srcAboutLbl"></div>
+        <textarea autocomplete="off" id="fAbout" class="about-in" rows="3" maxlength="1500"></textarea>
+        <div class="pl-note" data-i18n="srcAboutNote"></div>
+      </div>
+    </div>
     <button type="button" class="opt-toggle" id="optToggle" onclick="toggleOpt()">
       <span class="ck" id="optCk"></span>
       <span class="tx"><b data-i18n="optGroup"></b><i id="optSub"></i></span>
@@ -1361,11 +1376,59 @@ const PWT={
   goTitle:"tadris.ai opens in your browser",goSub:"The site opens in Chrome or Safari and signs you in automatically. Same balance and files.",goBtn:"🌐 Open in browser",goLater:"Later",goRow:"🌐 Open the site in a browser",wlAcc:"You'll be signed in with the account currently open in Telegram. Need another one? Switch accounts in Telegram first.",
   goSiteShort:"Go to site",siteCardT:"Payments and all other actions are done on the tadris.ai website",siteCardBtn:"🌐 Go to the site",lowBalSite:"💳 Your balance isn't enough for this order. Top up on the tadris.ai website.",goTitleTop:"Top up on the website",goSubTop:"The site opens in your browser and signs you in automatically. After topping up, come back here and continue your order.",goBtnTop:"🌐 Top up on the site",closedTitle:"TadrisAI now lives at tadris.ai",qzSiteBtn:"🌐 Create slides and tests on the website",wSwap:"Another account was signed in on this browser — it has been signed out. Sign in with your Telegram account.",closedSub:"All services, your balance and files are on the website. Tap the button — the site opens in your browser and signs you in automatically."}};
 Object.assign(T.uz,PWT.uz); Object.assign(T.ru,PWT.ru); Object.assign(T.en,PWT.en); Object.assign(T.uzn,UZN.deep(PWT.uz));
+/* 2026-11-29: «Ma'lumot manbasi» (prezentatsiya) */
+const SRCT={
+ uz:{srcTitle:"Ma'lumot manbasi",srcAi:"AI o'zi yozsin",srcAiD:"O'z bilimidan",srcWeb:"Internetdan",srcWebD:"Vikipediya + izohingiz",
+  srcAiHint:"💡 AI mavzuni o'z bilimidan yozadi. Ko'p mavzular uchun shu yetarli.",
+  srcWebHint:"💡 AI mavzu bo'yicha Vikipediyadan (o'zbek, rus, ingliz) ma'lumot topadi: sana, ism va raqamlarni shundan oladi, tayyor slaydlarni manba bilan qayta tekshiradi. Tarix, adabiyot va aniq voqealar uchun qulay.",
+  srcAboutLbl:"Mavzu haqida batafsil (ixtiyoriy)",srcAboutPh:"Masalan: 1365-yilgi Samarqand mudofaasi, sarbadorlar haqida. Mo'g'ullarga qarshi kurash va uning oqibatlariga e'tibor bering.",
+  srcAboutNote:"✍️ Yozganingiz asosiy manba bo'ladi: AI mavzuni shunga qarab tushunadi."},
+ ru:{srcTitle:"Источник информации",srcAi:"ИИ пишет сам",srcAiD:"Из своих знаний",srcWeb:"Из интернета",srcWebD:"Википедия + ваше описание",
+  srcAiHint:"💡 ИИ пишет по теме из своих знаний. Для большинства тем этого достаточно.",
+  srcWebHint:"💡 ИИ найдёт материалы по теме в Википедии (узбекской, русской, английской), возьмёт оттуда даты, имена и цифры и сверит готовые слайды с источником. Удобно для истории, литературы и конкретных событий.",
+  srcAboutLbl:"Подробнее о теме (необязательно)",srcAboutPh:"Например: оборона Самарканда в 1365 году, сарбадары. Обратите внимание на борьбу с монголами и её последствия.",
+  srcAboutNote:"✍️ Ваше описание станет главным источником: ИИ поймёт тему по нему."},
+ en:{srcTitle:"Information source",srcAi:"AI writes on its own",srcAiD:"From its own knowledge",srcWeb:"Check online",srcWebD:"Wikipedia + your notes",
+  srcAiHint:"💡 The AI writes about the topic from its own knowledge. Enough for most topics.",
+  srcWebHint:"💡 The AI finds material on Wikipedia (Uzbek, Russian, English), takes dates, names and figures from it and checks the finished slides against the source. Good for history, literature and specific events.",
+  srcAboutLbl:"More about the topic (optional)",srcAboutPh:"E.g.: the defence of Samarkand in 1365, the Sarbadars. Focus on the struggle against the Mongols and its consequences.",
+  srcAboutNote:"✍️ What you write becomes the main source: the AI understands the topic from it."},
+ kaa:{srcTitle:"Maǵlıwmat deregi",srcAi:"AI ózi jazsın",srcAiD:"Óz biliminen",srcWeb:"Internetten",srcWebD:"Vikipediya + túsindirmeńiz",
+  srcAiHint:"💡 AI temanı óz biliminen jazadı. Kóp temalar ushın usı jetkilikli.",
+  srcWebHint:"💡 AI tema boyınsha Vikipediyadan (ózbek, orıs, inglis) maǵlıwmat tabadı: sána, at hám sanlardı sonnan aladı, tayın slaydlardı derek penen qayta tekseredi. Tariyx, ádebiyat hám anıq waqıyalar ushın qolaylı.",
+  srcAboutLbl:"Tema haqqında tolıq (qálewińizshe)",srcAboutPh:"Mısalı: 1365-jılǵı Samarqand qorǵanıwı, sarbadarlar haqqında. Mońǵollarǵa qarsı gúres hám onıń aqıbetlerine itibar beriń.",
+  srcAboutNote:"✍️ Jazǵanıńız tiykarǵı derek boladı: AI temanı sonı boyınsha túsinedi."},
+ kk:{srcTitle:"Ақпарат көзі",srcAi:"ЖИ өзі жазсын",srcAiD:"Өз білімінен",srcWeb:"Интернеттен",srcWebD:"Уикипедия + түсініктемеңіз",
+  srcAiHint:"💡 ЖИ тақырыпты өз білімінен жазады. Көп тақырыптар үшін осы жеткілікті.",
+  srcWebHint:"💡 ЖИ тақырып бойынша Уикипедиядан (өзбек, орыс, ағылшын) мәлімет табады: күн, есім және сандарды сол жерден алып, дайын слайдтарды дереккөзбен қайта тексереді. Тарих, әдебиет және нақты оқиғалар үшін ыңғайлы.",
+  srcAboutLbl:"Тақырып туралы толығырақ (міндетті емес)",srcAboutPh:"Мысалы: 1365 жылғы Самарқанд қорғанысы, сарбадарлар туралы. Моңғолдарға қарсы күреске және оның салдарына назар аударыңыз.",
+  srcAboutNote:"✍️ Жазғаныңыз негізгі дереккөз болады: ЖИ тақырыпты соған қарап түсінеді."},
+ ky:{srcTitle:"Маалымат булагы",srcAi:"ЖИ өзү жазсын",srcAiD:"Өз билиминен",srcWeb:"Интернеттен",srcWebD:"Википедия + түшүндүрмөңүз",
+  srcAiHint:"💡 ЖИ теманы өз билиминен жазат. Көп темалар үчүн ушул жетиштүү.",
+  srcWebHint:"💡 ЖИ тема боюнча Википедиядан (өзбек, орус, англис) маалымат табат: дата, ысым жана сандарды ошол жерден алып, даяр слайддарды булак менен кайра текшерет. Тарых, адабият жана так окуялар үчүн ыңгайлуу.",
+  srcAboutLbl:"Тема жөнүндө кененирээк (милдеттүү эмес)",srcAboutPh:"Мисалы: 1365-жылкы Самарканд коргонуусу, сарбадарлар жөнүндө. Моңголдорго каршы күрөшкө жана анын кесепеттерине көңүл буруңуз.",
+  srcAboutNote:"✍️ Жазганыңыз негизги булак болот: ЖИ теманы ошого карап түшүнөт."},
+ tg:{srcTitle:"Манбаи маълумот",srcAi:"СИ худаш нависад",srcAiD:"Аз дониши худ",srcWeb:"Аз интернет",srcWebD:"Википедия + тавзеҳи шумо",
+  srcAiHint:"💡 СИ мавзӯъро аз дониши худ менависад. Барои аксари мавзӯъҳо ҳамин кифоя аст.",
+  srcWebHint:"💡 СИ аз Википедия (ӯзбекӣ, русӣ, англисӣ) маълумот меёбад: сана, ном ва рақамҳоро аз он мегирад ва слайдҳои тайёрро бо манбаъ дубора месанҷад. Барои таърих, адабиёт ва воқеаҳои мушаххас қулай аст.",
+  srcAboutLbl:"Дар бораи мавзӯъ муфассал (ихтиёрӣ)",srcAboutPh:"Масалан: мудофиаи Самарқанд дар соли 1365, сарбадорон. Ба мубориза бар зидди муғулҳо ва оқибатҳои он диққат диҳед.",
+  srcAboutNote:"✍️ Навиштаи шумо манбаи асосӣ мешавад: СИ мавзӯъро аз рӯи он мефаҳмад."},
+ de:{srcTitle:"Informationsquelle",srcAi:"KI schreibt selbst",srcAiD:"Aus eigenem Wissen",srcWeb:"Online prüfen",srcWebD:"Wikipedia + Ihre Notizen",
+  srcAiHint:"💡 Die KI schreibt aus ihrem eigenen Wissen. Für die meisten Themen reicht das.",
+  srcWebHint:"💡 Die KI sucht Material in der Wikipedia (Usbekisch, Russisch, Englisch), übernimmt Daten, Namen und Zahlen daraus und prüft die fertigen Folien mit der Quelle. Gut für Geschichte, Literatur und konkrete Ereignisse.",
+  srcAboutLbl:"Mehr zum Thema (optional)",srcAboutPh:"Z. B.: die Verteidigung Samarkands 1365, die Sarbadaren. Achten Sie auf den Kampf gegen die Mongolen und seine Folgen.",
+  srcAboutNote:"✍️ Ihr Text wird zur Hauptquelle: Die KI versteht das Thema danach."},
+ fr:{srcTitle:"Source d'information",srcAi:"L'IA écrit seule",srcAiD:"Avec ses connaissances",srcWeb:"Vérifier en ligne",srcWebD:"Wikipédia + vos notes",
+  srcAiHint:"💡 L'IA écrit à partir de ses propres connaissances. Suffisant pour la plupart des sujets.",
+  srcWebHint:"💡 L'IA cherche des informations sur Wikipédia (ouzbek, russe, anglais), en tire les dates, noms et chiffres et vérifie les diapositives finies avec la source. Idéal pour l'histoire, la littérature et des événements précis.",
+  srcAboutLbl:"Plus de détails sur le sujet (facultatif)",srcAboutPh:"Par ex. : la défense de Samarcande en 1365, les Sarbadars. Insistez sur la lutte contre les Mongols et ses conséquences.",
+  srcAboutNote:"✍️ Votre texte devient la source principale : l'IA comprend le sujet grâce à lui."}};
 const LANGS={uz:"O'zbekcha",kaa:"Qaraqalpaqsha",uzn:"Özbekça (yangi alifbo)",ru:"Русский",en:"English"};
 const LCODE=l=>l==='uzn'?'ÖZ':l==='kaa'?'QQ':l==='kk'?'KZ':l==='ky'?'KG':l==='tg'?'TJ':l.toUpperCase();
 /* 2026-11-22: qozoq, qirg'iz, tojik (l3.js) — tarjima qilinmagan kalitlar ruschaga qaytadi */
 ['kk','ky','tg'].forEach(l=>{const x=window.L3&&L3[l]; T[l]=Object.assign({},T.ru,x&&x.T||{})});
 ['de','fr'].forEach(l=>{const x=window.L4&&L4[l]; T[l]=Object.assign({},T.en,x&&x.T||{})});   // 2026-11-27: nemis, fransuz (l4.js) — yo'q kalit inglizchaga qaytadi
+Object.keys(SRCT).forEach(l=>{if(T[l])Object.assign(T[l],SRCT[l])}); Object.assign(T.uzn,UZN.deep(SRCT.uz));
 
 /* ---------- State ---------- */
 /* ---------- Sayt (tadris.ai) rejimi: Telegram'dan tashqarida ochilganda — Telegram orqali kirish (2026-11-22, egasi) ---------- */
@@ -1783,6 +1846,15 @@ function setDens(v){
   $('dHint').textContent=t(dens==='short'?'densShortHint':'densFullHint');
   $('densBox').style.display=mode==='prez'?'block':'none';
 }
+let srcMode=store.get('srcMode')==='web'?'web':'ai';   // 2026-11-29: ma'lumot manbasi — AI o'zi / internetdan tekshirib (+ izoh)
+function setSrc(v){
+  srcMode=v==='web'?'web':'ai'; store.set('srcMode',srcMode);
+  document.querySelectorAll('[data-src]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===srcMode));
+  $('sHint').textContent=t(srcMode==='web'?'srcWebHint':'srcAiHint');
+  $('srcOwn').classList.toggle('open',srcMode==='web');
+  $('fAbout').placeholder=t('srcAboutPh');
+  $('srcBox').style.display=mode==='prez'?'block':'none';
+}
 let optOn=store.get('opt_on')==='1';      // belgi qo'yilmasa qo'shimcha maydonlar slaydga YOZILMAYDI
 function syncOptSub(){
   const L=layout(); const n=L.opt.filter(([id])=>id!=='city'&&$(id)&&$(id).value.trim()).length;
@@ -1977,7 +2049,7 @@ function renderForm(){
   [...$('reqFields').children,...$('optFields').children].forEach(c=>pool.appendChild(c));
   place(L.req,$('reqFields'),false); place(L.opt,$('optFields'),true);
   if(mode==='prez'){const sv=+store.get('size'); size=(sv>=SMIN&&sv<=SMAX)?sv:10; if(FREE>0&&img==='photo') size=6}   // sovg'a bor: 6 slayd bilan ochiladi
-  step(0); $('freeHint').classList.toggle('on',FREE>0); syncCity(); syncDocLang(); renderPlan(); setDens(dens); toggleOpt(optOn);
+  step(0); $('freeHint').classList.toggle('on',FREE>0); syncCity(); syncDocLang(); renderPlan(); setDens(dens); setSrc(srcMode); toggleOpt(optOn);
   $('cta').textContent=t(mode==='prez'?'ctaPrez':'ctaIsh'); syncDesign();
 }
 const SAVE=['fUni','fName','fGrp','fTea','fCity','fFak','fYon','fCls'];
@@ -2009,7 +2081,8 @@ function submitForm(){
   const data={mode,lang,doc_lang:mode==='prez'?docLang:lang,theme:(img==='art'&&pick==='own')?theme:'auto',img,as:who,role,topic:v('fMav'),size,subject:v('fFan'),
     university:v('fUni'),faculty:v('fFak'),direction:v('fYon'),grade:v('fCls'),group:v('fGrp'),
     student:who==='student'?v('fName'):'',teacher:who==='teacher'?v('fName'):v('fTea'),
-    city:(used.has('city')&&$('cityOn').checked)?$('fCity').value.trim():'', plan, extra:optOn, dens:mode==='prez'?dens:'full', ending:mode==='prez'?endUse():'none', end_tpl:endTpl};
+    city:(used.has('city')&&$('cityOn').checked)?$('fCity').value.trim():'', plan, extra:optOn, dens:mode==='prez'?dens:'full',
+    src:mode==='prez'&&srcMode==='web'?($('fAbout').value.trim()?'about':'ai'):'', about:mode==='prez'&&srcMode==='web'?$('fAbout').value.trim().slice(0,1500):'', ending:mode==='prez'?endUse():'none', end_tpl:endTpl};
   if(mode==='prez'&&img==='premium'&&!AI3D){   // 2026-11-24: to'lovdan oldin 3D modellar haqiqatda qidiriladi (faqat Sketchfab rejimida)
     const k=c3dKey(data);
     if(!C3D[k]){check3d(data); return}
