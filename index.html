@@ -379,6 +379,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .opt-toggle .ck{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:#fff;transition:all .2s}
 .opt-toggle.on .ck{background:linear-gradient(135deg,var(--blue),var(--violet));border-color:transparent}
 .opt-toggle.on .ck::after{content:"✓";font-weight:800}
+.uzn-toggle .uzn-sub{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.uzn-toggle .uzn-price{flex:none;color:#22C55E;font-size:14px;white-space:nowrap}
 .opt-toggle .tx{flex:1} .opt-toggle b{display:block;font-size:14px} .opt-toggle i{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
 .opt-toggle .chev{color:var(--muted);transition:transform .3s;font-size:16px}
 .opt-toggle.off-filled i{color:#F59E0B}
@@ -975,6 +977,11 @@ body.tg-nopay .site-card{display:block}
       </div>
       </div>
     </div>
+    <button type="button" class="opt-toggle uzn-toggle" id="uznToggle" onclick="toggleUzn()" style="display:none">
+      <span class="ck"></span>
+      <span class="tx" style="flex:1"><b data-i18n="uznTitle"></b><i class="uzn-sub" data-i18n="uznSub"></i></span>
+      <b class="uzn-price" id="uznPrice"></b>
+    </button>
     <div id="pool" hidden>
       <div class="field" id="w-fUni"><label for="fUni"></label><input autocomplete="off" id="fUni" data-ph="phUni"></div>
       <div class="field" id="w-fFak"><label for="fFak"></label><input autocomplete="off" id="fFak" data-ph="phFak"></div>
@@ -1369,6 +1376,17 @@ const PWT={
   goSiteShort:"Go to site",siteCardT:"Payments and all other actions are done on the tadris.ai website",siteCardBtn:"🌐 Go to the site",lowBalSite:"💳 Your balance isn't enough for this order. Top up on the tadris.ai website.",goTitleTop:"Top up on the website",goSubTop:"The site opens in your browser and signs you in automatically. After topping up, come back here and continue your order.",goBtnTop:"🌐 Top up on the site",closedTitle:"TadrisAI now lives at tadris.ai",qzSiteBtn:"🌐 Create slides and tests on the website",wSwap:"Another account was signed in on this browser — it has been signed out. Sign in with your Telegram account.",closedSub:"All services, your balance and files are on the website. Tap the button — the site opens in your browser and signs you in automatically."}};
 Object.assign(T.uz,PWT.uz); Object.assign(T.ru,PWT.ru); Object.assign(T.en,PWT.en); Object.assign(T.uzn,UZN.deep(PWT.uz));
 /* 2026-11-29, egasi: «Slayddagi matn hajmi va ma'lumotlar» — Qisqa va aniq: AI o'zi Vikipediyadan; Batafsil: foydalanuvchi yozadi */
+/* 2026-11-29, egasi: «O'zbekcha tushuntiruvchi izoh» matnlari */
+const UZNT={
+ uz:{uznTitle:"📝 O'zbekcha tushuntiruvchi izoh",uznSub:"Har slayd izohiga (notes) atama va misollarning o'zbekcha nomi va tushuntirishi qo'shiladi. Bu orqali oson tushuntirasiz."},
+ kaa:{uznTitle:"📝 Ózbekshe túsindiriwshi izoh",uznSub:"Hár slayd izohına (notes) atama hám mısallardıń ózbekshe atı hám túsindiriwi qosıladı. Bul arqalı ańsat túsindiresiz."},
+ ru:{uznTitle:"📝 Пояснения на узбекском",uznSub:"В заметки (notes) к каждому слайду добавятся узбекские названия терминов и примеров и пояснение. Так проще объяснять."},
+ en:{uznTitle:"📝 Uzbek explanatory notes",uznSub:"Each slide's notes get the Uzbek names of terms and examples plus an explanation. Makes explaining easier."},
+ kk:{uznTitle:"📝 Өзбекше түсіндірме",uznSub:"Әр слайдтың жазбасына (notes) терминдер мен мысалдардың өзбекше атауы және түсіндірмесі қосылады. Осылай түсіндіру оңай."},
+ ky:{uznTitle:"📝 Өзбекче түшүндүрмө",uznSub:"Ар бир слайддын эскертмесине (notes) терминдердин жана мисалдардын өзбекче аталышы жана түшүндүрмөсү кошулат. Ушинтип түшүндүрүү оңой."},
+ tg:{uznTitle:"📝 Шарҳ бо забони ӯзбекӣ",uznSub:"Ба қайдҳои (notes) ҳар слайд номи ӯзбекии истилоҳҳо ва мисолҳо ва шарҳ илова мешавад. Ҳамин тавр фаҳмондан осон аст."},
+ de:{uznTitle:"📝 Erläuterungen auf Usbekisch",uznSub:"Die Notizen jeder Folie erhalten die usbekischen Namen von Begriffen und Beispielen sowie eine Erklärung. So erklären Sie leichter."},
+ fr:{uznTitle:"📝 Notes explicatives en ouzbek",uznSub:"Les notes de chaque diapositive reçoivent les noms ouzbeks des termes et exemples et une explication. Plus facile à expliquer."}};
 const DNST={
  uz:{densTitle:"Slayddagi matn hajmi va ma'lumotlar",densShortD:"AI tuzsin",densShortHint:"💡 Har bandda 6–10 so'z. AI ma'lumotni o'zi Vikipediyadan topib, tekshirib yozadi.",
   densAboutLbl:"Slayd nima haqida ekanini batafsilroq yozing",densAboutPh:"Masalan: 1365-yil Samarqand mudofaasi, sarbadorlar va ularning mo'g'ullarga qarshi kurashi",
@@ -1403,6 +1421,7 @@ const LCODE=l=>l==='uzn'?'ÖZ':l==='kaa'?'QQ':l==='kk'?'KZ':l==='ky'?'KG':l==='t
 ['kk','ky','tg'].forEach(l=>{const x=window.L3&&L3[l]; T[l]=Object.assign({},T.ru,x&&x.T||{})});
 ['de','fr'].forEach(l=>{const x=window.L4&&L4[l]; T[l]=Object.assign({},T.en,x&&x.T||{})});   // 2026-11-27: nemis, fransuz (l4.js) — yo'q kalit inglizchaga qaytadi
 Object.keys(DNST).forEach(l=>{if(T[l])Object.assign(T[l],DNST[l])}); Object.assign(T.uzn,UZN.deep(DNST.uz));
+Object.keys(UZNT).forEach(l=>{if(T[l])Object.assign(T[l],UZNT[l])}); Object.assign(T.uzn,UZN.deep(UZNT.uz));
 
 /* ---------- State ---------- */
 /* ---------- Sayt (tadris.ai) rejimi: Telegram'dan tashqarida ochilganda — Telegram orqali kirish (2026-11-22, egasi) ---------- */
@@ -1873,7 +1892,7 @@ let ending='none';   // har safar «Yakuniy videosiz» dan boshlanadi
 const endOn=()=>mode==='prez'&&(END_LIVE||live());
 const endUse=()=>!endOn()?'none':isFree(size)?(ending==='free'?'free':'none'):ending;   // 2026-11-17, egasi: sovg'aga faqat «Tekin» (TadrisAI futbolkali) video
 const endCost=()=>img==='premium'?0:END_PRICE;   // Premium'da yakuniy video bepul (egasi, 2026-11-09)
-const totalOf=(n,tier)=>priceOf(n,tier)+(endUse()==='paid'?endCost():0);
+const totalOf=(n,tier)=>priceOf(n,tier)+(endUse()==='paid'?endCost():0)+(uznUse()?uznCost():0);
 let endOpen=false;
 /* Uch shablon (1 — jigarrang qahramon, 2 — moviy qahramon, 3 — raqqosa). Bosilgani tanlanadi va ovozi bilan o'ynaydi. */
 let endTpl=1;
@@ -1944,7 +1963,21 @@ function openEndFull(n){
 function closeEndFull(){const v=$('endFullVid'); try{v.pause()}catch(e){} $('endOv').classList.remove('on')}
 function syncEndPick(){const b=$('endOvPick'), done=endTpl===endFullN; b.textContent=t(done?'endChosen':'endChoose'); b.classList.toggle('done',done)}
 function pickEndFull(){endTpl=endFullN; syncEnd(); syncEndPick(); setTimeout(closeEndFull,350)}
+/* 2026-11-29, egasi: «O'zbekcha tushuntiruvchi izoh» — slayd tili o'zbekcha bo'lmasa, tanlovlar oxirida; +1 000 so'm, Premium'da bepul */
+const UZN_PRICE=1000;
+let uzNotes=store.get('uzNotes')==='1';
+const uznOk=()=>mode==='prez'&&!['uz','uzn','kaa'].includes(docLang||lang);
+const uznCost=()=>img==='premium'?0:UZN_PRICE;
+const uznUse=()=>uzNotes&&uznOk()&&!isFree(size);
+function toggleUzn(){uzNotes=!uzNotes; store.set('uzNotes',uzNotes?'1':'0'); syncSize()}
+function syncUzn(){
+  const b=$('uznToggle'); if(!b) return;
+  b.style.display=uznOk()&&!isFree(size)?'flex':'none';
+  b.classList.toggle('on',uzNotes); b.setAttribute('aria-pressed',uzNotes);
+  $('uznPrice').textContent=uznCost()?'+'+money(uznCost()):t('free');
+}
 function syncEnd(){
+  syncUzn();
   $('endWrap').style.display=endOn()?'block':'none';
   const cur=endUse();
   $('endToggle').classList.toggle('on',endOpen); $('endToggle').classList.toggle('has',cur!=='none');
@@ -1971,7 +2004,7 @@ function syncSize(){
   const cur=(size<=6&&isFree(size))?6:[10,15,20,25][bucket(size)];
   $('rngTicks').innerHTML=MARKS.map(m=>`<div class="rng-tick ${m<=size||m===cur?'on':''} ${m===cur?'cur':''}" style="left:${pct(m)}%"><b>${m}</b><i></i><span class="${isFree(m)?'fr':''}">${isFree(m)?'🎁 '+t('free'):money(priceOf(m,img)).replace(/ (so'm|söm|swm|сум|сӯм)$/,'')}</span></div>`).join('');
   const p=totalOf(size,img);
-  $('rngPrice').innerHTML=`${size} ${t('pcsSlides')} · ${img==='premium'?'💎 '+t('n3d').replace('{n}',n3dOf(size))+' · ':''}${discNow()&&!isFree(size)?'<s class="old-p">'+nosum(fullOf(size,img)+(endUse()==='paid'?endCost():0))+'</s>':''}<b>${isFree(size)?'🎁 '+t('free'):money(p)}</b>`;
+  $('rngPrice').innerHTML=`${size} ${t('pcsSlides')} · ${img==='premium'?'💎 '+t('n3d').replace('{n}',n3dOf(size))+' · ':''}${discNow()&&!isFree(size)?'<s class="old-p">'+nosum(fullOf(size,img)+(endUse()==='paid'?endCost():0)+(uznUse()?uznCost():0))+'</s>':''}<b>${isFree(size)?'🎁 '+t('free'):money(p)}</b>`;
   const hn=document.querySelector('[data-i18n="hint"]'); if(hn) hn.textContent=t(img==='premium'?'hintPrem':'hint');
   const low=KNOWN&&!UNL&&!isFree(size)&&BALANCE<p;
   $('lowBal').classList.toggle('on',low);
@@ -2000,7 +2033,7 @@ function syncDesign(){
 }
 let docLang=null;
 document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='fMav'&&mode==='prez'&&img==='premium') checkSuit()});
-function setDocLang(l){docLang=l;store.set('docLang',l);syncDocLang()}
+function setDocLang(l){docLang=l;store.set('docLang',l);syncDocLang();syncSize()}
 function syncDocLang(){
   if(!docLang) docLang=store.get('docLang')||lang;
   if(!UNL&&['kk','ky','tg'].includes(docLang)) docLang=lang;   // de/fr 2026-11-28 dan hammaga   // 2026-11-22: qozoq, qirg'iz, tojik — hozircha faqat admin
@@ -2049,7 +2082,7 @@ function submitForm(){
     university:v('fUni'),faculty:v('fFak'),direction:v('fYon'),grade:v('fCls'),group:v('fGrp'),
     student:who==='student'?v('fName'):'',teacher:who==='teacher'?v('fName'):v('fTea'),
     city:(used.has('city')&&$('cityOn').checked)?$('fCity').value.trim():'', plan, extra:optOn, dens:mode==='prez'?dens:'full',
-    src:mode==='prez'?(dens==='full'&&$('fAbout').value.trim()?'about':'ai'):'', about:mode==='prez'&&dens==='full'?$('fAbout').value.trim().slice(0,1500):'', ending:mode==='prez'?endUse():'none', end_tpl:endTpl};
+    src:mode==='prez'?(dens==='full'&&$('fAbout').value.trim()?'about':'ai'):'', about:mode==='prez'&&dens==='full'?$('fAbout').value.trim().slice(0,1500):'', ending:mode==='prez'?endUse():'none', end_tpl:endTpl, uz_notes:uznUse()};
   if(mode==='prez'&&img==='premium'&&!AI3D){   // 2026-11-24: to'lovdan oldin 3D modellar haqiqatda qidiriladi (faqat Sketchfab rejimida)
     const k=c3dKey(data);
     if(!C3D[k]){check3d(data); return}
