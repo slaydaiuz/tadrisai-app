@@ -1888,19 +1888,19 @@ function discCard(){
 }
 /* Yakuniy video (til tanlashdan keyin): Videosiz | Tekin (TadrisAI futbolkali) | Pullik (+1 000, futbolkasiz). Sovg'ada yo'q. */
 const END_LIVE=false, END_PRICE=1000;      // 17:00 gacha faqat admin, keyin live() bilan hamma uchun
-let ending='none';   // har safar «Yakuniy videosiz» dan boshlanadi
+let ending=['free','paid'].includes(store.get('ending'))?store.get('ending'):'none';   // 2026-11-29, egasi: tanlov saqlanadi (to'lovdan keyin ham, chiqib ketsa ham)
 const endOn=()=>mode==='prez'&&(END_LIVE||live());
 const endUse=()=>!endOn()?'none':isFree(size)?(ending==='free'?'free':'none'):ending;   // 2026-11-17, egasi: sovg'aga faqat «Tekin» (TadrisAI futbolkali) video
 const endCost=()=>img==='premium'?0:END_PRICE;   // Premium'da yakuniy video bepul (egasi, 2026-11-09)
 const totalOf=(n,tier)=>priceOf(n,tier)+(endUse()==='paid'?endCost():0)+(uznUse()?uznCost():0);
 let endOpen=false;
 /* Uch shablon (1 — jigarrang qahramon, 2 — moviy qahramon, 3 — raqqosa). Bosilgani tanlanadi va ovozi bilan o'ynaydi. */
-let endTpl=1;
+let endTpl=[1,2,3].includes(+store.get('endTpl'))?+store.get('endTpl'):1;   // tanlangan shablon ham saqlanadi
 const endVids=()=>[$('endVid1'),$('endVid2'),$('endVid3')];
 function pauseEnd(){endVids().forEach(v=>{try{v.pause()}catch(e){}})}
 function toggleEnd(){endOpen=!endOpen; syncEnd(); if(endOpen&&endUse()!=='none') playEnd(); else if(!endOpen) pauseEnd()}
 function setEnd(v){ending=v;store.set('ending',v);syncSize();if(v!=='none')playEnd()}
-function setTpl(n){endTpl=n; syncEnd(); playEnd()}
+function setTpl(n){endTpl=n; store.set('endTpl',n); syncEnd(); playEnd()}
 const endSrc=n=>'ex/end/'+(n===2?'t2-':n===3?'t3-':'')+(['uz','uzn','kaa','ru','en','kk','ky','tg','de','fr'].includes(docLang)?docLang:'uz')+'-'+ending+'.mp4?v=1';
 /* Yuklash foiz bilan: fayl to'liq yuklanib (blob), keyin o'ynaydi. Bir marta yuklangani keshda qoladi. */
 const END_BLOB={}, END_LOADING={};
@@ -1962,7 +1962,7 @@ function openEndFull(n){
 }
 function closeEndFull(){const v=$('endFullVid'); try{v.pause()}catch(e){} $('endOv').classList.remove('on')}
 function syncEndPick(){const b=$('endOvPick'), done=endTpl===endFullN; b.textContent=t(done?'endChosen':'endChoose'); b.classList.toggle('done',done)}
-function pickEndFull(){endTpl=endFullN; syncEnd(); syncEndPick(); setTimeout(closeEndFull,350)}
+function pickEndFull(){endTpl=endFullN; store.set('endTpl',endTpl); syncEnd(); syncEndPick(); setTimeout(closeEndFull,350)}
 /* 2026-11-29, egasi: «O'zbekcha tushuntiruvchi izoh» — slayd tili o'zbekcha bo'lmasa, tanlovlar oxirida; +1 000 so'm, Premium'da bepul */
 const UZN_PRICE=1000;
 let uzNotes=store.get('uzNotes')==='1';
