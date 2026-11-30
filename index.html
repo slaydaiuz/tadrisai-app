@@ -500,7 +500,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .loyban{display:flex;gap:10px;align-items:center;margin:4px 0 2px;padding:11px 13px;border-radius:16px;background:linear-gradient(120deg,#FEF3C7,#FDE68A);color:#78350F;font-size:13px;line-height:1.4;border:1px solid #FCD34D}
 .loyban b{font-weight:800} .loyban .e{font-size:22px;flex:none}
 .loyban.soft{background:var(--field);color:var(--chip-text);border:1px dashed var(--line)}
-.amt.lb{border-color:#FCD34D}
 .istats.s3{grid-template-columns:1fr 1fr 1fr} .istats.s3 b{font-size:19px}
 .ilock{margin:12px 0 0;padding:12px 13px;border-radius:16px;background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;font-size:13px;line-height:1.45}
 .ilock button{margin-top:9px;width:100%;padding:10px;border-radius:12px;background:#EA580C;color:#fff;font-weight:800;font-size:14px}
@@ -521,6 +520,15 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .amt{position:relative;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);font-weight:800;font-size:16px;text-align:left;color:var(--text)}
 .amt i{display:block;font-style:normal;font-size:11.5px;color:#10B981;font-weight:700;margin-top:3px}
 .amt[aria-pressed="true"]{border-color:var(--violet);background:var(--chip)}
+/* 2026-11-30, egasi: tanlangan summa chetida brend rangidagi neon chiziq aylanadi (sariq chiziq olib tashlandi) */
+@property --amtA{syntax:'<angle>';inherits:false;initial-value:0deg}
+@supports (background:conic-gradient(from 0deg,red,blue)){
+.amt[aria-pressed="true"]{border-color:transparent;
+  background:linear-gradient(var(--field),var(--field)) padding-box,linear-gradient(var(--chip),var(--chip)) padding-box,
+    conic-gradient(from var(--amtA),rgba(93,69,245,.25) 0deg,rgba(93,69,245,.25) 200deg,#3B82F6 260deg,#8B5CF6 310deg,#C4B5FD 340deg,rgba(93,69,245,.25) 360deg) border-box;
+  box-shadow:0 0 0 1px rgba(139,92,246,.12),0 6px 22px -8px rgba(139,92,246,.7);animation:amtSpin 2.6s linear infinite}}
+@keyframes amtSpin{to{--amtA:360deg}}
+@media (prefers-reduced-motion:reduce){.amt[aria-pressed="true"]{animation:none}}
 .promo-cd{margin:4px 0 6px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(239,68,68,.45);background:rgba(239,68,68,.08);color:#EF4444;font-weight:700;font-size:13.5px;line-height:1.35;text-align:center}
 .promo-cd b{display:block;font-size:30px;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums;margin:2px 0 4px;color:#EF4444}
 .cd-pic{display:block;width:96px;height:99px;margin:0 auto 6px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2.5px solid #7C3AED;box-shadow:0 4px 14px rgba(124,58,237,.35)}
@@ -1759,12 +1767,12 @@ const PM_OFF=new Set(['paynet']);   // inPAY Paynet bo'yicha texnik ishlar olib 
 const PM_OFF_TX={uz:'Texnik ishlar',ru:'Тех. работы',en:'Maintenance',kk:'Техникалық жұмыстар',ky:'Техникалык иштер',tg:'Корҳои техникӣ',de:'Wartungsarbeiten',fr:'Maintenance'};
 const PMS=['payme','click','paynet'].filter(p=>!PM_OFF.has(p));
 function lastPm(){let v='';try{v=localStorage.getItem('tadris_pm')||''}catch(e){} if(!PMS.includes(v)) v=qs.get('lpm')||''; return PMS.includes(v)?v:''}
-let amt=50000, pm=lastPm(), topupBack='profile';   // oxirgi marta qaysi usulda to'lagan bo'lsa o'sha; birinchi marta — tanlanmagan
+let amt=10000, pm=lastPm(), topupBack='profile';   // oxirgi marta qaysi usulda to'lagan bo'lsa o'sha; birinchi marta — tanlanmagan
 function openTopup(need){
   if(SRV.nopay){ if(need>0) goSiteShow('topup'); else show('profile'); return }   // Telegram ichida to'lov yo'q
   topupBack=document.querySelector('.screen.on')?.id||'profile';
   if(need>0){amt=Math.max(minTopup(),Math.ceil(need/1000)*1000); $('amtOwn').value=amt}
-  else {amt=promoOn()?10000:offerOn()?20000:50000; $('amtOwn').value=''}
+  else {amt=10000; $('amtOwn').value=''}        // 2026-11-30, egasi: ochilganda hammada 10 000 tanlangan
   $('topupNeed').textContent=need>0?t('needMore').replace('{x}',money(need)):''; $('topupNeed').style.display=need>0?'':'none';
   $('amtOwn').placeholder=t('ownSum').replace('5 000',money(minTopup()).replace(/ so'm| söm| swm| сум| UZS/,''));
   show('topup'); renderTopup(); renderCd(); if(!cdTimer&&(promoOn()||offerOn())) cdTimer=setInterval(renderCd,1000);
@@ -1778,7 +1786,7 @@ function needPm(){const el=$('pms'); el.classList.remove('shake'); void el.offse
 function renderTopup(){
   const ban=$('loyBan'); if(ban){const on=LOY&&LOY.on; ban.style.display=on?'flex':'none';
     if(on){const k=loyIs()?'lyBanOn':loyElig()?'lyBan1':'lyBan0'; ban.className='loyban'+(k==='lyBan0'?' soft':''); ban.innerHTML=`<span class="e">${k==='lyBan0'?'🎁':'⭐'}</span><span>${t(k)}</span>`}}
-  $('amts').innerHTML=amountsNow().map(([v,b])=>`<button type="button" class="amt${b&&loyElig()?' lb':''}" aria-pressed="${amt===v&&!$('amtOwn').value}" onclick="setAmt(${v})">${money(v).replace(/ (so'm|söm|swm)$/,"")}${b?`<i>+${money(b).replace(/ (so'm|söm|swm)$/,"")} ${t('bonus')}</i>`:''}</button>`).join('');
+  $('amts').innerHTML=amountsNow().map(([v,b])=>`<button type="button" class="amt" aria-pressed="${amt===v&&!$('amtOwn').value}" onclick="setAmt(${v})">${money(v).replace(/ (so'm|söm|swm)$/,"")}${b?`<i>+${money(b).replace(/ (so'm|söm|swm)$/,"")} ${t('bonus')}</i>`:''}</button>`).join('');
   document.querySelectorAll('[data-pm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===pm));
   if($('pmOffTx')) $('pmOffTx').textContent=PM_OFF_TX[lang]||PM_OFF_TX.uz;
   const MIN=minTopup(), ok=amt>=MIN, b=bonusOf(amt);
