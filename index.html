@@ -2521,11 +2521,11 @@ const IX=(()=>{
   const L=(k,o)=>{let v=(D[lang]||D.uz)[k]; if(v==null) v=D.uz[k]; if(o) for(const x in o) v=v.replace('{'+x+'}',o[x]); return v};
   const TX=L;   // muqova ichida L boshqa ma'noda ishlatiladi
   const PRICE={10:[3990,4990],15:[5990,6990],20:[7990,8990],25:[9990,10990],30:[11990,12990]};   // O'rtacha = Standart + 1 000
-  const MIN={uz:"O'zbekiston Respublikasi Oliy ta'lim, fan va innovatsiyalar vazirligi",uzc:'Ўзбекистон Республикаси Олий таълим, фан ва инновациялар вазирлиги',
-    kaa:'Ózbekstan Respublikası Joqarı bilimlendiriw, pán hám innovaciyalar ministrligi',
-    ru:'Министерство высшего образования, науки и инноваций Республики Узбекистан',en:'Ministry of Higher Education, Science and Innovation of the Republic of Uzbekistan',
+  const MIN={uz:"O'zbekiston Respublikasi Ta'lim va ilm-fan vazirligi",uzc:'Ўзбекистон Республикаси Таълим ва илм-фан вазирлиги',
+    kaa:'Ózbekstan Respublikası Bilimlendiriw hám ilim-pán ministrligi',
+    ru:'Министерство образования и науки Республики Узбекистан',en:'Ministry of Education and Science of the Republic of Uzbekistan',
     kk:'Қазақстан Республикасы Ғылым және жоғары білім министрлігі',ky:'Кыргыз Республикасынын Билим берүү жана илим министрлиги',tg:'Вазорати маориф ва илми Ҷумҳурии Тоҷикистон',
-    de:'Ministerium für Hochschulbildung, Wissenschaft und Innovation der Republik Usbekistan',fr:'Ministère de l’Enseignement supérieur, de la Science et de l’Innovation de la République d’Ouzbékistan'};
+    de:'Ministerium für Bildung und Wissenschaft der Republik Usbekistan',fr:'Ministère de l’Éducation et de la Science de la République d’Ouzbékistan'};
   const CV=[{k:'klassik',n:'Klassik',d:'cv0'},{k:'minimal',n:'Minimal',d:'cv1'},{k:'zamonaviy',n:'Zamonaviy',d:'cv2'}];
   const ST={ // botdagi cover.py bilan bir xil joylashuv (mm) va o'lchamlar (pt)
     klassik:{fr:'#4A6890',tx:'#365F91',ti:'#000080',sz:{min:14,uni:14,fac:12,subj:14,work:36,topic:14,by:14,chk:14,foot:14},al:{by:'right',chk:'right'},def:'center',
