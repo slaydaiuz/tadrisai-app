@@ -1858,6 +1858,7 @@ async function refreshMe(){
     if(typeof d.live==='boolean') SRV.live=d.live;               // ochilish va chegirma — server soati bo'yicha
     if(typeof d.prem_disc==='number') SRV.disc=d.prem_disc;
     if(typeof d.admin==='boolean'&&d.admin!==SRV.admin){SRV.admin=d.admin; renderHome(); try{renderFiles()}catch(e){}}
+    if(typeof d.newui==='boolean'&&d.newui!==SRV.newui){SRV.newui=d.newui; renderHome()}   // 2026-12-02: yangi ko'rinish (admin, yordamchi admin, sinovchi)
     if(typeof d.quiz==='boolean'&&d.quiz!==SRV.quiz){SRV.quiz=d.quiz; renderHome(); try{renderFiles()}catch(e){}}
     SRV.quiz_left=(typeof d.quiz_left==='number')?d.quiz_left:null;
     SRV.site=d.site===true; SRV.wlogin=d.web_login||null;
