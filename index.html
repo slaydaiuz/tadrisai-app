@@ -1132,9 +1132,6 @@ body.tg-nopay .site-card{display:block}
         <input autocomplete="off" type="range" id="lxRng" min="5" max="20" step="1" value="10" oninput="LX.setPages(+this.value)" aria-label="bet">
         <div class="rng-bub" id="lxBub"></div>
       </div>
-      <div class="lx-group">Qo’shimcha</div>
-      <button type="button" class="lx-tog" data-x="slides" aria-pressed="true"><span class="ck"></span>Taqdimot (slayd)</button>
-      <button type="button" class="lx-tog" data-x="defense" aria-pressed="true"><span class="ck"></span>Himoya savollari</button>
       <div class="lx-group">Muqova (ixtiyoriy)</div>
       <div class="lx-stack">
         <input class="lx-in" id="lxSchool" placeholder="Maktab / muassasa" autocomplete="off">
@@ -1662,7 +1659,7 @@ const LX=(()=>{
   const has=k=>q(`.lx-tog[data-x="${k}"]`).getAttribute('aria-pressed')==='true';
   function collect(){
     return {topshiriq_matni:$('lxTask').value.trim(), mavzu:$('lxTopic').value.trim(), sinf:$('lxGrade').value, fan:$('lxSubj').value.trim(),
-      til:pick('lang'), hajm_bet:pages, slayd_soni:has('slides')?12:0, himoya:has('defense'),
+      til:pick('lang'), hajm_bet:pages,   // 2026-12-02, egasi: taqdimot va himoya savollari oynadan olib tashlandi
       muqova:{muassasa:$('lxSchool').value, ism:$('lxPupil').value, ustoz:$('lxTeacher').value},
       rasm_nomi:$('lxImg').files[0]?$('lxImg').files[0].name:null};
   }
@@ -1710,8 +1707,8 @@ const LX=(()=>{
   }
   return {open(){init(); screen(1); show('loyiha')}, go(){ $('lx2').hidden?makePlan():createAll() }, screen, setPages};
 })();
-function loyihaCard(){                           // faqat admin (egasi) ko'radi — 2026-12-02 dan «Maktab o'quvchisi» rolida
-  if(!isAdmin()) return '';
+function loyihaCard(){                           // admin, yordamchi admin, sinovchi ko'radi — 2026-12-02 dan «Maktab o'quvchisi» rolida
+  if(!NEWUI()) return '';
   return `<button class="tool" onclick="LX.open()"><span class="tool-ic green">${IC.ish}</span><span><h2>Loyiha ishi</h2></span><span class="go">${IC.arrow}</span><span class="tbadge">SINOV</span></button>`;
 }
 function ixCard(type,title,desc,ic,badge){        // mustaqil ish oynasidagi bo'limlar: 0 mustaqil ish, 1 referat, 2 kurs ishi, 3 maqola
