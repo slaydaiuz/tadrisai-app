@@ -1569,23 +1569,24 @@ const $=id=>document.getElementById(id);
 /* 2026-12-02, egasi: Prezentatsiya tagida faqat «Slayd-Taqdimot»; Referat alohida bo'lim; Kurs ishi, Maqola va
    «Maktab o'quvchisi» roli (Loyiha ishi shu yerda) — hozircha faqat admin */
 (()=>{const X={
-  uz:{prezDesc:"Slayd-Taqdimot",refT:"Referat",refDesc:"1–2 bob, titul va adabiyotlar, .docx",kursT:"Kurs ishi",kursDesc:"Titul, mundarija, 3 bob, haqiqiy manbalar",
+  uz:{prezDesc2:"Slayd-Taqdimot",refT:"Referat",refDesc:"1–2 bob, titul va adabiyotlar, .docx",kursT:"Kurs ishi",kursDesc:"Titul, mundarija, 3 bob, haqiqiy manbalar",
       maqT:"Ilmiy maqola",maqDesc:"UO'K, 3 tilli annotatsiya, IMRAD",pupil:"Maktab o'quvchisi",pupilShort:"O'quvchi",pupilDesc:"Loyiha ishi, maktab topshiriqlari"},
-  kaa:{prezDesc:"Slayd-Taqdimat",refT:"Referat",refDesc:"1–2 bap, titul hám ádebiyatlar, .docx",pupil:"Mektep oqıwshısı",pupilShort:"Oqıwshı",pupilDesc:"Joybar jumısı"},
-  ru:{prezDesc:"Слайд-презентация",refT:"Реферат",refDesc:"1–2 главы, титул и литература, .docx",kursT:"Курсовая работа",kursDesc:"Титул, содержание, 3 главы, реальные источники",
+  kaa:{prezDesc2:"Slayd-Taqdimat",refT:"Referat",refDesc:"1–2 bap, titul hám ádebiyatlar, .docx",pupil:"Mektep oqıwshısı",pupilShort:"Oqıwshı",pupilDesc:"Joybar jumısı"},
+  ru:{prezDesc2:"Слайд-презентация",refT:"Реферат",refDesc:"1–2 главы, титул и литература, .docx",kursT:"Курсовая работа",kursDesc:"Титул, содержание, 3 главы, реальные источники",
       maqT:"Научная статья",maqDesc:"УДК, аннотация на 3 языках, IMRAD",pupil:"Школьник",pupilShort:"Школьник",pupilDesc:"Проектная работа, школьные задания"},
-  en:{prezDesc:"Slide presentation",refT:"Essay",refDesc:"1–2 chapters, title page and references, .docx",kursT:"Course paper",kursDesc:"Title page, contents, 3 chapters, real sources",
+  en:{prezDesc2:"Slide presentation",refT:"Essay",refDesc:"1–2 chapters, title page and references, .docx",kursT:"Course paper",kursDesc:"Title page, contents, 3 chapters, real sources",
       maqT:"Research article",maqDesc:"UDC, abstracts in 3 languages, IMRAD",pupil:"School pupil",pupilShort:"Pupil",pupilDesc:"Project work, school tasks"},
-  kk:{prezDesc:"Слайд-презентация",refT:"Реферат",refDesc:"1–2 тарау, титул және әдебиеттер, .docx"},
-  ky:{prezDesc:"Слайд-презентация",refT:"Реферат",refDesc:"1–2 бөлүм, титул жана адабияттар, .docx"},
-  tg:{prezDesc:"Слайд-презентатсия",refT:"Реферат",refDesc:"1–2 боб, титул ва адабиёт, .docx"},
-  de:{prezDesc:"Folienpräsentation",refT:"Referat",refDesc:"1–2 Kapitel, Titelblatt und Literatur, .docx"},
-  fr:{prezDesc:"Diaporama",refT:"Exposé",refDesc:"1–2 chapitres, page de garde et bibliographie, .docx"}};
+  kk:{prezDesc2:"Слайд-презентация",refT:"Реферат",refDesc:"1–2 тарау, титул және әдебиеттер, .docx"},
+  ky:{prezDesc2:"Слайд-презентация",refT:"Реферат",refDesc:"1–2 бөлүм, титул жана адабияттар, .docx"},
+  tg:{prezDesc2:"Слайд-презентатсия",refT:"Реферат",refDesc:"1–2 боб, титул ва адабиёт, .docx"},
+  de:{prezDesc2:"Folienpräsentation",refT:"Referat",refDesc:"1–2 Kapitel, Titelblatt und Literatur, .docx"},
+  fr:{prezDesc2:"Diaporama",refT:"Exposé",refDesc:"1–2 chapitres, page de garde et bibliographie, .docx"}};
   X.uzn=UZN.deep(X.uz);
   for(const k in X) if(T[k]) Object.assign(T[k],X[k]);
   for(const k in T) for(const q of ['kursT','kursDesc','maqT','maqDesc','pupil','pupilShort','pupilDesc']) if(T[k][q]==null) T[k][q]=(['ru','kk','ky','tg'].includes(k)?X.ru:['en','de','fr'].includes(k)?X.en:X.uz)[q];
 })();
-const roleOf=()=>role==='pupil'&&!isAdmin()?'student':role;    // o'quvchi roli hozircha faqat adminga
+const NEWUI=()=>UNL||!!SRV.newui||isAdmin();    // 2026-12-02, egasi: yangi ko'rinish hozircha faqat admin, yordamchi admin va sinovchiga
+const roleOf=()=>role==='pupil'&&!NEWUI()?'student':role;    // o'quvchi roli hozircha faqat ularga
 /* ---------- Home ---------- */
 function tool(key,ic,title,desc,blue){
   return `<button class="tool" onclick="openForm('${key}')"><span class="tool-ic${blue?' blue':''}">${IC[ic]}</span><span><h2>${title}</h2><p>${desc}</p></span><span class="go">${IC.arrow}</span></button>`;
@@ -1603,7 +1604,7 @@ function qzTexts(){
     return lang==='uzn'?UZN.deep(QR.uz):(QR[lang]||(['kk','ky','tg'].includes(lang)?Object.assign({},QR.ru,(window.L3&&L3[lang]&&L3[lang].QR)||{}):['de','fr'].includes(lang)?Object.assign({},QR.en,(window.L4&&L4[lang]&&L4[lang].QR)||{}):QR.uz));           // 2026-11-16: hamma tilda
 }
 function quizCard(){
-  const r=qzTexts(), b=SRV.quiz_free||isAdmin()?r.tr:'';      // 2026-12-02, egasi: «YANGI» so'zi olib tashlandi
+  const r=qzTexts(), b=SRV.quiz_free||isAdmin()?r.tr:NEWUI()?'':r.nw;      // 2026-12-02, egasi: yangi ko'rinishda «YANGI» so'zi yo'q
   return `<button class="tool" onclick="QZ.open()"><span class="tool-ic green">${IC.quizA}</span><span><h2>${r.t}</h2><p>${r.td}</p></span><span class="go">${IC.arrow}</span>${b?`<span class="tbadge">${b}</span>`:''}</button>`;
 }
 function crossRow(){                           // krossvord — hozircha faqat sinovchilarga (admin)
@@ -1616,7 +1617,7 @@ function row(ic,title,desc){
     const r=qzTexts();
     const tag=`<span class="soon" style="background:rgba(16,185,129,.18);color:#10B981">${r.tr}</span>`;
     const cross=isAdmin()||SRV.quiz_cross!==false;      // krossvord hozircha faqat sinovchilarga
-    const ttag=SRV.quiz_free||isAdmin()?tag:'';         // 2026-12-02: «YANGI» yozuvi olib tashlandi
+    const ttag=SRV.quiz_free||isAdmin()||NEWUI()?tag:`<span class="soon" style="background:rgba(16,185,129,.18);color:#10B981">${r.nw}</span>`;
     return `<button class="row" onclick="QZ.open()"><span class="row-ic">${IC.test}</span><span class="txt"><b>${r.t}</b><i>${r.td}</i></span>${ttag}</button>`+
       (cross?`<button class="row" onclick="QZ.openCross()"><span class="row-ic">${IC.quiz}</span><span class="txt"><b>${r.c}</b><i>${r.cd}</i></span>${tag}</button>`:'');
   }
@@ -1721,14 +1722,16 @@ function renderHome(){
   const R=roleOf();
   $('hsStudent').setAttribute('aria-pressed',R==='student');
   $('hsTeacher').setAttribute('aria-pressed',R==='teacher');
-  $('hsPupil').setAttribute('aria-pressed',R==='pupil'); $('hsPupil').style.display=isAdmin()?'':'none';
-  try{$('rolePupil').style.display=isAdmin()?'':'none'}catch(e){}
+  $('hsPupil').setAttribute('aria-pressed',R==='pupil'); $('hsPupil').style.display=NEWUI()?'':'none';
+  try{$('rolePupil').style.display=NEWUI()?'':'none'}catch(e){}
   let h='<div class="tools">';
   if(R==='pupil'){                                  // 2026-12-02, egasi: Loyiha ishi — Maktab o'quvchisi bo'limida (hozircha faqat admin)
     h+=loyihaCard()+'</div>';
-  }else if(R==='student'){
-    const adm=isAdmin()?ixCard(2,t('kursT'),t('kursDesc'),'green','SINOV')+ixCard(3,t('maqT'),t('maqDesc'),'green','SINOV'):'';
-    h+=tool('prez','prez',t('prez'),t('prezDesc'))+(ISH_LIVE||UNL?ixCard(0,t('ish'),t('ishDesc'),'blue')+ixCard(1,t('refT'),t('refDesc'),'blue')+adm+`${isQuiz()?quizCard():''}</div>`:`<button class="tool" onclick="ishSoon()"><span class="tool-ic blue">${IC.ish}</span><span><h2>${t('ish')}</h2><p>${t('ishDesc')}</p></span><span class="soon">${t('soonTag')}</span></button></div>`);
+  }else if(R==='student'&&NEWUI()){
+    const adm=ixCard(2,t('kursT'),t('kursDesc'),'green','SINOV')+ixCard(3,t('maqT'),t('maqDesc'),'green','SINOV');
+    h+=tool('prez','prez',t('prez'),t('prezDesc2'))+ixCard(0,t('ish'),t('ishDesc'),'blue')+ixCard(1,t('refT'),t('refDesc'),'blue')+adm+`${isQuiz()?quizCard():''}</div>`;
+  }else if(R==='student'){                          // oddiy foydalanuvchilar — avvalgi ko'rinish
+    h+=tool('prez','prez',t('prez'),t('prezDesc'))+loyihaCard()+(ISH_LIVE||UNL?`<button class="tool" onclick="IX.open()"><span class="tool-ic blue">${IC.ish}</span><span><h2>${t('ish')}</h2><p>${t('ishDesc')}</p></span><span class="go">${IC.arrow}</span></button>${isQuiz()?quizCard():''}</div>`:`<button class="tool" onclick="ishSoon()"><span class="tool-ic blue">${IC.ish}</span><span><h2>${t('ish')}</h2><p>${t('ishDesc')}</p></span><span class="soon">${t('soonTag')}</span></button></div>`);
     const more=isQuiz()?crossRow():row('quiz',t('testS'),t('testSDesc'));
     if(more) h+=`<div class="sec-title">${t('more')}</div><div class="list">${more}</div>`;
   }else{
@@ -2489,7 +2492,7 @@ function renderProfile(){
   $('roleNow').textContent=t(R==='teacher'?'teacher':R==='pupil'?'pupil':'student'); renderWallet();
   $('roleStudent').setAttribute('aria-pressed',R==='student');
   $('roleTeacher').setAttribute('aria-pressed',R==='teacher');
-  $('rolePupil').setAttribute('aria-pressed',R==='pupil'); $('rolePupil').style.display=isAdmin()?'':'none';
+  $('rolePupil').setAttribute('aria-pressed',R==='pupil'); $('rolePupil').style.display=NEWUI()?'':'none';
 }
 
 /* ---------- Mustaqil ish (yangi forma). Narxlar botdagi ISH_PRICES bilan bir xil ---------- */
@@ -2644,7 +2647,11 @@ const IX=(()=>{
     if(s.lang>=LGs.length) s.lang=0;
     $('ixTitle').textContent=docName();
     document.querySelector('#ish [data-ix="sub"]').textContent=s.type===2?L('kSub'):s.type===3?L('mSub'):L('sub');
-    $('ixType').innerHTML=''; $('ixType').style.display='none';           // 2026-12-02: har bir ish turi — alohida bo'lim
+    if(s.legacy){                                                          // oddiy foydalanuvchi: avvalgidek Mustaqil ish / Referat tanlovi
+      $('ixType').style.display='';
+      $('ixType').innerHTML=[[L('ish'),L('ishD'),'📝'],[L('ref'),L('refD'),'📄']].map((x,i)=>
+        `<button type="button" aria-pressed="${s.type===i}" onclick="IX.set('type',${i})"><span class="e">${x[2]}</span><b>${x[0]}</b><span>${x[1]}</span></button>`).join('');
+    }else{ $('ixType').innerHTML=''; $('ixType').style.display='none'; }  // 2026-12-02: yangi ko'rinishda har bir ish turi — alohida bo'lim
     // shkala (kurs ishi / maqolada narx yozilmaydi — egasi: «pullarini yozmay tur»)
     const opts=PAGES[s.type]; if(!opts.includes(s.pages)) s.pages=opts[1];
     const idx=opts.indexOf(s.pages), st=100/(opts.length-1);
@@ -2700,8 +2707,9 @@ const IX=(()=>{
   }
   return {
     open(type){ $('ixIc').innerHTML=IC.ish;
-      const nt=[0,1,2,3].includes(type)?type:0;
-      if(nt!==s.type||!this._l){ const was=AC(); s.type=nt; if(was!==AC()) s.lang=0; s.pages=PAGES[nt][nt>=2?1:0]; }
+      s.legacy=type===undefined;
+      const nt=s.legacy?(s.type<2?s.type:0):[0,1,2,3].includes(type)?type:0;
+      if(!s.legacy&&(nt!==s.type||!this._l)||s.legacy&&s.type>=2){ const was=AC(); s.type=nt; if(was!==AC()) s.lang=0; s.pages=PAGES[nt][nt>=2?1:0]; }
       document.querySelectorAll('#ish [data-ix]').forEach(e=>{const k=e.dataset.ix; if(k.endsWith('Html')) e.innerHTML=L(k); else e.textContent=L(k)});
       document.querySelectorAll('#ish [data-ixph]').forEach(e=>e.placeholder=L(e.dataset.ixph));
       if(!this._l||this._t2!==AC()){ this._l=1; this._t2=AC(); s.lang=Math.max(0,LGX().findIndex(x=>x[1]===lang)); }   // hujjat tili: birinchi ochilganda ilova tili
