@@ -1634,7 +1634,9 @@ function syncDesk(){
 window.addEventListener('resize',()=>{clearTimeout(window._dkT);window._dkT=setTimeout(syncDesk,120)});
 /* ---------- Loyiha ishi (2026-11-30, egasi: «men uchun och» — faqat admin; server ulanmaguncha demo) ---------- */
 const LX=(()=>{
-  const API_URL='';                               // server ulanganda: reja va yozish shu manzilga
+  // 2026-12-02: serverga ulandi (/api/loyiha) — Opus topshiriqni o'qib reja tuzadi, Sonnet yozadi, Opus tekshiradi (faqat admin/yordamchi/sinovchi)
+  const TIL={'O’zbek':'uz','Yangi lotin':'uzn','Qoraqalpoq':'kaa','Rus':'ru','Ingliz':'en'};
+  const ERR={soon:'Hozircha faqat admin uchun',plan:'Reja tuzilmadi, qayta urinib ko’ring',big:'Fayl juda katta (8 MB gacha)',auth:'Botdan qayta kiring',data:'Mavzu yoki topshiriqni yozing'};
   const q=s=>document.querySelector('#loyiha '+s);
   let pages=10, current=null, inited=false;
   const PMIN=5, PMAX=20, PMARKS=[5,10,15,20];
@@ -1659,16 +1661,26 @@ const LX=(()=>{
   const has=k=>q(`.lx-tog[data-x="${k}"]`).getAttribute('aria-pressed')==='true';
   function collect(){
     return {topshiriq_matni:$('lxTask').value.trim(), mavzu:$('lxTopic').value.trim(), sinf:$('lxGrade').value, fan:$('lxSubj').value.trim(),
-      til:pick('lang'), hajm_bet:pages,   // 2026-12-02, egasi: taqdimot va himoya savollari oynadan olib tashlandi
+      til:TIL[pick('lang')]||'uz', hajm_bet:pages,   // 2026-12-02, egasi: taqdimot va himoya savollari oynadan olib tashlandi
       muqova:{muassasa:$('lxSchool').value, ism:$('lxPupil').value, ustoz:$('lxTeacher').value},
       rasm_nomi:$('lxImg').files[0]?$('lxImg').files[0].name:null};
   }
+  function fileB64(){                              // topshiriq rasmi: 1600 px gacha kichraytirib JPEG; PDF — o'zicha (6 MB gacha)
+    const f=$('lxImg').files[0]; if(!f) return Promise.resolve(null);
+    return new Promise((res,rej)=>{
+      const rd=new FileReader(); rd.onerror=()=>rej(new Error('Fayl o’qilmadi'));
+      if(f.type==='application/pdf'){ if(f.size>6e6) return rej(new Error(ERR.big)); rd.onload=()=>res({mime:'application/pdf',b64:String(rd.result).split(',')[1]}); rd.readAsDataURL(f); return; }
+      rd.onload=()=>{ const im=new Image(); im.onerror=()=>rej(new Error('Rasm o’qilmadi')); im.onload=()=>{
+        const k=Math.min(1,1600/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height); res({mime:'image/jpeg',b64:c.toDataURL('image/jpeg',0.85).split(',')[1]}) }; im.src=rd.result };
+      rd.readAsDataURL(f);
+    });
+  }
   async function call(bosqich,data){
-    if(!API_URL) return demo(bosqich,data);
-    const fd=new FormData(); fd.append('bosqich',bosqich); fd.append('data',JSON.stringify(data));
-    if($('lxImg').files[0]) fd.append('rasm',$('lxImg').files[0]);
-    if(tg) fd.append('initData',tg.initData);
-    const r=await fetch(API_URL,{method:'POST',body:fd}); if(!r.ok) throw new Error('Server xatosi'); return r.json();
+    const body={bosqich,data}; if(bosqich==='reja') body.rasm=await fileB64();
+    const r=await api('/loyiha',body,bosqich==='reja'?180000:30000);
+    if(!r||!r.ok) throw new Error(ERR[r&&r.error]||'Server javob bermadi');
+    return r;
   }
   function demo(b,d){
     return new Promise(res=>setTimeout(()=>res({talablar:[d.hajm_bet+' bet','Rasmlar bilan','Adabiyotlar ro’yxati'],
@@ -1682,7 +1694,7 @@ const LX=(()=>{
   }
   async function makePlan(){
     const d=collect();
-    if(!d.mavzu&&!d.topshiriq_matni){toast('✍️','Mavzu yoki topshiriqni yozing'); return}
+    if(!d.mavzu&&!d.topshiriq_matni&&!$('lxImg').files[0]){toast('✍️','Mavzu, topshiriq yoki uning rasmini kiriting'); return}
     const go=$('lxGo'); go.textContent='Reja tuzilmoqda...'; go.disabled=true;
     try{
       current=await call('reja',d);
@@ -1696,12 +1708,14 @@ const LX=(()=>{
   }
   async function createAll(){
     const d=collect();
-    d.tasdiqlangan_reja={sarlavha:$('lxTitle').value, bolimlar:[...document.querySelectorAll('#lxPlan input')].map((x,i)=>({nom:x.value,qisqa:current.reja[i].qisqa}))};
+    d.talablar=current.talablar||[];
+    d.tasdiqlangan_reja={sarlavha:$('lxTitle').value, adabiyotlar:current.adabiyotlar||[], fan:current.fan||'', sinf:current.sinf||'',
+      bolimlar:[...document.querySelectorAll('#lxPlan input')].map((x,i)=>({nom:x.value,qisqa:current.reja[i].qisqa,taxminiy_bet:current.reja[i].taxminiy_bet,rasm:current.reja[i].rasm||''}))};
     const go=$('lxGo'); go.textContent='Ish yozilmoqda...'; go.disabled=true;
     try{
       await call('yozish',d);
-      if(!API_URL) toast('ℹ️','Demo rejim: server ulangandan keyin ish shu yerda yaratiladi.');
-      else if(tg) tg.close();
+      toast('⏳','Loyiha ishi yozilmoqda — fayl 3–5 daqiqada botga keladi');
+      if(tg) setTimeout(()=>{try{tg.close()}catch(e){}},1800);
     }catch(e){toast('⚠️','Xatolik: '+e.message)}
     go.textContent='Tasdiqlash va yaratish'; go.disabled=false;
   }
