@@ -715,12 +715,21 @@ textarea.ix-in{resize:none;min-height:84px;line-height:1.4}
 .ix-tpanel{display:none;margin-top:10px;padding:14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
 .ix-tpanel.on{display:block}
 .ix-live{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.ix-minch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
+.ix-minch button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);text-align:left}
+.ix-minch button[aria-pressed="true"]{border-color:var(--violet);background:var(--chip)}
+.ix-minch b{font-size:12.5px} .ix-minch span{font-size:11px;color:var(--muted);line-height:1.3}
+.kcv{position:relative;overflow:hidden;background:#fff;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.25);line-height:normal}
+.kcv .pg{position:absolute;left:0;top:0;width:420px;height:594px;transform-origin:0 0;box-sizing:border-box;padding:40px 30px 30px 60px;
+  font-family:"Times New Roman",Times,serif;color:#000;display:flex;flex-direction:column;text-align:center}
+.kcv .pg p{margin:0;line-height:1.15;overflow-wrap:anywhere;color:#000}
+.kcv .pg.l15 p,.kcv .pg.l15 .kr{line-height:1.5} .kcv .kr{display:flex;text-align:left;border:0;padding-top:0;padding-bottom:0} .kcv .kr i{font-style:normal;flex:none}
 .kz{position:relative;display:inline-block;line-height:0}
 .kz-b{position:absolute;top:5px;right:5px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(15,23,42,.72);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:pointer}
 .kz-b svg{width:16px;height:16px}
 .kz-ov{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:rgba(6,10,22,.92)}
 .kz-ov.on{display:flex}
-.kz-ov img{max-width:min(94vw,560px);max-height:calc(100vh - 150px);width:auto;height:auto;border-radius:8px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.kz-ov .kcv{box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .kz-ov .ix-r{display:flex;align-items:center;gap:10px}
 .kz-ov .arr{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--text);font-size:20px}
 .kz-ov .ok{height:46px;padding:0 22px;border-radius:14px;border:0;background:var(--indigo);color:#fff;font:inherit;font-weight:700;font-size:15px}
@@ -1111,7 +1120,7 @@ body.tg-nopay .site-card{display:block}
 
     <div class="kz-ov" id="kzOv" onclick="if(event.target===this)IX.kbig(-1)">
       <button type="button" class="arr x" aria-label="Yopish" onclick="IX.kbig(-1)">✕</button>
-      <img id="kzImg" alt="">
+      <div id="kzImg"></div>
       <div class="ix-r"><button type="button" class="arr" aria-label="Oldingi" onclick="IX.kstep()">‹</button><b id="kzNm" style="min-width:70px;text-align:center"></b><button type="button" class="arr" aria-label="Keyingi" onclick="IX.kstep()">›</button></div>
       <button type="button" class="ok" id="kzOk" onclick="IX.kpick()"></button>
     </div>
@@ -2614,6 +2623,11 @@ const IX=(()=>{
     ru:'Министерство образования и науки Республики Узбекистан',en:'Ministry of Education and Science of the Republic of Uzbekistan',
     kk:'Қазақстан Республикасы Ғылым және жоғары білім министрлігі',ky:'Кыргыз Республикасынын Билим берүү жана илим министрлиги',tg:'Вазорати маориф ва илми Ҷумҳурии Тоҷикистон',
     de:'Ministerium für Bildung und Wissenschaft der Republik Usbekistan',fr:'Ministère de l’Éducation et de la Science de la République d’Ouzbékistan'};
+  // 2026-12-03, egasi: 2 ta vazirlik nomidan tanlash (2026-yil oktabrda birlashtirildi — ko'p kafedrada hali eski nom)
+  const MIN_OLD={uz:"O'zbekiston Respublikasi Oliy ta'lim, fan va innovatsiyalar vazirligi",uzn:"O'zbekiston Respublikasi Oliy ta'lim, fan va innovatsiyalar vazirligi",
+    uzc:'Ўзбекистон Республикаси Олий таълим, фан ва инновациялар вазирлиги',kaa:'Ózbekstan Respublikası Joqarı bilimlendiriw, ilim hám innovaciyalar ministrligi',
+    ru:'Министерство высшего образования, науки и инноваций Республики Узбекистан',en:'Ministry of Higher Education, Science and Innovations of the Republic of Uzbekistan'};
+  const MINL={uz:['Yangi nomi','Eski nomi'],uzn:['Yangi nomi','Eski nomi'],uzc:['Янги номи','Эски номи'],kaa:['Jańa atı','Eski atı'],ru:['Новое название','Старое название'],en:['New name','Old name']};
   const CV=[{k:'klassik',n:'Klassik',d:'cv0'},{k:'minimal',n:'Minimal',d:'cv1'},{k:'zamonaviy',n:'Zamonaviy',d:'cv2'}];
   const ST={ // botdagi cover.py bilan bir xil joylashuv (mm) va o'lchamlar (pt)
     klassik:{fr:'#4A6890',tx:'#365F91',ti:'#000080',sz:{min:14,uni:14,fac:12,subj:14,work:36,topic:14,by:14,chk:14,foot:14},al:{by:'right',chk:'right'},def:'center',
@@ -2734,13 +2748,59 @@ const IX=(()=>{
     document.querySelector('#ish .ix-live').style.display=s.type===3?'none':'';
     const KCV=[{k:'logo',n:'1-titul'},{k:'gerb',n:'2-titul'}];   // 2026-12-03: kurs ishi — 2 xil titul (vazirlik logotipi / gerb)
     const ZI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+    const kcv=(k,w,i)=>{                                      // 2026-12-03, egasi: kurs ishi titulining jonli ko'rinishi (kursdoc.cover / cover2 bilan bir xil)
+      const lang=LGX()[s.lang][1], L0=lang==='uzn'?'uz':(['uz','uzc','ru','en'].includes(lang)?lang:'uz'), i0=s.info;
+      const tr=x=>lang==='uzn'?UZN.tr(x):x, up=x=>String(x).replace(/[ʻ‘’']/g,'‘').toUpperCase(), g=x=>String(i0[x]||'').trim();
+      const P=pt=>(pt*.7056).toFixed(2)+'px', u=n=>'_'.repeat(n), yr=new Date().getFullYear();
+      const subj=val('ixSubj'), topic=val('ixTopic')||u(40), city=g('city'), mn=g('ministry');
+      const T1={uz:{uni:'UNIVERSITETI',fac:'FAKULTETI',subj:x=>'«'+up(x)+'» FANIDAN',about:'mavzusidagi',work:'KURS ISHI',by:'Bajaruvchi:',sup:'Ilmiy rahbar:',head:'Kafedra mudiri:',grp:x=>x+'-guruh',
+          def:'Kurs ishi '+u(26)+' kafedrasida 20___-yil ___ ____________da himoya qilindi va ______ foizga baholandi.',chair:'Komissiya raisi:',mem:'A’zolari:',ord:'uz',min:"O‘ZBEKISTON RESPUBLIKASI TA’LIM VA ILM-FAN VAZIRLIGI"},
+        uzc:{uni:'УНИВЕРСИТЕТИ',fac:'ФАКУЛЬТЕТИ',subj:x=>'«'+up(x)+'» ФАНИДАН',about:'мавзусидаги',work:'КУРС ИШИ',by:'Бажарувчи:',sup:'Илмий раҳбар:',head:'Кафедра мудири:',grp:x=>x+'-гуруҳ',
+          def:'Курс иши '+u(26)+' кафедрасида 20___-йил ___ ____________да ҳимоя қилинди ва ______ фоизга баҳоланди.',chair:'Комиссия раиси:',mem:'Аъзолари:',ord:'uz',min:'ЎЗБЕКИСТОН РЕСПУБЛИКАСИ ТАЪЛИМ ВА ИЛМ-ФАН ВАЗИРЛИГИ'},
+        ru:{uni:'УНИВЕРСИТЕТ',fac:'ФАКУЛЬТЕТ',subj:x=>'по дисциплине «'+x+'»',about:'на тему:',work:'КУРСОВАЯ РАБОТА',by:'Выполнил(а):',sup:'Научный руководитель:',head:'Заведующий кафедрой:',grp:x=>'группа '+x,
+          def:'Курсовая работа защищена на кафедре '+u(26)+' «___» ____________ 20___ г. с оценкой ______ %.',chair:'Председатель комиссии:',mem:'Члены комиссии:',ord:'ru',min:'МИНИСТЕРСТВО ОБРАЗОВАНИЯ И НАУКИ РЕСПУБЛИКИ УЗБЕКИСТАН'},
+        en:{uni:'UNIVERSITY',fac:'FACULTY',subj:x=>'in «'+x+'»',about:'on the topic:',work:'COURSE PAPER',by:'Completed by:',sup:'Supervisor:',head:'Head of department:',grp:x=>'group '+x,
+          def:'The course paper was defended at the '+u(26)+' department on ___ ____________ 20___ and graded ______ %.',chair:'Committee chair:',mem:'Members:',ord:'ru',min:'MINISTRY OF EDUCATION AND SCIENCE OF THE REPUBLIC OF UZBEKISTAN'}}[L0];
+      const T2={uz:{min:['O‘ZBEKISTON RESPUBLIKASI','TA’LIM VA ILM-FAN VAZIRLIGI'],uni:'UNIVERSITETI',fac:'FAKULTETI',dir:'YO‘NALISHI',kg:x=>'________-KURS '+x+'-GURUH TALABASI',gen:x=>x+'NING',subj:x=>x+' FANIDAN TAYYORLAGAN',work:'KURS ISHI',topic:'Mavzu:',by:'Bajardi:',sup:'Ilmiy rahbar:'},
+        uzc:{min:['ЎЗБЕКИСТОН РЕСПУБЛИКАСИ','ТАЪЛИМ ВА ИЛМ-ФАН ВАЗИРЛИГИ'],uni:'УНИВЕРСИТЕТИ',fac:'ФАКУЛЬТЕТИ',dir:'ЙЎНАЛИШИ',kg:x=>'________-КУРС '+x+'-ГУРУҲ ТАЛАБАСИ',gen:x=>x+'НИНГ',subj:x=>x+' ФАНИДАН ТАЙЁРЛАГАН',work:'КУРС ИШИ',topic:'Мавзу:',by:'Бажарди:',sup:'Илмий раҳбар:'},
+        ru:{min:['МИНИСТЕРСТВО ОБРАЗОВАНИЯ И НАУКИ','РЕСПУБЛИКИ УЗБЕКИСТАН'],uni:'УНИВЕРСИТЕТ',fac:'ФАКУЛЬТЕТ',dir:'НАПРАВЛЕНИЕ',kg:x=>'СТУДЕНТ(КА) ________ КУРСА ГРУППЫ '+x,gen:x=>x,subj:x=>'ПО ДИСЦИПЛИНЕ '+x,work:'КУРСОВАЯ РАБОТА',topic:'Тема:',by:'Выполнил(а):',sup:'Научный руководитель:'},
+        en:{min:['MINISTRY OF EDUCATION AND SCIENCE','OF THE REPUBLIC OF UZBEKISTAN'],uni:'UNIVERSITY',fac:'FACULTY',dir:'PROGRAMME',kg:x=>'YEAR ________, GROUP '+x+' STUDENT',gen:x=>x,subj:x=>'COURSE: '+x,work:'COURSE PAPER',topic:'Topic:',by:'Completed by:',sup:'Supervisor:'}}[L0];
+      const p=(t,pt,sp=0,st='')=>`<p style="font-size:${P(pt)};margin-top:${P(sp)};${st}">${esc(tr(t))}</p>`;
+      let h='';
+      if(k==='logo'){ const t=T1;
+        h+=(L0==='uz'&&!mn)?`<img src="img/t_logo.png" alt="" style="width:164px;margin:0 auto">`:p(mn?up(mn):t.min,14,0,'font-weight:700');
+        h+=`<div style="border-bottom:1px solid #000;margin-top:4px"></div>`;
+        h+=p(g('uni')?up(g('uni')):u(34)+' '+t.uni,16,10,'font-weight:700')+p(g('fac')?up(g('fac')):u(30)+' '+t.fac,14,6,'font-weight:700');
+        if(t.ord==='uz') h+=(subj?p(t.subj(subj),14,22,'font-weight:700'):'')+p('«'+topic+'»',14,14,'font-weight:700')+p(t.about,14,0,'font-weight:700');
+        h+=p(t.work,['uz','uzc'].includes(L0)?44:34,t.ord==='uz'?18:40,'font-weight:700;margin-bottom:7px');
+        if(t.ord==='ru') h+=(subj?p(t.subj(subj),14,6,'font-weight:700'):'')+p(t.about+' «'+topic+'»',14,8,'font-weight:700');
+        const stu=g('stu')+(g('grp')&&g('stu')?', '+t.grp(g('grp')):'');
+        [[t.by,stu],[t.sup,g('tea')],[t.head,'']].forEach(([a,b],n)=>{ h+=`<div class="kr" style="font-size:${P(14)};margin-top:${P(n?8:28)};padding-left:20px"><i style="width:124px;font-weight:700">${esc(tr(a))}</i><span>${esc(tr(b||'______________________________'))}</span></div>`; });
+        h+=`<p style="font-size:${P(14)};margin-top:${P(10)};text-align:left;padding-left:20px">${esc(tr(t.def))}</p>`;
+        [t.chair,t.mem].forEach(x=>{ h+=`<p style="font-size:${P(14)};margin-top:${P(8)};text-align:left;padding-left:20px;font-weight:700">${esc(tr(x))}</p>`; });
+        if(city) h+=p(city+' – '+yr,14,24,'font-weight:700');
+      }else{ const t=T2, B=u(40);
+        h+=`<img src="img/t_gerb.png" alt="" style="height:62px;margin:0 auto">`;
+        (mn?[up(mn)]:t.min).forEach(x=>{ h+=p(x,13,0,'font-weight:700'); });
+        h+=p(g('uni')?up(g('uni')):B+' '+t.uni,13,8,'font-weight:700')+p(g('fac')?up(g('fac')):B+' '+t.fac,13,4,'font-weight:700')+p(B+' '+t.dir,13,4,'font-weight:700');
+        h+=p(t.kg(g('grp')?up(g('grp')):'________'),13,4,'font-weight:700')+p(t.gen(g('stu')?up(g('stu')):u(28)),13,4,'font-weight:700');
+        h+=p(t.subj(subj?'«'+up(subj)+'»':u(36)),13,4,'font-weight:700');
+        h+=`<img src="img/t_books.png" alt="" style="height:60px;margin:${P(14)} auto 0">`;
+        h+=p(t.work,['uz','uzc'].includes(L0)?40:32,8,'font-weight:700;color:#3A6EB5');
+        h+=`<p style="font-size:${P(15)};font-weight:700"><span>${esc(tr(t.topic))} </span><i>${esc(tr(topic))}</i></p>`;
+        [[t.by,g('stu')],[t.sup,g('tea')]].forEach(([a,b],n)=>{ h+=`<div class="kr" style="font-size:${P(13)};margin-top:${P(n?0:22)};padding-left:10px;line-height:1.15"><i style="width:72px">${esc(tr(a))}</i><span>${esc(tr(b||'______________________________'))}</span></div>`; });
+        h+=p(city?city+' – '+yr:'________________ – ________',13,14);
+      }
+      const sc=w/420, H=Math.round(594*sc);
+      return `<span class="kz"><span class="kcv" style="display:block;width:${w}px;height:${H}px"><span class="pg${k==='logo'?' l15':''}" style="transform:scale(${sc})">${h}</span></span>${i===undefined?'':`<span class="kz-b" role="button" tabindex="0" aria-label="Kattalashtirish" onclick="event.stopPropagation();IX.kbig(${i})">${ZI}</span>`}</span>`;
+    };
     const kimg=(k,w,i)=>`<span class="kz"><img src="img/kurs_${k}.png" alt="" style="width:${w}px;border-radius:6px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)">${i===undefined?'':`<span class="kz-b" role="button" tabindex="0" aria-label="Kattalashtirish" onclick="event.stopPropagation();IX.kbig(${i})">${ZI}</span>`}</span>`;
-    if(s.titul&&s.type!==3) $('ixLive').innerHTML=s.type===2?kimg(KCV[s.kcover||0].k,130,s.kcover||0):cover(CV[s.cover].k,130);
-    if($('kzOv').classList.contains('on')){ const z=$('kzOv')._i||0; $('kzImg').src=`img/kurs_${KCV[z].k}_big.jpg`; $('kzNm').textContent=KCV[z].n;
+    if(s.titul&&s.type!==3) $('ixLive').innerHTML=s.type===2?kcv(KCV[s.kcover||0].k,130,s.kcover||0):cover(CV[s.cover].k,130);
+    if($('kzOv').classList.contains('on')){ const z=$('kzOv')._i||0; $('kzImg').innerHTML=kcv(KCV[z].k,Math.min(innerWidth*.94,520,(innerHeight-150)*420/594)); $('kzNm').textContent=KCV[z].n;
       $('kzOk').textContent=(s.kcover||0)===z?'✓ Tanlangan':'Shu titulni tanlash'; }
     // dizayn (kurs ishi va maqolada bitta rasmiy ko'rinish)
     $('ixCovers').parentElement.style.display=s.type===3?'none':'';
-    $('ixCovers').innerHTML=s.type===3?'':s.type===2?KCV.map((c,i)=>`<button type="button" aria-pressed="${(s.kcover||0)===i}" onclick="IX.set('kcover',${i})">${kimg(c.k,96,i)}<span>${c.n}</span></button>`).join(''):
+    $('ixCovers').innerHTML=s.type===3?'':s.type===2?KCV.map((c,i)=>`<button type="button" aria-pressed="${(s.kcover||0)===i}" onclick="IX.set('kcover',${i})">${kcv(c.k,96,i)}<span>${c.n}</span></button>`).join(''):
       CV.map((c,i)=>`<button type="button" aria-pressed="${s.cover===i}" onclick="IX.set('cover',${i})">${cover(c.k,96)}<span>${c.n}</span></button>`).join('');
     document.querySelector('#ish [data-ix="bigger"]').style.display=s.type===2?'none':'';   // kurs ishida titul rasmi o'zi ko'rinadi
     if($('ixBig').classList.contains('on')){$('ixBigCv').innerHTML=cover(CV[s.cover].k,230);$('ixBigNm').textContent=CV[s.cover].n;$('ixBigDs').textContent=L(CV[s.cover].d)}
@@ -2768,7 +2828,10 @@ const IX=(()=>{
   }
   function fields(){
     const LB={stu:s.type===3?'f_auth':'f_stu',tea:s.type===3?'f_sup':s.type===2?'f_supK':'f_tea',uni:s.type===3?'f_aff':'f_uni'}, PH={tea:s.type>=2?'f_supPh':'f_teaPh'};
-    $('ixFields').innerHTML=FLD().map(k=>`<div><label for="ixf-${k}">${L(LB[k]||'f_'+k)}</label><input autocomplete="off" class="ix-in" id="ixf-${k}" placeholder="${esc(k==='ministry'?MIN[LGX()[s.lang][1]]:L(PH[k]||'f_'+k+'Ph'))}" value="${esc(s.info[k]||'')}" oninput="IX.info('${k}',this.value)"></div>`).join('');
+    const lg=LGX()[s.lang][1], mo=MIN_OLD[lg], ml=MINL[lg]||MINL.uz, mv=String(s.info.ministry||'').trim();
+    const mch=k=>k==='ministry'&&mo?`<div class="ix-minch">${[[ml[0],MIN[lg==='uzn'?'uz':lg],''],[ml[1],mo,mo]].map(([n,full,v])=>
+      `<button type="button" aria-pressed="${mv===v}" onclick="IX.minSet(${v?1:0})"><b>${n}</b><span>${esc(full.replace(/^(O'zbekiston Respublikasi|Ўзбекистон Республикаси|Ózbekstan Respublikası)\s+/,''))}</span></button>`).join('')}</div>`:'';
+    $('ixFields').innerHTML=FLD().map(k=>`<div><label for="ixf-${k}">${L(LB[k]||'f_'+k)}</label>${mch(k)}<input autocomplete="off" class="ix-in" id="ixf-${k}" placeholder="${esc(k==='ministry'?MIN[LGX()[s.lang][1]]:L(PH[k]||'f_'+k+'Ph'))}" value="${esc(s.info[k]||'')}" oninput="IX.info('${k}',this.value)"></div>`).join('');
   }
   return {
     open(type){ $('ixIc').innerHTML=IC.ish;
@@ -2786,6 +2849,7 @@ const IX=(()=>{
     del(i){ s.items.splice(i,1); if(!s.items.length) s.items.push(''); draw(); },
     info(k,v){ s.info[k]=v; sv('info',s.info); clearTimeout(this._t); this._t=setTimeout(draw,120); },
     toggleTitul(){ s.titul=!s.titul; draw(); },
+    minSet(o){ const lg=LGX()[s.lang][1]; s.info.ministry=o?(MIN_OLD[lg]||''):''; sv('info',s.info); fields(); draw(); },
     big(on){ $('ixBig').classList.toggle('on',on); draw(); },
     kbig(i){ const o=$('kzOv'); if(i<0){ o.classList.remove('on'); return; } o._i=i; o.classList.add('on'); draw(); },   // kurs titulini kattalashtirib ko'rish
     kstep(){ const o=$('kzOv'); o._i=1-(o._i||0); draw(); },
