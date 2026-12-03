@@ -686,7 +686,7 @@ textarea.ix-in{resize:none;min-height:84px;line-height:1.4}
 .ix-track{position:absolute;left:0;right:0;top:11px;height:6px;border-radius:6px;background:var(--line)}
 .ix-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--violet))}
 .ix-scale.snap .ix-fill{transition:width .2s cubic-bezier(.3,1.35,.6,1)} .ix-scale.snap .ix-bub{transition:left .2s cubic-bezier(.3,1.35,.6,1)}
-.ix-scale.drag{touch-action:none}
+.ix-scale.drag{touch-action:pan-y}
 .ix-bub{position:absolute;top:-58px;transform:translateX(-50%);background:var(--violet);color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:8px;white-space:nowrap}
 .ix-tick{position:absolute;top:-26px;transform:translateX(-50%);width:76px;height:104px;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;color:var(--muted)}
 .ix-tick b{height:20px;font-size:13px}
@@ -2695,9 +2695,15 @@ const IX=(()=>{
       const pick=e=>{ const o=PAGES[s.type], r=sc.querySelector('.ix-track').getBoundingClientRect();
         const n=o[Math.round(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*(o.length-1))];
         if(n!==s.pages){ s.pages=n; try{Telegram.WebApp.HapticFeedback.selectionChanged()}catch(_){} draw(); } };
-      sc.addEventListener('pointerdown',e=>{ if(s.type!==2) return; sc._down=1; try{sc.setPointerCapture(e.pointerId)}catch(_){} pick(e); });
-      sc.addEventListener('pointermove',e=>{ if(sc._down) pick(e); });
-      ['pointerup','pointercancel'].forEach(t=>sc.addEventListener(t,()=>{ sc._down=0; }));
+      // 2026-12-03: faqat YONGA surish betni o'zgartiradi; tepaga-pastga aylantirish (skroll) — o'zgartirmaydi
+      sc.addEventListener('pointerdown',e=>{ if(s.type!==2) return; sc._g={x:e.clientX,y:e.clientY,id:e.pointerId,drag:0,p0:s.pages}; });
+      sc.addEventListener('pointermove',e=>{ const g=sc._g; if(!g) return;
+        if(!g.drag){ const dx=Math.abs(e.clientX-g.x), dy=Math.abs(e.clientY-g.y);
+          if(dy>8&&dy>=dx){ sc._g=null; return; }                 // skroll — e'tibor bermaymiz
+          if(dx>8&&dx>dy){ g.drag=1; try{sc.setPointerCapture(g.id)}catch(_){} } else return; }
+        pick(e); });
+      sc.addEventListener('pointerup',()=>{ sc._g=null; });           // oddiy bosish — tugmaning o'z onclick'i ishlaydi
+      sc.addEventListener('pointercancel',()=>{ const g=sc._g; sc._g=null; if(g&&!g.drag&&s.pages!==g.p0){ s.pages=g.p0; draw(); } });
     }
     sc._pct=idx*st;
     sc.innerHTML=`<div class="ix-track"><div class="ix-fill" style="width:${idx*st}%"></div></div><span class="ix-bub" style="left:${idx*st}%">${s.pages} ${L('bet')}</span>`+
