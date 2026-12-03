@@ -685,6 +685,8 @@ textarea.ix-in{resize:none;min-height:84px;line-height:1.4}
 .ix-scale{position:relative;height:92px;margin:58px 30px 0}
 .ix-track{position:absolute;left:0;right:0;top:11px;height:6px;border-radius:6px;background:var(--line)}
 .ix-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--violet))}
+.ix-scale.snap .ix-fill{transition:width .2s cubic-bezier(.3,1.35,.6,1)} .ix-scale.snap .ix-bub{transition:left .2s cubic-bezier(.3,1.35,.6,1)}
+.ix-scale.drag{touch-action:none}
 .ix-bub{position:absolute;top:-58px;transform:translateX(-50%);background:var(--violet);color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:8px;white-space:nowrap}
 .ix-tick{position:absolute;top:-26px;transform:translateX(-50%);width:76px;height:104px;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;color:var(--muted)}
 .ix-tick b{height:20px;font-size:13px}
@@ -713,6 +715,16 @@ textarea.ix-in{resize:none;min-height:84px;line-height:1.4}
 .ix-tpanel{display:none;margin-top:10px;padding:14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
 .ix-tpanel.on{display:block}
 .ix-live{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.kz{position:relative;display:inline-block;line-height:0}
+.kz-b{position:absolute;top:5px;right:5px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(15,23,42,.72);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:pointer}
+.kz-b svg{width:16px;height:16px}
+.kz-ov{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:rgba(6,10,22,.92)}
+.kz-ov.on{display:flex}
+.kz-ov img{max-width:min(94vw,560px);max-height:calc(100vh - 150px);width:auto;height:auto;border-radius:8px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.kz-ov .ix-r{display:flex;align-items:center;gap:10px}
+.kz-ov .arr{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--text);font-size:20px}
+.kz-ov .ok{height:46px;padding:0 22px;border-radius:14px;border:0;background:var(--indigo);color:#fff;font:inherit;font-weight:700;font-size:15px}
+.kz-ov .x{position:absolute;top:14px;right:14px}
 .ix-live p{font-size:12.5px;color:var(--muted);line-height:1.45}
 .ix-tgrid{display:grid;gap:10px}
 .ix-tgrid label{display:block;font-size:12.5px;color:var(--muted);margin:0 2px 5px}
@@ -1097,6 +1109,12 @@ body.tg-nopay .site-card{display:block}
     <button class="cta" id="ixCta" type="button" onclick="IX.submit()"></button>
     <div class="hint" data-ix="hint">Fayl 1–3 daqiqada botga keladi</div>
 
+    <div class="kz-ov" id="kzOv" onclick="if(event.target===this)IX.kbig(-1)">
+      <button type="button" class="arr x" aria-label="Yopish" onclick="IX.kbig(-1)">✕</button>
+      <img id="kzImg" alt="">
+      <div class="ix-r"><button type="button" class="arr" aria-label="Oldingi" onclick="IX.kstep()">‹</button><b id="kzNm" style="min-width:70px;text-align:center"></b><button type="button" class="arr" aria-label="Keyingi" onclick="IX.kstep()">›</button></div>
+      <button type="button" class="ok" id="kzOk" onclick="IX.kpick()"></button>
+    </div>
     <div class="ix-big" id="ixBig" onclick="if(event.target===this)IX.big(false)">
       <div class="sh">
         <div class="ix-r" style="width:100%;justify-content:space-between"><b style="font-size:19px" data-ix="design">Dizayn</b><button type="button" class="arr" style="font-size:16px" aria-label="Yopish" onclick="IX.big(false)">✕</button></div>
@@ -2671,8 +2689,24 @@ const IX=(()=>{
     // shkala (kurs ishi / maqolada narx yozilmaydi — egasi: «pullarini yozmay tur»)
     const opts=PAGES[s.type]; if(!opts.includes(s.pages)) s.pages=opts[1];
     const idx=opts.indexOf(s.pages), st=100/(opts.length-1);
-    $('ixScale').innerHTML=`<div class="ix-track"><div class="ix-fill" style="width:${idx*st}%"></div></div><span class="ix-bub" style="left:${idx*st}%">${s.pages} ${L('bet')}</span>`+
+    const sc=$('ixScale'), was=sc._pct;
+    sc.classList.toggle('drag',s.type===2);
+    if(!sc._dr){ sc._dr=1;                                      // 2026-12-03, egasi: kurs ishida betlar soni surib tanlanadi, magnitdek eng yaqiniga tushadi
+      const pick=e=>{ const o=PAGES[s.type], r=sc.querySelector('.ix-track').getBoundingClientRect();
+        const n=o[Math.round(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*(o.length-1))];
+        if(n!==s.pages){ s.pages=n; try{Telegram.WebApp.HapticFeedback.selectionChanged()}catch(_){} draw(); } };
+      sc.addEventListener('pointerdown',e=>{ if(s.type!==2) return; sc._down=1; try{sc.setPointerCapture(e.pointerId)}catch(_){} pick(e); });
+      sc.addEventListener('pointermove',e=>{ if(sc._down) pick(e); });
+      ['pointerup','pointercancel'].forEach(t=>sc.addEventListener(t,()=>{ sc._down=0; }));
+    }
+    sc._pct=idx*st;
+    sc.innerHTML=`<div class="ix-track"><div class="ix-fill" style="width:${idx*st}%"></div></div><span class="ix-bub" style="left:${idx*st}%">${s.pages} ${L('bet')}</span>`+
       opts.map((n,i)=>`<button type="button" class="ix-tick ${i<=idx?'on':''} ${i===idx?'cur':''}" style="left:${i*st}%" aria-label="${n} ${L('bet')}" onclick="IX.set('pages',${n})"><b>${n}</b><i></i><span>${s.type===2?sum(KPRICE[n]):ac?'':sum(PRICE[n][s.tier])}</span></button>`).join('');
+    if(s.type===2&&was!==undefined&&was!==sc._pct){                // magnit: eski joydan yangisiga sakrab o'tadi
+      const f=sc.querySelector('.ix-fill'), b=sc.querySelector('.ix-bub');
+      sc.classList.remove('snap'); f.style.width=was+'%'; b.style.left=was+'%'; void f.offsetWidth;
+      sc.classList.add('snap'); f.style.width=sc._pct+'%'; b.style.left=sc._pct+'%';
+    }
     // tarif (kurs ishi / maqolada — tarkibi)
     const TI=[{n:L('t0'),d:L('t0d'),ic:'⚡',c:'var(--blue)',inf:L('t0i')},{n:L('t1'),d:L('t1d'),ic:'🎓',c:'var(--violet)',inf:L('t1i')}];
     document.querySelector('#ish [data-ix="tier"]').textContent=ac?L('what'):L('tier');
@@ -2693,11 +2727,14 @@ const IX=(()=>{
     $('ixTPanel').classList.toggle('on',s.titul); $('ixTitulChev').textContent=s.titul?'▴':'▾';
     document.querySelector('#ish .ix-live').style.display=s.type===3?'none':'';
     const KCV=[{k:'logo',n:'1-titul'},{k:'gerb',n:'2-titul'}];   // 2026-12-03: kurs ishi — 2 xil titul (vazirlik logotipi / gerb)
-    const kimg=(k,w)=>`<img src="img/kurs_${k}.png" alt="" style="width:${w}px;border-radius:6px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)">`;
-    if(s.titul&&s.type!==3) $('ixLive').innerHTML=s.type===2?kimg(KCV[s.kcover||0].k,130):cover(CV[s.cover].k,130);
+    const ZI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+    const kimg=(k,w,i)=>`<span class="kz"><img src="img/kurs_${k}.png" alt="" style="width:${w}px;border-radius:6px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)">${i===undefined?'':`<span class="kz-b" role="button" tabindex="0" aria-label="Kattalashtirish" onclick="event.stopPropagation();IX.kbig(${i})">${ZI}</span>`}</span>`;
+    if(s.titul&&s.type!==3) $('ixLive').innerHTML=s.type===2?kimg(KCV[s.kcover||0].k,130,s.kcover||0):cover(CV[s.cover].k,130);
+    if($('kzOv').classList.contains('on')){ const z=$('kzOv')._i||0; $('kzImg').src=`img/kurs_${KCV[z].k}_big.jpg`; $('kzNm').textContent=KCV[z].n;
+      $('kzOk').textContent=(s.kcover||0)===z?'✓ Tanlangan':'Shu titulni tanlash'; }
     // dizayn (kurs ishi va maqolada bitta rasmiy ko'rinish)
     $('ixCovers').parentElement.style.display=s.type===3?'none':'';
-    $('ixCovers').innerHTML=s.type===3?'':s.type===2?KCV.map((c,i)=>`<button type="button" aria-pressed="${(s.kcover||0)===i}" onclick="IX.set('kcover',${i})">${kimg(c.k,96)}<span>${c.n}</span></button>`).join(''):
+    $('ixCovers').innerHTML=s.type===3?'':s.type===2?KCV.map((c,i)=>`<button type="button" aria-pressed="${(s.kcover||0)===i}" onclick="IX.set('kcover',${i})">${kimg(c.k,96,i)}<span>${c.n}</span></button>`).join(''):
       CV.map((c,i)=>`<button type="button" aria-pressed="${s.cover===i}" onclick="IX.set('cover',${i})">${cover(c.k,96)}<span>${c.n}</span></button>`).join('');
     document.querySelector('#ish [data-ix="bigger"]').style.display=s.type===2?'none':'';   // kurs ishida titul rasmi o'zi ko'rinadi
     if($('ixBig').classList.contains('on')){$('ixBigCv').innerHTML=cover(CV[s.cover].k,230);$('ixBigNm').textContent=CV[s.cover].n;$('ixBigDs').textContent=L(CV[s.cover].d)}
@@ -2744,6 +2781,9 @@ const IX=(()=>{
     info(k,v){ s.info[k]=v; sv('info',s.info); clearTimeout(this._t); this._t=setTimeout(draw,120); },
     toggleTitul(){ s.titul=!s.titul; draw(); },
     big(on){ $('ixBig').classList.toggle('on',on); draw(); },
+    kbig(i){ const o=$('kzOv'); if(i<0){ o.classList.remove('on'); return; } o._i=i; o.classList.add('on'); draw(); },   // kurs titulini kattalashtirib ko'rish
+    kstep(){ const o=$('kzOv'); o._i=1-(o._i||0); draw(); },
+    kpick(){ s.kcover=$('kzOv')._i||0; draw(); },
     step(d){ s.cover=(s.cover+d+3)%3; sv('cover',s.cover); draw(); },
     submit(){
       const topic=val('ixTopic');
