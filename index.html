@@ -1742,7 +1742,8 @@ function renderHome(){
     const adm=ixCard(2,t('kursT'),t('kursDesc'),'green','SINOV')+ixCard(3,t('maqT'),t('maqDesc'),'green','SINOV');
     h+=tool('prez','prez',t('prez'),t('prezDesc2'))+ixCard(0,t('ish'),t('ishDesc'),'blue')+ixCard(1,t('refT'),t('refDesc'),'blue')+adm+`${isQuiz()?quizCard():''}</div>`;
   }else if(R==='student'){                          // oddiy foydalanuvchilar — avvalgi ko'rinish
-    h+=tool('prez','prez',t('prez'),t('prezDesc'))+loyihaCard()+(ISH_LIVE||UNL?`<button class="tool" onclick="IX.open()"><span class="tool-ic blue">${IC.ish}</span><span><h2>${t('ish')}</h2><p>${t('ishDesc')}</p></span><span class="go">${IC.arrow}</span></button>${isQuiz()?quizCard():''}</div>`:`<button class="tool" onclick="ishSoon()"><span class="tool-ic blue">${IC.ish}</span><span><h2>${t('ish')}</h2><p>${t('ishDesc')}</p></span><span class="soon">${t('soonTag')}</span></button></div>`);
+    // 2026-12-03, egasi: Mustaqil ish va Referat alohida bo'limlar — hammaga; Kurs ishi, Maqola, O'quvchi (Loyiha ishi) — faqat adminlarga
+    h+=tool('prez','prez',t('prez'),t('prezDesc'))+(ISH_LIVE||UNL?ixCard(0,t('ish'),t('ishDesc'),'blue')+ixCard(1,t('refT'),t('refDesc'),'blue')+`${isQuiz()?quizCard():''}</div>`:`<button class="tool" onclick="ishSoon()"><span class="tool-ic blue">${IC.ish}</span><span><h2>${t('ish')}</h2><p>${t('ishDesc')}</p></span><span class="soon">${t('soonTag')}</span></button></div>`);
     const more=isQuiz()?crossRow():row('quiz',t('testS'),t('testSDesc'));
     if(more) h+=`<div class="sec-title">${t('more')}</div><div class="list">${more}</div>`;
   }else{
@@ -2609,6 +2610,7 @@ const IX=(()=>{
   const LGX=()=>AC()?LGA:LG;
   const FLD=()=>s.type===3?['stu','uni','fac','tea']:FIELDS;
   const PAGES={0:[10,15,20,25,30],1:[10,15,20,25,30],2:[20,25,30,35],3:[6,8,10,12]};
+  const KPRICE={20:18000,25:22000,30:25000,35:28000};       // 2026-12-03, egasi: kurs ishi narxlari (hozircha faqat adminlarda, pul olinmaydi)
   const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem('ix_'+k));return v==null?d:v}catch(e){return d}};
   const sv=(k,v)=>{try{localStorage.setItem('ix_'+k,JSON.stringify(v))}catch(e){}};
   const s={type:0,pages:10,tier:0,plan:0,items:['','',''],cover:ld('cover',0),fmt:0,lang:0,titul:false,
@@ -2668,7 +2670,7 @@ const IX=(()=>{
     const opts=PAGES[s.type]; if(!opts.includes(s.pages)) s.pages=opts[1];
     const idx=opts.indexOf(s.pages), st=100/(opts.length-1);
     $('ixScale').innerHTML=`<div class="ix-track"><div class="ix-fill" style="width:${idx*st}%"></div></div><span class="ix-bub" style="left:${idx*st}%">${s.pages} ${L('bet')}</span>`+
-      opts.map((n,i)=>`<button type="button" class="ix-tick ${i<=idx?'on':''} ${i===idx?'cur':''}" style="left:${i*st}%" aria-label="${n} ${L('bet')}" onclick="IX.set('pages',${n})"><b>${n}</b><i></i><span>${ac?'':sum(PRICE[n][s.tier])}</span></button>`).join('');
+      opts.map((n,i)=>`<button type="button" class="ix-tick ${i<=idx?'on':''} ${i===idx?'cur':''}" style="left:${i*st}%" aria-label="${n} ${L('bet')}" onclick="IX.set('pages',${n})"><b>${n}</b><i></i><span>${s.type===2?sum(KPRICE[n]):ac?'':sum(PRICE[n][s.tier])}</span></button>`).join('');
     // tarif (kurs ishi / maqolada — tarkibi)
     const TI=[{n:L('t0'),d:L('t0d'),ic:'⚡',c:'var(--blue)',inf:L('t0i')},{n:L('t1'),d:L('t1d'),ic:'🎓',c:'var(--violet)',inf:L('t1i')}];
     document.querySelector('#ish [data-ix="tier"]').textContent=ac?L('what'):L('tier');
@@ -2709,8 +2711,10 @@ const IX=(()=>{
     document.querySelector('#ish [data-ix="hint"]').textContent=s.type===2?L('kHint'):s.type===3?L('mHint'):L('hint');
     // jami
     if(ac){
-      $('ixSumL').textContent=s.pages+' '+L('bet')+' · '+(s.type===2?L('kTime'):L('mTime')); $('ixSumR').textContent=L('test');
-      $('ixBal').textContent=''; $('ixCta').textContent=L('cta2',{d:dn}); return;
+      $('ixSumL').textContent=s.pages+' '+L('bet')+' · '+(s.type===2?L('kTime'):L('mTime'));
+      $('ixSumR').textContent=s.type===2?sum(KPRICE[s.pages])+' '+L('som'):L('test');
+      $('ixBal').textContent=s.type===2?L('admin'):'';
+      $('ixCta').textContent=s.type===2?L('cta',{d:dn,p:sum(KPRICE[s.pages])+' '+L('som')}):L('cta2',{d:dn}); return;
     }
     const price=PRICE[s.pages][s.tier];
     $('ixSumL').textContent=(s.tier?L('t1'):L('t0'))+' · '+s.pages+' '+L('bet'); $('ixSumR').textContent=sum(price)+' '+L('som');
