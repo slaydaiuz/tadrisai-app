@@ -2688,10 +2688,14 @@ const IX=(()=>{
     $('ixTitulSt').textContent=s.type===3?(filled===FK.length?L('aDone'):L('aPart',{n:filled,m:FK.length})):filled===5?L('tDone'):L('tPart',{n:filled});
     $('ixTPanel').classList.toggle('on',s.titul); $('ixTitulChev').textContent=s.titul?'▴':'▾';
     document.querySelector('#ish .ix-live').style.display=s.type===3?'none':'';
-    if(s.titul&&s.type!==3) $('ixLive').innerHTML=cover(s.type===2?'minimal':CV[s.cover].k,130);
+    const KCV=[{k:'logo',n:'1-titul'},{k:'gerb',n:'2-titul'}];   // 2026-12-03: kurs ishi — 2 xil titul (vazirlik logotipi / gerb)
+    const kimg=(k,w)=>`<img src="img/kurs_${k}.png" alt="" style="width:${w}px;border-radius:6px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)">`;
+    if(s.titul&&s.type!==3) $('ixLive').innerHTML=s.type===2?kimg(KCV[s.kcover||0].k,130):cover(CV[s.cover].k,130);
     // dizayn (kurs ishi va maqolada bitta rasmiy ko'rinish)
-    $('ixCovers').parentElement.style.display=ac?'none':'';
-    $('ixCovers').innerHTML=ac?'':CV.map((c,i)=>`<button type="button" aria-pressed="${s.cover===i}" onclick="IX.set('cover',${i})">${cover(c.k,96)}<span>${c.n}</span></button>`).join('');
+    $('ixCovers').parentElement.style.display=s.type===3?'none':'';
+    $('ixCovers').innerHTML=s.type===3?'':s.type===2?KCV.map((c,i)=>`<button type="button" aria-pressed="${(s.kcover||0)===i}" onclick="IX.set('kcover',${i})">${kimg(c.k,96)}<span>${c.n}</span></button>`).join(''):
+      CV.map((c,i)=>`<button type="button" aria-pressed="${s.cover===i}" onclick="IX.set('cover',${i})">${cover(c.k,96)}<span>${c.n}</span></button>`).join('');
+    document.querySelector('#ish [data-ix="bigger"]').style.display=s.type===2?'none':'';   // kurs ishida titul rasmi o'zi ko'rinadi
     if($('ixBig').classList.contains('on')){$('ixBigCv').innerHTML=cover(CV[s.cover].k,230);$('ixBigNm').textContent=CV[s.cover].n;$('ixBigDs').textContent=L(CV[s.cover].d)}
     // format, til
     $('ixFmt').innerHTML=[['DOCX',L('docx')],['PDF',L('pdf')]].map((x,i)=>`<button type="button" aria-pressed="${s.fmt===i}" onclick="IX.set('fmt',${i})">${x[0]}<small>${x[1]}</small></button>`).join('');
@@ -2744,7 +2748,7 @@ const IX=(()=>{
       if(!ac&&KNOWN&&!UNL&&BALANCE<price){ openTopup(price-BALANCE); return; }
       const i=s.info;
       const data={mode:'ish',lang,doc_lang:LGX()[s.lang][1],as:'student',role,topic,subject:val('ixSubj'),size:s.pages,
-        doc_type:['ish','referat','kurs','maqola'][s.type],cover:CV[s.cover].k,ish_tier:s.tier?'ortacha':'standart',fmt:s.fmt?'pdf':'docx',
+        doc_type:['ish','referat','kurs','maqola'][s.type],cover:CV[s.cover].k,kurs_cover:['logo','gerb'][s.kcover||0],ish_tier:s.tier?'ortacha':'standart',fmt:s.fmt?'pdf':'docx',
         ministry:(i.ministry||'').trim(),notes:val('ixNotes'),plan,university:(i.uni||'').trim(),faculty:(i.fac||'').trim(),
         student:(i.stu||'').trim(),group:(i.grp||'').trim(),teacher:(i.tea||'').trim(),city:(i.city||'').trim()};
       sendOrder(data);
