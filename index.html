@@ -543,7 +543,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .pms button.pm-off{opacity:.45;cursor:not-allowed;filter:grayscale(1);padding-top:8px;padding-bottom:8px}
 .pms button.pm-off::before{display:none}
 .pms button.pm-off small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.2}
-.pm-payme{color:#22B8C8} .pm-click{color:#3B8EF0} .pm-paynet{color:#16A34A} .pm-card{color:#F5B83D;line-height:1.1} .pm-card span{display:block;font-size:13px;font-weight:700} .pm-logos{display:flex;gap:5px;justify-content:center;margin-top:6px;font-style:normal} .pm-logos b{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:6px;width:46px;height:26px;box-shadow:0 1px 3px rgba(0,0,0,.3)} .pm-logos img{max-width:38px;max-height:20px;width:auto;height:auto;display:block}
+.pm-payme{color:#22B8C8} .pm-click{color:#3B8EF0} .pm-paynet{color:#16A34A} .pm-card{color:#F5B83D;line-height:1.1} .pm-card span{display:block;font-size:13px;font-weight:700} .pm-logos{display:flex;gap:5px;justify-content:center;margin-top:6px;font-style:normal} .pm-logos b{display:inline-flex;align-items:center;gap:3px;background:#fff;color:#1E293B;border-radius:6px;height:21px;padding:0 5px;font-size:10px;font-weight:700;letter-spacing:.1px;box-shadow:0 1px 3px rgba(0,0,0,.3);white-space:nowrap} .pm-logos img{height:12px;width:auto;display:block}
 /* Payme/Click/Paynet: chegara bo'ylab aylanib yuradigan nur */
 @property --pa{syntax:'<angle>';inherits:false;initial-value:0deg}
 .pms button{position:relative;isolation:isolate}
@@ -1177,7 +1177,7 @@ body.tg-nopay .site-card{display:block}
     <div class="pms" id="pms">
       <button type="button" class="pm-payme" data-pm="payme" onclick="setPm('payme')">Payme</button>
       <button type="button" class="pm-click" data-pm="click" onclick="setPm('click')">Click</button>
-      <button type="button" class="pm-card" data-pm="card" onclick="setPm('card')"><span data-i18n="pmCard"></span><i class="pm-logos"><b><img src="img/uzcard.svg" alt="Uzcard"></b><b><img src="img/humo.svg" alt="Humo"></b></i></button>
+      <button type="button" class="pm-card" data-pm="card" onclick="setPm('card')"><span data-i18n="pmCard"></span><i class="pm-logos"><b>Uzcard<img src="img/uzcard-ic.svg" alt=""></b><b>Humo<img src="img/humo-ic.svg" alt=""></b></i></button>
     </div>
     <button type="button" class="morepm" onclick="openMore()"><span class="ic3"><span>U</span><span>A</span><span>QR</span><span>P</span></span><span class="tx" data-i18n="moreLbl"></span><em data-i18n="moreBtn"></em></button>
     <div class="paysum" id="paySum"></div>
