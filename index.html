@@ -543,7 +543,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .pms button.pm-off{opacity:.45;cursor:not-allowed;filter:grayscale(1);padding-top:8px;padding-bottom:8px}
 .pms button.pm-off::before{display:none}
 .pms button.pm-off small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.2}
-.pm-payme{color:#22B8C8} .pm-click{color:#3B8EF0} .pm-paynet{color:#16A34A} .pm-card{color:#F5B83D;line-height:1.15} .pm-card span{display:block;font-size:15px} .pm-card small{display:block;font-size:11px;font-weight:600;opacity:.75;margin-top:3px}
+.pm-payme{color:#22B8C8} .pm-click{color:#3B8EF0} .pm-paynet{color:#16A34A} .pm-card{color:#F5B83D;line-height:1.1} .pm-card span{display:block;font-size:13px;font-weight:700} .pm-logos{display:flex;gap:5px;justify-content:center;margin-top:6px;font-style:normal} .pm-logos b{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:6px;width:46px;height:26px;box-shadow:0 1px 3px rgba(0,0,0,.3)} .pm-logos img{max-width:38px;max-height:20px;width:auto;height:auto;display:block}
 /* Payme/Click/Paynet: chegara bo'ylab aylanib yuradigan nur */
 @property --pa{syntax:'<angle>';inherits:false;initial-value:0deg}
 .pms button{position:relative;isolation:isolate}
@@ -1177,7 +1177,7 @@ body.tg-nopay .site-card{display:block}
     <div class="pms" id="pms">
       <button type="button" class="pm-payme" data-pm="payme" onclick="setPm('payme')">Payme</button>
       <button type="button" class="pm-click" data-pm="click" onclick="setPm('click')">Click</button>
-      <button type="button" class="pm-card" data-pm="card" onclick="setPm('card')"><span data-i18n="pmCard"></span><small>Uzcard · Humo</small></button>
+      <button type="button" class="pm-card" data-pm="card" onclick="setPm('card')"><span data-i18n="pmCard"></span><i class="pm-logos"><b><img src="img/uzcard.svg" alt="Uzcard"></b><b><img src="img/humo.svg" alt="Humo"></b></i></button>
     </div>
     <button type="button" class="morepm" onclick="openMore()"><span class="ic3"><span>U</span><span>A</span><span>QR</span><span>P</span></span><span class="tx" data-i18n="moreLbl"></span><em data-i18n="moreBtn"></em></button>
     <div class="paysum" id="paySum"></div>
@@ -1601,7 +1601,7 @@ function qzTexts(){
     return lang==='uzn'?UZN.deep(QR.uz):(QR[lang]||(['kk','ky','tg'].includes(lang)?Object.assign({},QR.ru,(window.L3&&L3[lang]&&L3[lang].QR)||{}):['de','fr'].includes(lang)?Object.assign({},QR.en,(window.L4&&L4[lang]&&L4[lang].QR)||{}):QR.uz));           // 2026-11-16: hamma tilda
 }
 function quizCard(){
-  const r=qzTexts(), b=SRV.quiz_free||isAdmin()?r.tr:NEWUI()?'':r.nw;      // 2026-12-02, egasi: yangi ko'rinishda «YANGI» so'zi yo'q
+  const r=qzTexts(), b=SRV.quiz_free||isAdmin()?r.tr:'';      // 2026-12-03, egasi: «YANGI» so'zi hammadan olib tashlandi
   return `<button class="tool" onclick="QZ.open()"><span class="tool-ic green">${IC.quizA}</span><span><h2>${r.t}</h2><p>${r.td}</p></span><span class="go">${IC.arrow}</span>${b?`<span class="tbadge">${b}</span>`:''}</button>`;
 }
 function crossRow(){                           // krossvord — hozircha faqat sinovchilarga (admin)
@@ -1614,7 +1614,7 @@ function row(ic,title,desc){
     const r=qzTexts();
     const tag=`<span class="soon" style="background:rgba(16,185,129,.18);color:#10B981">${r.tr}</span>`;
     const cross=isAdmin()||SRV.quiz_cross!==false;      // krossvord hozircha faqat sinovchilarga
-    const ttag=SRV.quiz_free||isAdmin()||NEWUI()?tag:`<span class="soon" style="background:rgba(16,185,129,.18);color:#10B981">${r.nw}</span>`;
+    const ttag=SRV.quiz_free||isAdmin()?tag:'';         // 2026-12-03, egasi: «YANGI» yozuvi olib tashlandi
     return `<button class="row" onclick="QZ.open()"><span class="row-ic">${IC.test}</span><span class="txt"><b>${r.t}</b><i>${r.td}</i></span>${ttag}</button>`+
       (cross?`<button class="row" onclick="QZ.openCross()"><span class="row-ic">${IC.quiz}</span><span class="txt"><b>${r.c}</b><i>${r.cd}</i></span>${tag}</button>`:'');
   }
