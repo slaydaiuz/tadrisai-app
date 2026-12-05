@@ -1084,7 +1084,7 @@ body.tg-nopay .site-card{display:block}
     <div class="ix-sec"><label class="ix-lbl" for="ixSubj" data-ix="subj">Fan</label>
       <input autocomplete="off" class="ix-in" id="ixSubj" data-ixph="subjPh" placeholder="Masalan: Iqtisodiyot nazariyasi" oninput="IX.draw()"></div>
 
-    <div class="ix-sec"><div class="ix-lbl" data-ix="pages">Betlar soni</div><div class="ix-scale" id="ixScale"></div></div>
+    <div class="ix-sec"><div class="ix-lbl" data-ix="pages">Betlar soni</div><div class="ix-scale" id="ixScale"></div><div id="ixFirst" hidden style="margin-top:26px;padding:10px 12px;border-radius:12px;background:rgba(250,204,21,.12);color:#facc15;font-weight:700;font-size:14px;text-align:center"></div></div>
 
     <div class="ix-sec"><div class="ix-lbl" data-ix="tier">Tarif</div><div class="ix-tiers" id="ixTiers"></div><div class="ix-info" id="ixTierInfo"></div></div>
 
@@ -2657,6 +2657,8 @@ const IX=(()=>{
   const PAGES={0:[10,15,20,25,30],1:[10,15,20,25,30],2:[20,25,30,35],3:[6,8,10,12]};
   const KPRICE={20:11990,25:13990,30:15990,35:17990};       // 2026-12-05, egasi: Byudjetga o'tgach arzonlashdi (oldin 18/22/25/28 ming)
   const KP=n=>(SRV.kfirst&&!UNL)?Math.min(SRV.kfirst,KPRICE[n]):KPRICE[n];   // birinchi kurs ishi — 10 000 so'm (har akkauntga bir marta)
+  const KFN={uz:'🎁 Birinchi marta foydalanish uchun hammasi {p} so‘m',uzn:'🎁 Birinchi marta foydalanish uchun hammasi {p} so‘m',
+    kaa:'🎁 Birinshi ret paydalanıw ushın hámmesi {p} sum',ru:'🎁 Первый раз — любой объём за {p} сум',en:'🎁 First time — any size for {p} UZS'};
   const KFT={uz:'birinchi kurs ishi',uzn:'birinchi kurs ishi',kaa:'birinshi kurs jumısı',ru:'первая курсовая',en:'first course paper'};
   const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem('ix_'+k));return v==null?d:v}catch(e){return d}};
   const sv=(k,v)=>{try{localStorage.setItem('ix_'+k,JSON.stringify(v))}catch(e){}};
@@ -2740,6 +2742,8 @@ const IX=(()=>{
       sc.classList.remove('snap'); f.style.width=was+'%'; b.style.left=was+'%'; void f.offsetWidth;
       sc.classList.add('snap'); f.style.width=sc._pct+'%'; b.style.left=sc._pct+'%';
     }
+    {const fe=$('ixFirst'), on=s.type===2&&KP(35)<KPRICE[35];   // 2026-12-05, egasi: birinchi marta — hamma hajm 10 000 so'm
+     fe.hidden=!on; if(on) fe.textContent=(KFN[lang]||KFN.uz).replace('{p}',sum(SRV.kfirst));}
     // tarif (kurs ishi / maqolada — tarkibi)
     const TI=[{n:L('t0'),d:L('t0d'),ic:'⚡',c:'var(--blue)',inf:L('t0i')},{n:L('t1'),d:L('t1d'),ic:'🎓',c:'var(--violet)',inf:L('t1i')}];
     document.querySelector('#ish [data-ix="tier"]').textContent=ac?L('what'):L('tier');
