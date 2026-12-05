@@ -1910,6 +1910,7 @@ async function refreshMe(){
     if(typeof d.newui==='boolean'&&d.newui!==SRV.newui){SRV.newui=d.newui; renderHome()}   // 2026-12-02: yangi ko'rinish (admin, yordamchi admin, sinovchi)
     if(typeof d.quiz==='boolean'&&d.quiz!==SRV.quiz){SRV.quiz=d.quiz; renderHome(); try{renderFiles()}catch(e){}}
     SRV.quiz_left=(typeof d.quiz_left==='number')?d.quiz_left:null;
+    SRV.kfirst=(typeof d.kurs_first==='number')?d.kurs_first:0;   // 2026-12-05: birinchi kurs ishi narxi (0 — chegirma yo'q)
     SRV.site=d.site===true; SRV.wlogin=d.web_login||null;
     {const ac=$('atlasCard'); if(ac) ac.classList.toggle('on',WEB&&(d.admin===true||d.atlas===true));}   // 2026-11-23: atlas — admin va sinovchilar
     SRV.nopay=!WEB&&d.nopay===true; document.body.classList.toggle('tg-nopay',SRV.nopay); try{localStorage.setItem('tadris_nopay',SRV.nopay?'1':'')}catch(e){}
@@ -2654,7 +2655,9 @@ const IX=(()=>{
   const LGX=()=>AC()?LGA:LG;
   const FLD=()=>s.type===3?['stu','uni','fac','tea']:FIELDS;
   const PAGES={0:[10,15,20,25,30],1:[10,15,20,25,30],2:[20,25,30,35],3:[6,8,10,12]};
-  const KPRICE={20:18000,25:22000,30:25000,35:28000};       // 2026-12-03, egasi: kurs ishi narxlari; 2026-12-04 dan hammaga (adminlardan olinmaydi)
+  const KPRICE={20:11990,25:13990,30:15990,35:17990};       // 2026-12-05, egasi: Byudjetga o'tgach arzonlashdi (oldin 18/22/25/28 ming)
+  const KP=n=>(SRV.kfirst&&!UNL)?Math.min(SRV.kfirst,KPRICE[n]):KPRICE[n];   // birinchi kurs ishi — 10 000 so'm (har akkauntga bir marta)
+  const KFT={uz:'birinchi kurs ishi',uzn:'birinchi kurs ishi',kaa:'birinshi kurs jumısı',ru:'первая курсовая',en:'first course paper'};
   const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem('ix_'+k));return v==null?d:v}catch(e){return d}};
   const sv=(k,v)=>{try{localStorage.setItem('ix_'+k,JSON.stringify(v))}catch(e){}};
   const s={type:0,pages:10,tier:0,plan:0,items:['','',''],cover:ld('cover',0),fmt:0,lang:0,titul:false,
@@ -2731,7 +2734,7 @@ const IX=(()=>{
     }
     sc._pct=idx*st;
     sc.innerHTML=`<div class="ix-track"><div class="ix-fill" style="width:${idx*st}%"></div></div><span class="ix-bub" style="left:${idx*st}%">${s.pages} ${L('bet')}</span>`+
-      opts.map((n,i)=>`<button type="button" class="ix-tick ${i<=idx?'on':''} ${i===idx?'cur':''}" style="left:${i*st}%" aria-label="${n} ${L('bet')}" onclick="IX.set('pages',${n})"><b>${n}</b><i></i><span>${s.type===2?sum(KPRICE[n]):ac?'':sum(PRICE[n][s.tier])}</span></button>`).join('');
+      opts.map((n,i)=>`<button type="button" class="ix-tick ${i<=idx?'on':''} ${i===idx?'cur':''}" style="left:${i*st}%" aria-label="${n} ${L('bet')}" onclick="IX.set('pages',${n})"><b>${n}</b><i></i><span>${s.type===2?sum(KP(n)):ac?'':sum(PRICE[n][s.tier])}</span></button>`).join('');
     if(s.type===2&&was!==undefined&&was!==sc._pct){                // magnit: eski joydan yangisiga sakrab o'tadi
       const f=sc.querySelector('.ix-fill'), b=sc.querySelector('.ix-bub');
       sc.classList.remove('snap'); f.style.width=was+'%'; b.style.left=was+'%'; void f.offsetWidth;
@@ -2827,9 +2830,12 @@ const IX=(()=>{
     // jami
     if(ac){
       $('ixSumL').textContent=s.pages+' '+L('bet')+' · '+(s.type===2?L('kTime'):L('mTime'));
-      $('ixSumR').textContent=s.type===2?sum(KPRICE[s.pages])+' '+L('som'):L('test');
+      if(s.type===2&&KP(s.pages)<KPRICE[s.pages]){   // birinchi kurs ishi chegirmasi: eski narx chizilgan
+        $('ixSumR').innerHTML=`<s style="opacity:.5;font-weight:500;margin-right:6px">${sum(KPRICE[s.pages])}</s>${sum(KP(s.pages))} ${L('som')}`;
+        $('ixSumL').textContent+=' · '+(KFT[lang]||KFT.uz);
+      } else $('ixSumR').textContent=s.type===2?sum(KPRICE[s.pages])+' '+L('som'):L('test');
       $('ixBal').textContent=s.type===2?(UNL?L('admin'):L('bal',{b:sum(BALANCE)+' '+L('som')})):'';
-      $('ixCta').textContent=s.type===2?L('cta',{d:dn,p:sum(KPRICE[s.pages])+' '+L('som')}):L('cta2',{d:dn}); return;
+      $('ixCta').textContent=s.type===2?L('cta',{d:dn,p:sum(KP(s.pages))+' '+L('som')}):L('cta2',{d:dn}); return;
     }
     const price=PRICE[s.pages][s.tier];
     $('ixSumL').textContent=(s.tier?L('t1'):L('t0'))+' · '+s.pages+' '+L('bet'); $('ixSumR').textContent=sum(price)+' '+L('som');
@@ -2870,7 +2876,7 @@ const IX=(()=>{
       if(!topic){ $('ixTopic').focus(); toast('✍️',L('noTopic')); return; }
       const plan=s.plan?s.items.map(x=>x.trim()).filter(Boolean):[];
       if(s.plan&&!plan.length){ toast('✍️',L('noPlan')); return; }
-      const ac=AC(), price=s.type===2?KPRICE[s.pages]:ac?0:PRICE[s.pages][s.tier];     // 2026-12-04: kurs ishi pullik (hammaga)
+      const ac=AC(), price=s.type===2?KP(s.pages):ac?0:PRICE[s.pages][s.tier];     // 2026-12-04: kurs ishi pullik (hammaga)
       if(price&&KNOWN&&!UNL&&BALANCE<price){ openTopup(price-BALANCE); return; }
       const i=s.info;
       const data={mode:'ish',lang,doc_lang:LGX()[s.lang][1],as:'student',role,topic,subject:val('ixSubj'),size:s.pages,
