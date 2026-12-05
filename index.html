@@ -2734,7 +2734,7 @@ const IX=(()=>{
     }
     sc._pct=idx*st;
     sc.innerHTML=`<div class="ix-track"><div class="ix-fill" style="width:${idx*st}%"></div></div><span class="ix-bub" style="left:${idx*st}%">${s.pages} ${L('bet')}</span>`+
-      opts.map((n,i)=>`<button type="button" class="ix-tick ${i<=idx?'on':''} ${i===idx?'cur':''}" style="left:${i*st}%" aria-label="${n} ${L('bet')}" onclick="IX.set('pages',${n})"><b>${n}</b><i></i><span>${s.type===2?sum(KP(n)):ac?'':sum(PRICE[n][s.tier])}</span></button>`).join('');
+      opts.map((n,i)=>`<button type="button" class="ix-tick ${i<=idx?'on':''} ${i===idx?'cur':''}" style="left:${i*st}%" aria-label="${n} ${L('bet')}" onclick="IX.set('pages',${n})"><b>${n}</b><i></i><span>${s.type===2?(KP(n)<KPRICE[n]?`<s style="opacity:.5;font-weight:500">${sum(KPRICE[n])}</s><br>${sum(KP(n))}`:sum(KPRICE[n])):ac?'':sum(PRICE[n][s.tier])}</span></button>`).join('');
     if(s.type===2&&was!==undefined&&was!==sc._pct){                // magnit: eski joydan yangisiga sakrab o'tadi
       const f=sc.querySelector('.ix-fill'), b=sc.querySelector('.ix-bub');
       sc.classList.remove('snap'); f.style.width=was+'%'; b.style.left=was+'%'; void f.offsetWidth;
