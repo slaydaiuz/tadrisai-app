@@ -2290,8 +2290,7 @@ document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='fMav'&&mode
 function setDocLang(l){docLang=l;store.set('docLang',l);syncDocLang();syncSize()}
 function syncDocLang(){
   if(!docLang) docLang=store.get('docLang')||lang;
-  if(!UNL&&['kk','ky','tg'].includes(docLang)) docLang=lang;   // de/fr 2026-11-28 dan hammaga   // 2026-11-22: qozoq, qirg'iz, tojik — hozircha faqat admin
-  document.querySelectorAll('.nl-adm').forEach(b=>b.style.display=UNL?'':'none');
+  document.querySelectorAll('.nl-adm').forEach(b=>b.style.display='');   // 2026-12-07: kk/ky/tg hammaga
   document.querySelectorAll('[data-dl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dl===docLang));
   $('docLangWrap').style.display=mode==='prez'?'block':'none';
   syncEnd();
@@ -2643,7 +2642,7 @@ const IX=(()=>{
     zamonaviy:{fr:'#5B9BD5',tx:'#5B9BD5',ti:'#2E74B5',sz:{min:12,uni:16,fac:12,subj:16,work:42,topic:16,by:14,chk:14,foot:14},al:{},def:'left',
       pos:{min:22.2,uni:41.8,fac:55.5,subj:99,work:116,topic:167.2,by:223.5,chk:258.5,foot:272}}};
   const LG=[["O'zbekcha (lotin)",'uz'],['Qaraqalpaqsha','kaa'],['Özbekça (yangi alifbo)','uzn'],['Ўзбекча (кирилл)','uzc'],['Русский','ru'],['English','en']]
-    .concat([['Deutsch','de'],['Français','fr']]).concat(UNL?[['Қазақша','kk'],['Кыргызча','ky'],['Тоҷикӣ','tg']]:[]);   // yangi tillar hozircha faqat adminga
+    .concat([['Deutsch','de'],['Français','fr']]).concat([['Қазақша','kk'],['Кыргызча','ky'],['Тоҷикӣ','tg']]);   // 2026-12-07: hammaga
   const FIELDS=['ministry','uni','fac','stu','grp','tea','city'];
   const AC=()=>s.type>=2;                                    // kurs ishi yoki maqola
   const LGA=LG.filter(x=>['uz','uzn','uzc','ru','en'].includes(x[1]));   // kurs ishi / maqola tillari (qoraqalpoq hozircha yo'q)
@@ -2921,7 +2920,7 @@ function renderAll(){
   renderHome(); renderForm(); renderProfile(); renderFiles();
 }
 const menu=$('langMenu');
-Object.entries(Object.assign({},LANGS,{de:'Deutsch',fr:'Français'},UNL?{kk:'Қазақша',ky:'Кыргызча',tg:'Тоҷикӣ'}:{})).forEach(([k,n])=>{const b=document.createElement('button');b.className='lang-item';b.dataset.l=k;b.innerHTML=`<span>${n}</span><small>${LCODE(k)}</small>`;b.onclick=()=>{lang=k;store.set('lang',k);menu.classList.remove('open');renderAll()};menu.appendChild(b)});
+Object.entries(Object.assign({},LANGS,{de:'Deutsch',fr:'Français'},{kk:'Қазақша',ky:'Кыргызча',tg:'Тоҷикӣ'})).forEach(([k,n])=>{const b=document.createElement('button');b.className='lang-item';b.dataset.l=k;b.innerHTML=`<span>${n}</span><small>${LCODE(k)}</small>`;b.onclick=()=>{lang=k;store.set('lang',k);menu.classList.remove('open');renderAll()};menu.appendChild(b)});
 $('langBtn').onclick=e=>{e.stopPropagation();menu.classList.toggle('open')};
 document.addEventListener('click',e=>{if(!e.target.closest('.lang-wrap'))menu.classList.remove('open')});
 
