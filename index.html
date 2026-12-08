@@ -1221,7 +1221,7 @@ body.tg-nopay .site-card{display:block}
     <div class="cardbox" id="cardBox" style="display:none">
       <div class="cb-row"><input id="cbNum" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" oninput="cbFmtNum(this)"><input id="cbExp" class="cb-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" oninput="cbFmtExp(this)"></div>
       <div class="cb-code" id="cbCode" style="display:none"><div class="cb-lbl" id="cbLbl"></div>
-        <div class="cb-row"><input id="cbOtp" inputmode="text" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="SMS kod" oninput="cbOtpIn(this)"><span class="cb-tm" id="cbTm">1:00</span></div></div>
+        <div class="cb-row"><input id="cbOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="200" placeholder="SMS kod" oninput="cbOtpIn(this)"><span class="cb-tm" id="cbTm">1:00</span></div></div>
     </div>
     <div class="paysum" id="paySum"></div>
     <button class="cta" id="payBtn" type="button" onclick="payNow()"></button>
@@ -1897,7 +1897,10 @@ var CB={stage:'enter',order:null,until:0,timer:null,phone:''};
 function luhnOk(n){let s=0,a=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return s%10===0}
 function cbFmtNum(el){const r=el.value.replace(/\D/g,'').slice(0,16); el.value=r.replace(/(.{4})(?=.)/g,'$1 '); if(r.length===16&&!$('cbExp').value) cbFocus('cbExp')}
 function cbFmtExp(el){let r=el.value.replace(/\D/g,'').slice(0,4); if(r.length>=3) r=r.slice(0,2)+'/'+r.slice(2); el.value=r}
-function cbOtpIn(el){const v=el.value.replace(/[^0-9A-Za-z]/g,'').slice(0,12); if(v!==el.value) el.value=v;
+/* SMS kodi: inPAY faqat raqamni qabul qiladi. SMS butunligicha qo'yilsa ham ichidagi 4–8 xonali raqam olinadi */
+function cbCode(v){v=String(v); const k=v.match(/(?:kod|code|код|parol|otp)\D{0,12}(\d{4,8})/i); if(k) return k[1];
+  const g=(v.match(/\d+/g)||[]).filter(x=>x.length>=4&&x.length<=8); return g[0]||v.replace(/\D/g,'').slice(0,8)}
+function cbOtpIn(el){const v=cbCode(el.value); if(el.value.length>8||/\D/.test(el.value)) el.value=v;
   const c=v.length>=4, btn=$('payBtn'); btn.textContent=c?t('payBtn').replace('{x}',money(amt)):t('cbEnterCode'); btn.disabled=!c}   // faqat tugma — sahifa qayta chizilmaydi   // kodda harflar ham bor
 function cbReset(){clearInterval(CB.timer); CB={stage:'enter',order:null,until:0,timer:null,phone:''};
   const c=$('cbCode'); if(c) c.style.display='none'; const o=$('cbOtp'); if(o) o.value=''}
@@ -1921,7 +1924,7 @@ async function cardPay(){
   clearInterval(CB.timer); CB.timer=setInterval(cbTick,1000); cbTick(); renderTopup(); setTimeout(()=>cbFocus('cbOtp'),50);
 }
 async function cardVerify(){
-  const btn=$('payBtn'), code=$('cbOtp').value; if(code.length<4||btn.dataset.busy) return;
+  const btn=$('payBtn'), code=cbCode($('cbOtp').value); if(code.length<4||btn.dataset.busy) return;
   btn.dataset.busy='1'; btn.textContent=t('cbPaying'); btn.disabled=true; clearInterval(CB.timer);
   let d=null; try{d=await api('/card/verify',{order_id:CB.order,code},45000)}catch(e){d=null}
   delete btn.dataset.busy; btn.disabled=false;
@@ -1946,7 +1949,7 @@ function renderTopup(){
   $('payBtn').textContent=!ok?t('minSum').replace('{x}',money(MIN)):(pm?t('payBtn').replace('{x}',money(amt)):t('pickPm'));
   $('payBtn').disabled=!ok; $('payOferta').innerHTML=t('payOferta');
   {const cb=pm==='card'&&cardOn(); $('cardBox').style.display=cb?'':'none';
-   if(cb&&ok){ if(CB.stage==='code'){const c=$('cbOtp').value.length>=4; $('payBtn').textContent=c?t('payBtn').replace('{x}',money(amt)):t('cbEnterCode'); $('payBtn').disabled=!c}
+   if(cb&&ok){ if(CB.stage==='code'){const c=cbCode($('cbOtp').value).length>=4; $('payBtn').textContent=c?t('payBtn').replace('{x}',money(amt)):t('cbEnterCode'); $('payBtn').disabled=!c}
      else $('payBtn').textContent=t('cbConfirm') }}
   $('paySum').innerHTML=ok?`<div class="r"><span>${t('sumPay')}</span><b>${money(amt)}</b></div>`+
     (b?`<div class="r g"><span>${b>baseBonus(amt)&&loyPct(amt)?esc(t('lySum').replace('{p}',loyPct(amt))):t('sumBonus')}</span><b>+${money(b)}</b></div>`:'')+
