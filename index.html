@@ -1901,7 +1901,10 @@ function cbFmtExp(el){let r=el.value.replace(/\D/g,'').slice(0,4); if(r.length>=
 function cbCode(v){v=String(v); const k=v.match(/(?:kod|code|код|parol|otp)\D{0,12}(\d{4,8})/i); if(k) return k[1];
   const g=(v.match(/\d+/g)||[]).filter(x=>x.length>=4&&x.length<=8); return g[0]||v.replace(/\D/g,'').slice(0,8)}
 function cbOtpIn(el){const v=cbCode(el.value); if(el.value.length>8||/\D/.test(el.value)) el.value=v;
-  const c=v.length>=4, btn=$('payBtn'); btn.textContent=c?t('payBtn').replace('{x}',money(amt)):t('cbEnterCode'); btn.disabled=!c}   // faqat tugma — sahifa qayta chizilmaydi   // kodda harflar ham bor
+  const c=v.length>=4, btn=$('payBtn'); btn.textContent=c?t('payBtn').replace('{x}',money(amt)):t('cbEnterCode'); btn.disabled=!c   // faqat tugma — sahifa qayta chizilmaydi
+  // egasi: kod to'liq terilgach klaviatura yopilsin va «To'lash» tugmasi ko'rinsin (bank kodlari odatda 6 xonali;
+  // telefon SMS'dan o'zi qo'ysa ham bir yo'la keladi)
+  if(v.length>=6){el.blur(); setTimeout(()=>btn.scrollIntoView({block:'center',behavior:'smooth'}),250)}}   // kodda harflar ham bor
 function cbReset(){clearInterval(CB.timer); CB={stage:'enter',order:null,until:0,timer:null,phone:''};
   const c=$('cbCode'); if(c) c.style.display='none'; const o=$('cbOtp'); if(o) o.value=''}
 function cbTick(){const left=Math.ceil((CB.until-Date.now())/1000);
