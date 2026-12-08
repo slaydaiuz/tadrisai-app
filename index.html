@@ -878,6 +878,7 @@ body.tg-nopay .site-card{display:block}
 .site-bn .i{font-size:22px} .site-bn b{display:block;font-size:14.5px} .site-bn small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 .site-bn em{margin-left:auto;font-style:normal;color:var(--muted)}
 .wl-foot a{color:inherit;text-decoration:underline;cursor:pointer}
+.pms .cw-tx{display:block;font-style:normal;font-size:12px;font-weight:700;color:#F59E0B;margin-top:4px}.pms .pm-wait{opacity:.75}
 </style>
 </head>
 <body>
@@ -1217,7 +1218,7 @@ body.tg-nopay .site-card{display:block}
     <div class="pms" id="pms">
       <button type="button" class="pm-payme" data-pm="payme" onclick="setPm('payme')">Payme</button>
       <button type="button" class="pm-click" data-pm="click" onclick="setPm('click')">Click</button>
-      <button type="button" class="pm-card" data-pm="card" onclick="setPm('card')"><span data-i18n="pmCard"></span><i class="pm-logos"><b>Uzcard<img src="img/uzcard-ic.svg" alt=""></b><b>Humo<img src="img/humo-ic.svg" alt=""></b></i></button>
+      <button type="button" class="pm-card" data-pm="card" onclick="setPm('card')"><span data-i18n="pmCard"></span><i class="pm-logos"><b>Uzcard<img src="img/uzcard-ic.svg" alt=""></b><b>Humo<img src="img/humo-ic.svg" alt=""></b></i><em id="cwTx" class="cw-tx" style="display:none"></em></button>
     </div>
     <!-- 2026-12-08, egasi: karta shu yerning o'zida (inPAY CardSystem) — raqam, muddat → «Tasdiqlash» → SMS kod → «To'lash» -->
     <div class="cardbox" id="cardBox" style="display:none">
@@ -1891,7 +1892,14 @@ function openTopup(need){
 const baseBonus=a=>{let b=0;baseAmounts().forEach(([v,bn])=>{if(a>=v)b=bn});return b};
 const bonusOf=a=>Math.max(baseBonus(a),Math.floor(a*loyPct(a)/100));
 function setAmt(v,own){amt=v||0; if(!own)$('amtOwn').value=''; if(CB.stage==='code') cbReset(); renderTopup()}
-function setPm(v){if(PM_OFF.has(v))return; pm=v; if(v!=='card') cbReset(); renderTopup();
+/* 2026-12-08 22:14, egasi: karta vaqtincha to'xtatilgan — tugmada «… dan keyin ishlaydi» orqaga sanash (server soati bo'yicha) */
+const cardWait=()=>Math.max(0,Math.ceil(((SRV.card_until||0)-Date.now())/1000));
+function cwTick(){const w=cardWait(), el=$('cwTx'), b=document.querySelector('[data-pm="card"]'); if(!el||!b) return;
+  el.style.display=w?'':'none'; b.classList.toggle('pm-wait',!!w);
+  if(w) el.textContent='⏳ '+Math.floor(w/60)+':'+String(w%60).padStart(2,'0')+' dan keyin ishlaydi';
+  else if(window._cwT){clearInterval(window._cwT); window._cwT=null}}
+function cwStart(){cwTick(); if(cardWait()&&!window._cwT) window._cwT=setInterval(cwTick,1000)}
+function setPm(v){if(PM_OFF.has(v))return; if(v==='card'&&cardWait()){cwTick(); toast('⏳','Karta orqali to‘lov '+Math.ceil(cardWait()/60)+' daqiqadan keyin ishlaydi. Hozircha Payme yoki Click’dan foydalaning'); return} pm=v; if(v!=='card') cbReset(); renderTopup();
   if(v==='card'&&cardOn()) setTimeout(()=>cbFocus($('cbNum').value.replace(/\D/g,'').length===16?'cbExp':'cbNum'),80)}
 /* 2026-12-08, egasi: karta maydoniga bosganda sahifa tepaga qochib ketardi — maydon har doim ko'rinadigan joyda turadi
    (klaviatura ochilganda ham): fokusda va ekran o'lchami o'zgarganda karta qutisi o'rtaga keltiriladi. */
@@ -1923,7 +1931,7 @@ function cbReset(){clearInterval(CB.timer); CB={stage:'enter',order:null,until:0
 function cbTick(){const left=Math.ceil((CB.until-Date.now())/1000);
   if(left<=0){cbReset(); toast('⏱',t('cbExpired')); renderTopup(); return}
   $('cbTm').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
-function cbErr(d){if(!d) return t('payErr'); const k={card_num:'cbBadNum',card_exp:'cbBadExp',card_expired:'cbExpCard',rate:'cbRate',code:'cbBadCode',expired:'cbExpired'}[d.error];
+function cbErr(d){if(!d) return t('payErr'); if(d.error==='wait'){SRV.card_until=Date.now()+(d.wait||0)*1000; pm=null; setTimeout(cwStart,0); return 'Karta orqali to‘lov '+Math.ceil((d.wait||60)/60)+' daqiqadan keyin ishlaydi. Hozircha Payme yoki Click’dan foydalaning'} const k={card_num:'cbBadNum',card_exp:'cbBadExp',card_expired:'cbExpCard',rate:'cbRate',code:'cbBadCode',expired:'cbExpired'}[d.error];
   return d.msg||t(k||'payErr')}
 async function cardPay(){
   const btn=$('payBtn'); if(btn.dataset.busy) return;
@@ -1974,6 +1982,7 @@ function renderTopup(){
     (b?`<div class="r g"><span>${b>baseBonus(amt)&&loyPct(amt)?esc(t('lySum').replace('{p}',loyPct(amt))):t('sumBonus')}</span><b>+${money(b)}</b></div>`:'')+
     `<div class="r"><span>${t('sumGet')}</span><b>${money(amt+b)}</b></div>`:'';
   $('paySum').style.display=ok?'':'none';
+  cwStart();
 }
 /* ---------- To'lov ilovaning o'zida (server API orqali) ---------- */
 const PM_NAME={payme:'Payme',click:'Click',paynet:'Paynet',plum:'Plum',card:'inPAY',other:'inPAY'};
@@ -2001,6 +2010,7 @@ async function refreshMe(){
     if(typeof d.live==='boolean') SRV.live=d.live;               // ochilish va chegirma — server soati bo'yicha
     if(typeof d.prem_disc==='number') SRV.disc=d.prem_disc;
     if(typeof d.lx_free==='boolean'&&d.lx_free!==SRV.lx_free){SRV.lx_free=d.lx_free; try{renderHome()}catch(e){}}   // 2026-12-08: birinchi loyiha ishi tekin
+    if(typeof d.card_wait==='number'){SRV.card_until=Date.now()+d.card_wait*1000; if(d.card_wait&&pm==='card'){pm=null; try{renderTopup()}catch(e){}} cwStart()}
     {const c=d.card===true; if(c!==SRV.card){SRV.card=c; try{if($('topup').classList.contains('on')) renderTopup()}catch(e){}}}   // 2026-12-08: karta shu yerda (avval faqat egasiga)
     if(typeof d.admin==='boolean'&&d.admin!==SRV.admin){SRV.admin=d.admin; renderHome(); try{renderFiles()}catch(e){}}
     if(typeof d.newui==='boolean'&&d.newui!==SRV.newui){SRV.newui=d.newui; renderHome()}   // 2026-12-02: yangi ko'rinish (admin, yordamchi admin, sinovchi)
