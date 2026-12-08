@@ -1221,7 +1221,7 @@ body.tg-nopay .site-card{display:block}
     <div class="cardbox" id="cardBox" style="display:none">
       <div class="cb-row"><input id="cbNum" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" oninput="cbFmtNum(this)"><input id="cbExp" class="cb-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" oninput="cbFmtExp(this)"></div>
       <div class="cb-code" id="cbCode" style="display:none"><div class="cb-lbl" id="cbLbl"></div>
-        <div class="cb-row"><input id="cbOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="• • • • • •" oninput="cbOtpIn(this)"><span class="cb-tm" id="cbTm">1:00</span></div></div>
+        <div class="cb-row"><input id="cbOtp" inputmode="text" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="SMS kod" oninput="cbOtpIn(this)"><span class="cb-tm" id="cbTm">1:00</span></div></div>
     </div>
     <div class="paysum" id="paySum"></div>
     <button class="cta" id="payBtn" type="button" onclick="payNow()"></button>
@@ -1889,7 +1889,7 @@ var CB={stage:'enter',order:null,until:0,timer:null,phone:''};
 function luhnOk(n){let s=0,a=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return s%10===0}
 function cbFmtNum(el){const r=el.value.replace(/\D/g,'').slice(0,16); el.value=r.replace(/(.{4})(?=.)/g,'$1 '); if(r.length===16&&!$('cbExp').value) $('cbExp').focus()}
 function cbFmtExp(el){let r=el.value.replace(/\D/g,'').slice(0,4); if(r.length>=3) r=r.slice(0,2)+'/'+r.slice(2); el.value=r}
-function cbOtpIn(el){el.value=el.value.replace(/\D/g,'').slice(0,8); renderTopup()}
+function cbOtpIn(el){const v=el.value.replace(/[^0-9A-Za-z]/g,'').slice(0,12); if(v!==el.value) el.value=v; renderTopup()}   // kodda harflar ham bor
 function cbReset(){clearInterval(CB.timer); CB={stage:'enter',order:null,until:0,timer:null,phone:''};
   const c=$('cbCode'); if(c) c.style.display='none'; const o=$('cbOtp'); if(o) o.value=''}
 function cbTick(){const left=Math.ceil((CB.until-Date.now())/1000);
