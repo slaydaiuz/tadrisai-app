@@ -537,6 +537,17 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 @keyframes cdBlink{to{visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.cd-why i{animation:none}}
 .pms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cardbox{margin-top:10px;padding:12px;border-radius:14px;border:1.5px solid var(--violet);background:var(--chip);animation:cbIn .25s ease}
+@keyframes cbIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.cb-row{display:flex;gap:8px;align-items:center}
+.cb-row input{flex:1;min-width:0;padding:12px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:16px;letter-spacing:.06em;outline:none}
+.cb-row input:focus{border-color:var(--violet)}
+.cb-row input.cb-exp{flex:0 0 92px;text-align:center}
+.cb-code{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.cb-lbl{font-size:12.5px;color:var(--muted);margin-bottom:7px;font-weight:600}
+.cb-tm{flex:0 0 auto;min-width:52px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;color:var(--violet)}
+.okrc{margin:14px auto 0;max-width:320px;text-align:left;font-size:13px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.okrc div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.okrc span{color:var(--muted)}.okrc b{font-weight:700;word-break:break-all;text-align:right}
 .pms button{padding:12px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);font-weight:800;font-size:14px}
 .pms button[aria-pressed="true"]{border-color:var(--violet);background:var(--chip)}
 /* vaqtincha o'chirilgan to'lov usuli (inPAY tomonida texnik ishlar) */
@@ -1206,6 +1217,12 @@ body.tg-nopay .site-card{display:block}
       <button type="button" class="pm-click" data-pm="click" onclick="setPm('click')">Click</button>
       <button type="button" class="pm-card" data-pm="card" onclick="setPm('card')"><span data-i18n="pmCard"></span><i class="pm-logos"><b>Uzcard<img src="img/uzcard-ic.svg" alt=""></b><b>Humo<img src="img/humo-ic.svg" alt=""></b></i></button>
     </div>
+    <!-- 2026-12-08, egasi: karta shu yerning o'zida (inPAY CardSystem) — raqam, muddat → «Tasdiqlash» → SMS kod → «To'lash» -->
+    <div class="cardbox" id="cardBox" style="display:none">
+      <div class="cb-row"><input id="cbNum" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" oninput="cbFmtNum(this)"><input id="cbExp" class="cb-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" oninput="cbFmtExp(this)"></div>
+      <div class="cb-code" id="cbCode" style="display:none"><div class="cb-lbl" id="cbLbl"></div>
+        <div class="cb-row"><input id="cbOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="• • • • • •" oninput="cbOtpIn(this)"><span class="cb-tm" id="cbTm">1:00</span></div></div>
+    </div>
     <div class="paysum" id="paySum"></div>
     <button class="cta" id="payBtn" type="button" onclick="payNow()"></button>
     <p class="paynote" id="payOferta"></p>
@@ -1238,7 +1255,7 @@ body.tg-nopay .site-card{display:block}
 
   <!-- TO'LOV BO'LDI -->
   <section class="screen" id="payok">
-    <div class="pw" style="padding-top:64px"><div class="okring">✅</div><h3 data-i18n="okTitle"></h3><div class="okbig" id="okBig"></div><p id="okSub" style="margin-top:6px"></p><div id="okLoy"></div>
+    <div class="pw" style="padding-top:64px"><div class="okring">✅</div><h3 data-i18n="okTitle"></h3><div class="okbig" id="okBig"></div><p id="okSub" style="margin-top:6px"></p><div id="okRc"></div><div id="okLoy"></div>
       <button type="button" class="cta" style="margin-top:26px" id="okResume" onclick="show(topupBack)"></button>
       <button type="button" class="gbtn dim" id="okHomeBtn" onclick="show('home')" data-i18n="okHome"></button></div>
   </section>
@@ -1581,6 +1598,14 @@ let mode='prez', as='student', size=10;
   tg:"Слайди Premium дар 5–10 дақиқа ба бот меояд",de:"Die Premium-Datei kommt in 5–10 Minuten im Bot an",fr:"Le fichier Premium arrive dans le bot en 5 à 10 minutes"};
   for(const k in H) if(T[k]) T[k].hintPrem=H[k]})();   // 2026-11-28, egasi: Premium vaqti aniq aytilsin
 const n3dOf=s=>Math.max(2,Math.min(s-(s>=8?5:3),Math.floor(s/2)));   // serverdagi deck3d bilan bir xil hisob
+Object.assign(T.uz,{cbConfirm:'Tasdiqlash',cbEnterCode:'SMS kodni kiriting',cbSending:'SMS yuborilmoqda…',cbPaying:"To'lanmoqda…",
+  cbSent:'SMS kod {p} raqamiga yuborildi',cbExpired:"Kod vaqti tugadi — «Tasdiqlash»ni qayta bosing",cbBadNum:"Karta raqami noto'g'ri",
+  cbBadExp:"Karta muddatini MM/YY ko'rinishida kiriting",cbExpCard:'Karta muddati tugagan',cbRate:"Juda ko'p urinish. 10 daqiqadan keyin qayta urinib ko'ring",
+  cbBadCode:"Kod noto'g'ri",cbPending:"To'lov qabul qilindi — balans bir necha soniyada yangilanadi",rcId:'Tranzaksiya ID',rcTime:'Sana',rcCard:'Karta',rcSum:'Summa'});
+Object.assign(T.ru,{cbConfirm:'Подтвердить',cbEnterCode:'Введите SMS-код',cbSending:'Отправляем SMS…',cbPaying:'Оплачиваем…',
+  cbSent:'SMS-код отправлен на {p}',cbExpired:'Время кода истекло — нажмите «Подтвердить» ещё раз',cbBadNum:'Неверный номер карты',
+  cbBadExp:'Введите срок карты в формате ММ/ГГ',cbExpCard:'Срок карты истёк',cbRate:'Слишком много попыток. Повторите через 10 минут',
+  cbBadCode:'Неверный код',cbPending:'Оплата принята — баланс обновится через несколько секунд',rcId:'ID транзакции',rcTime:'Дата',rcCard:'Карта',rcSum:'Сумма'});
 const t=k=>T[lang][k]??T.uz[k]??k;
 const $=id=>document.getElementById(id);
 
@@ -1856,8 +1881,49 @@ function openTopup(need){
 }
 const baseBonus=a=>{let b=0;baseAmounts().forEach(([v,bn])=>{if(a>=v)b=bn});return b};
 const bonusOf=a=>Math.max(baseBonus(a),Math.floor(a*loyPct(a)/100));
-function setAmt(v,own){amt=v||0; if(!own)$('amtOwn').value=''; renderTopup()}
-function setPm(v){if(PM_OFF.has(v))return; pm=v; renderTopup()}
+function setAmt(v,own){amt=v||0; if(!own)$('amtOwn').value=''; if(CB.stage==='code') cbReset(); renderTopup()}
+function setPm(v){if(PM_OFF.has(v))return; pm=v; if(v!=='card') cbReset(); renderTopup()}
+/* ---------- Karta shu yerning o'zida (CardSystem, 2026-12-08) — hozircha faqat egasiga (SRV.card) ---------- */
+const cardOn=()=>SRV.card===true;
+var CB={stage:'enter',order:null,until:0,timer:null,phone:''};
+function luhnOk(n){let s=0,a=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return s%10===0}
+function cbFmtNum(el){const r=el.value.replace(/\D/g,'').slice(0,16); el.value=r.replace(/(.{4})(?=.)/g,'$1 '); if(r.length===16&&!$('cbExp').value) $('cbExp').focus()}
+function cbFmtExp(el){let r=el.value.replace(/\D/g,'').slice(0,4); if(r.length>=3) r=r.slice(0,2)+'/'+r.slice(2); el.value=r}
+function cbOtpIn(el){el.value=el.value.replace(/\D/g,'').slice(0,8); renderTopup()}
+function cbReset(){clearInterval(CB.timer); CB={stage:'enter',order:null,until:0,timer:null,phone:''};
+  const c=$('cbCode'); if(c) c.style.display='none'; const o=$('cbOtp'); if(o) o.value=''}
+function cbTick(){const left=Math.ceil((CB.until-Date.now())/1000);
+  if(left<=0){cbReset(); toast('⏱',t('cbExpired')); renderTopup(); return}
+  $('cbTm').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
+function cbErr(d){if(!d) return t('payErr'); const k={card_num:'cbBadNum',card_exp:'cbBadExp',card_expired:'cbExpCard',rate:'cbRate',code:'cbBadCode',expired:'cbExpired'}[d.error];
+  return d.msg||t(k||'payErr')}
+async function cardPay(){
+  const btn=$('payBtn'); if(btn.dataset.busy) return;
+  if(CB.stage==='code') return cardVerify();
+  const num=$('cbNum').value.replace(/\D/g,''), exp=$('cbExp').value;
+  if(num.length!==16||!luhnOk(num)){toast('💳',t('cbBadNum'));$('cbNum').focus();return}
+  if(!/^\d{2}\/\d{2}$/.test(exp)||+exp.slice(0,2)<1||+exp.slice(0,2)>12){toast('💳',t('cbBadExp'));$('cbExp').focus();return}
+  btn.dataset.busy='1'; const old=btn.textContent; btn.textContent=t('cbSending'); btn.disabled=true;
+  let d=null; try{d=await api('/card/start',{amount:amt,card:num,exp},30000)}catch(e){d=null}
+  delete btn.dataset.busy; btn.disabled=false; btn.textContent=old;
+  if(!d||!d.ok){toast('⚠️',cbErr(d)); renderTopup(); return}
+  CB.stage='code'; CB.order=d.order_id; CB.phone=d.phone||''; CB.until=Date.now()+(d.ttl||60)*1000;
+  $('cbLbl').textContent=t('cbSent').replace('{p}',CB.phone||'').replace('  ',' '); $('cbCode').style.display=''; $('cbOtp').value='';
+  clearInterval(CB.timer); CB.timer=setInterval(cbTick,1000); cbTick(); renderTopup(); setTimeout(()=>$('cbOtp').focus(),50);
+}
+async function cardVerify(){
+  const btn=$('payBtn'), code=$('cbOtp').value; if(code.length<4||btn.dataset.busy) return;
+  btn.dataset.busy='1'; btn.textContent=t('cbPaying'); btn.disabled=true; clearInterval(CB.timer);
+  let d=null; try{d=await api('/card/verify',{order_id:CB.order,code},45000)}catch(e){d=null}
+  delete btn.dataset.busy; btn.disabled=false;
+  if(!d||!d.ok){
+    if(!d||d.error==='expired'||d.error==='auth') cbReset();
+    else {$('cbOtp').value=''; if(Date.now()<CB.until) CB.timer=setInterval(cbTick,1000); else cbReset()}
+    toast('⚠️',cbErr(d)); renderTopup(); return}
+  const order=CB.order; cbReset(); $('cbNum').value=''; $('cbExp').value='';
+  pay={order,m:'card',amount:d.amount,bonus:d.bonus||0,start:Date.now()};
+  if(d.status==='paid') showPaid(d); else {toast('✅',t('cbPending')); renderWait(); show('paywait'); pollPay()}
+}
 function needPm(){const el=$('pms'); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
   el.scrollIntoView({behavior:'smooth',block:'center'}); toast('👆',t('pickPm'))}
 function renderTopup(){
@@ -1870,6 +1936,9 @@ function renderTopup(){
   $('pms').classList.toggle('need',!pm); $('pmHint').style.display=pm?'none':'flex';
   $('payBtn').textContent=!ok?t('minSum').replace('{x}',money(MIN)):(pm?t('payBtn').replace('{x}',money(amt)):t('pickPm'));
   $('payBtn').disabled=!ok; $('payOferta').innerHTML=t('payOferta');
+  {const cb=pm==='card'&&cardOn(); $('cardBox').style.display=cb?'':'none';
+   if(cb&&ok){ if(CB.stage==='code'){const c=$('cbOtp').value.length>=4; $('payBtn').textContent=c?t('payBtn').replace('{x}',money(amt)):t('cbEnterCode'); $('payBtn').disabled=!c}
+     else $('payBtn').textContent=t('cbConfirm') }}
   $('paySum').innerHTML=ok?`<div class="r"><span>${t('sumPay')}</span><b>${money(amt)}</b></div>`+
     (b?`<div class="r g"><span>${b>baseBonus(amt)&&loyPct(amt)?esc(t('lySum').replace('{p}',loyPct(amt))):t('sumBonus')}</span><b>+${money(b)}</b></div>`:'')+
     `<div class="r"><span>${t('sumGet')}</span><b>${money(amt+b)}</b></div>`:'';
@@ -1900,6 +1969,7 @@ async function refreshMe(){
     if(typeof d.free==='number') FREE=d.free;
     if(typeof d.live==='boolean') SRV.live=d.live;               // ochilish va chegirma — server soati bo'yicha
     if(typeof d.prem_disc==='number') SRV.disc=d.prem_disc;
+    {const c=d.card===true; if(c!==SRV.card){SRV.card=c; try{if($('topup').classList.contains('on')) renderTopup()}catch(e){}}}   // 2026-12-08: karta shu yerda (avval faqat egasiga)
     if(typeof d.admin==='boolean'&&d.admin!==SRV.admin){SRV.admin=d.admin; renderHome(); try{renderFiles()}catch(e){}}
     if(typeof d.newui==='boolean'&&d.newui!==SRV.newui){SRV.newui=d.newui; renderHome()}   // 2026-12-02: yangi ko'rinish (admin, yordamchi admin, sinovchi)
     if(typeof d.quiz==='boolean'&&d.quiz!==SRV.quiz){SRV.quiz=d.quiz; renderHome(); try{renderFiles()}catch(e){}}
@@ -1925,6 +1995,7 @@ async function payNow(m){
   m=m||pm; closeMore();
   if(!m){needPm();return}
   if(amt<minTopup()){toast('💳',t('minSum').replace('{x}',money(minTopup())));return}
+  if(m==='card'&&cardOn()) return cardPay();
   const btn=$('payBtn'); if(btn.dataset.busy) return;
   btn.dataset.busy='1'; const old=btn.textContent; btn.textContent=t('creating');
   let d=null;
@@ -1960,14 +2031,14 @@ function waitNote(){       // inPAY havolasi 15 daqiqada eskiradi (2026-11-11: C
   const rb=$('reopenBtn'); if(rb) rb.style.display=left>0?'':'none';   // eskirgan havolani qayta ochtirmaymiz
 }
 function stopPoll(){clearTimeout(payTimer);payTimer=null}
-async function pollPay(){
-  stopPoll(); if(!pay) return;
-  let d=null; try{d=await api('/pay/status',{order_id:pay.order})}catch(e){}
-  if(d&&d.ok&&d.status==='paid'){
+function showPaid(d){
     BALANCE=d.balance; renderWallet(); renderWait(true);
     $('okBig').textContent='+'+money(d.amount+(d.bonus||0));
     $('okSub').innerHTML=(d.bonus?esc(t('okSub').replace('{a}',money(d.amount)).replace('{b}',money(d.bonus)))+'<br>':'')+
       esc(t('okBal'))+' <b>'+esc(money(d.balance))+'</b>';
+    {const rc=d.receipt; $('okRc').innerHTML=rc?`<div class="okrc"><div><span>${t('rcSum')}</span><b>${esc(money(d.amount))}</b></div>`+
+      `<div><span>${t('rcCard')}</span><b>${esc(rc.card||'')}</b></div><div><span>${t('rcTime')}</span><b>${esc(rc.paid_at||'')}</b></div>`+
+      `<div><span>${t('rcId')}</span><b>${esc(rc.order_id||'')}</b></div></div>`:''}
     {const was=loyIs(); if(d.loy&&typeof d.loy==='object') LOY=d.loy; renderWallet();
      $('okLoy').innerHTML=!(LOY&&LOY.on)?'':`<div class="okloy">${t((!was&&loyIs())?'lyOk':'lyOkRef')}<br><button type="button" onclick="openInvite()">${t('lyOkBtn')}</button></div>`}
     if(PMS.includes(pay.m)){try{localStorage.setItem('tadris_pm',pay.m)}catch(e){}; pm=pay.m}   // keyingi safar shu usul tanlangan turadi
@@ -1977,7 +2048,11 @@ async function pollPay(){
     $('okHomeBtn').className=resume?'gbtn dim':'cta'; $('okHomeBtn').style.marginTop=resume?'':'26px';
     pay=null; setTimeout(()=>show('payok'),400);
     try{tg.HapticFeedback&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}
-    return}
+}
+async function pollPay(){
+  stopPoll(); if(!pay) return;
+  let d=null; try{d=await api('/pay/status',{order_id:pay.order})}catch(e){}
+  if(d&&d.ok&&d.status==='paid'){showPaid(d); return}
   if(d&&d.ok&&d.status==='failed'){pay=null;toast('⚠️',t('payFail'));show('topup');return}
   if(Date.now()-pay.start>30*60*1000){pay=null;show('topup');return}
   waitNote();
