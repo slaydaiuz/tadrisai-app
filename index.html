@@ -1221,7 +1221,7 @@ body.tg-nopay .site-card{display:block}
     <div class="cardbox" id="cardBox" style="display:none">
       <div class="cb-row"><input id="cbNum" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" oninput="cbFmtNum(this)"><input id="cbExp" class="cb-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" oninput="cbFmtExp(this)"></div>
       <div class="cb-code" id="cbCode" style="display:none"><div class="cb-lbl" id="cbLbl"></div>
-        <div class="cb-row"><input id="cbOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="200" placeholder="SMS kod" oninput="cbOtpIn(this)"><span class="cb-tm" id="cbTm">1:00</span></div></div>
+        <div class="cb-row"><input id="cbOtp" inputmode="text" enterkeyhint="done" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="16" placeholder="SMS kod" oninput="cbOtpIn(this)"><span class="cb-tm" id="cbTm">1:00</span></div></div>
     </div>
     <div class="paysum" id="paySum"></div>
     <button class="cta" id="payBtn" type="button" onclick="payNow()"></button>
@@ -1897,14 +1897,18 @@ var CB={stage:'enter',order:null,until:0,timer:null,phone:''};
 function luhnOk(n){let s=0,a=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return s%10===0}
 function cbFmtNum(el){const r=el.value.replace(/\D/g,'').slice(0,16); el.value=r.replace(/(.{4})(?=.)/g,'$1 '); if(r.length===16&&!$('cbExp').value) cbFocus('cbExp')}
 function cbFmtExp(el){let r=el.value.replace(/\D/g,'').slice(0,4); if(r.length>=3) r=r.slice(0,2)+'/'+r.slice(2); el.value=r}
-/* SMS kodi: inPAY faqat raqamni qabul qiladi. SMS butunligicha qo'yilsa ham ichidagi 4–8 xonali raqam olinadi */
-function cbCode(v){v=String(v); const k=v.match(/(?:kod|code|код|parol|otp)\D{0,12}(\d{4,8})/i); if(k) return k[1];
-  const g=(v.match(/\d+/g)||[]).filter(x=>x.length>=4&&x.length<=8); return g[0]||v.replace(/\D/g,'').slice(0,8)}
-function cbOtpIn(el){const v=cbCode(el.value); if(el.value.length>8||/\D/.test(el.value)) el.value=v;
+/* SMS kodi (egasi, 2026-12-08): harf va raqam aralash keladi — qanday terilsa shunday, faqat bo'sh joylarsiz */
+function cbCode(v){return String(v).replace(/\s+/g,'').slice(0,16)}
+function cbOtpIn(el){const v=cbCode(el.value); if(v!==el.value) el.value=v;
   const c=v.length>=4, btn=$('payBtn'); btn.textContent=c?t('payBtn').replace('{x}',money(amt)):t('cbEnterCode'); btn.disabled=!c   // faqat tugma — sahifa qayta chizilmaydi
   // egasi: kod to'liq terilgach klaviatura yopilsin va «To'lash» tugmasi ko'rinsin (bank kodlari odatda 6 xonali;
   // telefon SMS'dan o'zi qo'ysa ham bir yo'la keladi)
-  if(v.length>=6){el.blur(); setTimeout(()=>btn.scrollIntoView({block:'center',behavior:'smooth'}),250)}}   // kodda harflar ham bor
+  // kod uzunligi oldindan noma'lum (harfli): SMS'dan o'zi qo'yilsa yoki nusxalab qo'yilsa — darhol, qo'lda terilsa — klaviaturadagi
+  // «Tayyor/Enter» bosilganda yopiladi
+  const jump=v.length-(el._pl||0); el._pl=v.length;
+  if(c&&jump>=3) cbDone(el)}
+function cbDone(el){el.blur(); setTimeout(()=>$('payBtn').scrollIntoView({block:'center',behavior:'smooth'}),250)}
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='cbOtp'&&e.key==='Enter'){e.preventDefault(); cbDone(e.target)}});
 function cbReset(){clearInterval(CB.timer); CB={stage:'enter',order:null,until:0,timer:null,phone:''};
   const c=$('cbCode'); if(c) c.style.display='none'; const o=$('cbOtp'); if(o) o.value=''}
 function cbTick(){const left=Math.ceil((CB.until-Date.now())/1000);
