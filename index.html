@@ -1102,6 +1102,7 @@ body.tg-nopay .site-card{display:block}
     <div class="ix-sec"><div class="ix-lbl" data-ix="tier">Tarif</div><div class="ix-tiers" id="ixTiers"></div><div class="ix-info" id="ixTierInfo"></div></div>
 
     <div class="ix-sec"><div class="ix-lbl" data-ix="planQ">Rejani kim tuzadi?</div><div class="seg2" id="ixPlanSw"></div><div class="ix-plan" id="ixPlan"></div></div>
+    <div class="ix-sec" id="ixSnSec" style="display:none"><div class="ix-lbl" id="ixSnQ">Snoska (sahifa osti izohi) kerakmi?</div><div class="seg2" id="ixSn"></div><div class="ix-info" id="ixSnInfo"></div></div>
 
     <div class="ix-sec">
       <button type="button" class="ix-titul" onclick="IX.toggleTitul()">
@@ -2866,6 +2867,12 @@ const IX=(()=>{
       `<button type="button" aria-pressed="${s.plan===i}" onclick="IX.set('plan',${i})"><span class="e">${x[2]}</span><b>${x[0]}</b><span>${x[1]}</span></button>`).join('');
     $('ixPlan').innerHTML=s.plan&&s.type!==3?s.items.map((v,i)=>`<div class="ix-r"><span class="n">${i+1}</span><input autocomplete="off" class="ix-in" aria-label="${L('itemL',{n:i+1})}" placeholder="${L('item',{n:i+1})}" value="${esc(v)}" oninput="IX.item(${i},this.value)"><button type="button" class="x" aria-label="${L('del')}" onclick="IX.del(${i})">✕</button></div>`).join('')+
       (s.items.length<6?`<button type="button" class="ix-add" onclick="IX.add()">${L('add')}</button>`:'')+`<div class="pl-note">${L('planNote')}</div>`:'';
+    // 2026-12-09, egasi: referatda snoska — ixtiyoriy (universitetlarda talab har xil)
+    {const SN={uz:['Snoska (sahifa osti izohi) kerakmi?','Kerak emas','oddiy referat','Qo‘yilsin','har betga 1 ta izoh',"Snoska — betning pastida matn qaysi manbadan olinganini ko'rsatuvchi izoh. Manbalar adabiyotlar ro'yxatidan olinadi."],
+      ru:['Нужны сноски?','Не нужны','обычный реферат','Добавить','1 сноска на страницу','Сноска — примечание внизу страницы с указанием источника. Источники берутся из списка литературы.'],
+      en:['Footnotes needed?','No','plain report','Add','1 per page','A footnote at the bottom of the page shows the source. Sources come from the reference list.']}, T0=lang==='uzn'?UZN.deep(SN.uz):(SN[lang]||(['kk','ky','tg'].includes(lang)?SN.ru:['de','fr'].includes(lang)?SN.en:SN.uz));
+     $('ixSnSec').style.display=s.type===1?'':'none'; $('ixSnQ').textContent=T0[0]; $('ixSnInfo').textContent=T0[5];
+     $('ixSn').innerHTML=[[T0[1],T0[2],'📄'],[T0[3],T0[4],'📝']].map((x,i)=>`<button type="button" aria-pressed="${(s.sn||0)===i}" onclick="IX.set('sn',${i})"><span class="e">${x[2]}</span><b>${x[0]}</b><span>${x[1]}</span></button>`).join('');}
     // titul (maqolada — muallif ma'lumotlari, muqovasiz)
     const FK=s.type===3?['stu','uni','fac','tea']:['uni','fac','stu','grp','tea'];
     const filled=FK.filter(k=>String(s.info[k]||'').trim()).length;
@@ -2996,7 +3003,7 @@ const IX=(()=>{
       const data={mode:'ish',lang,doc_lang:LGX()[s.lang][1],as:'student',role,topic,subject:val('ixSubj'),size:s.pages,
         doc_type:['ish','referat','kurs','maqola'][s.type],cover:CV[s.cover].k,kurs_cover:['logo','gerb'][s.kcover||0],ish_tier:s.tier?'ortacha':'standart',fmt:s.fmt?'pdf':'docx',
         ministry:(i.ministry||'').trim(),notes:val('ixNotes'),plan,university:(i.uni||'').trim(),faculty:(i.fac||'').trim(),
-        student:(i.stu||'').trim(),group:(i.grp||'').trim(),teacher:(i.tea||'').trim(),city:(i.city||'').trim()};
+        student:(i.stu||'').trim(),group:(i.grp||'').trim(),teacher:(i.tea||'').trim(),city:(i.city||'').trim(),snoska:s.type===1&&s.sn===1};
       sendOrder(data);
     }
   };
