@@ -1882,14 +1882,23 @@ function openTopup(need){
 const baseBonus=a=>{let b=0;baseAmounts().forEach(([v,bn])=>{if(a>=v)b=bn});return b};
 const bonusOf=a=>Math.max(baseBonus(a),Math.floor(a*loyPct(a)/100));
 function setAmt(v,own){amt=v||0; if(!own)$('amtOwn').value=''; if(CB.stage==='code') cbReset(); renderTopup()}
-function setPm(v){if(PM_OFF.has(v))return; pm=v; if(v!=='card') cbReset(); renderTopup()}
+function setPm(v){if(PM_OFF.has(v))return; pm=v; if(v!=='card') cbReset(); renderTopup();
+  if(v==='card'&&cardOn()) setTimeout(()=>cbFocus($('cbNum').value.replace(/\D/g,'').length===16?'cbExp':'cbNum'),80)}
+/* 2026-12-08, egasi: karta maydoniga bosganda sahifa tepaga qochib ketardi — maydon har doim ko'rinadigan joyda turadi
+   (klaviatura ochilganda ham): fokusda va ekran o'lchami o'zgarganda karta qutisi o'rtaga keltiriladi. */
+function cbView(){const b=$('cardBox'); if(b&&b.style.display!=='none') b.scrollIntoView({block:'center',behavior:'smooth'})}
+function cbFocus(id){const el=$(id); if(!el) return; try{el.focus({preventScroll:true})}catch(e){el.focus()} cbView()}
+document.addEventListener('focusin',e=>{if(e.target&&e.target.closest&&e.target.closest('#cardBox')){clearTimeout(window._cbV); window._cbV=setTimeout(cbView,280)}});
+if(window.visualViewport) visualViewport.addEventListener('resize',()=>{const a=document.activeElement;
+  if(a&&a.closest&&a.closest('#cardBox')){clearTimeout(window._cbV); window._cbV=setTimeout(cbView,120)}});
 /* ---------- Karta shu yerning o'zida (CardSystem, 2026-12-08) — hozircha faqat egasiga (SRV.card) ---------- */
 const cardOn=()=>SRV.card===true;
 var CB={stage:'enter',order:null,until:0,timer:null,phone:''};
 function luhnOk(n){let s=0,a=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return s%10===0}
-function cbFmtNum(el){const r=el.value.replace(/\D/g,'').slice(0,16); el.value=r.replace(/(.{4})(?=.)/g,'$1 '); if(r.length===16&&!$('cbExp').value) $('cbExp').focus()}
+function cbFmtNum(el){const r=el.value.replace(/\D/g,'').slice(0,16); el.value=r.replace(/(.{4})(?=.)/g,'$1 '); if(r.length===16&&!$('cbExp').value) cbFocus('cbExp')}
 function cbFmtExp(el){let r=el.value.replace(/\D/g,'').slice(0,4); if(r.length>=3) r=r.slice(0,2)+'/'+r.slice(2); el.value=r}
-function cbOtpIn(el){const v=el.value.replace(/[^0-9A-Za-z]/g,'').slice(0,12); if(v!==el.value) el.value=v; renderTopup()}   // kodda harflar ham bor
+function cbOtpIn(el){const v=el.value.replace(/[^0-9A-Za-z]/g,'').slice(0,12); if(v!==el.value) el.value=v;
+  const c=v.length>=4, btn=$('payBtn'); btn.textContent=c?t('payBtn').replace('{x}',money(amt)):t('cbEnterCode'); btn.disabled=!c}   // faqat tugma — sahifa qayta chizilmaydi   // kodda harflar ham bor
 function cbReset(){clearInterval(CB.timer); CB={stage:'enter',order:null,until:0,timer:null,phone:''};
   const c=$('cbCode'); if(c) c.style.display='none'; const o=$('cbOtp'); if(o) o.value=''}
 function cbTick(){const left=Math.ceil((CB.until-Date.now())/1000);
@@ -1909,7 +1918,7 @@ async function cardPay(){
   if(!d||!d.ok){toast('⚠️',cbErr(d)); renderTopup(); return}
   CB.stage='code'; CB.order=d.order_id; CB.phone=d.phone||''; CB.until=Date.now()+(d.ttl||60)*1000;
   $('cbLbl').textContent=t('cbSent').replace('{p}',CB.phone||'').replace('  ',' '); $('cbCode').style.display=''; $('cbOtp').value='';
-  clearInterval(CB.timer); CB.timer=setInterval(cbTick,1000); cbTick(); renderTopup(); setTimeout(()=>$('cbOtp').focus(),50);
+  clearInterval(CB.timer); CB.timer=setInterval(cbTick,1000); cbTick(); renderTopup(); setTimeout(()=>cbFocus('cbOtp'),50);
 }
 async function cardVerify(){
   const btn=$('payBtn'), code=$('cbOtp').value; if(code.length<4||btn.dataset.busy) return;
