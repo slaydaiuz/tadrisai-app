@@ -1934,6 +1934,9 @@ async function cardPay(){
   btn.dataset.busy='1'; const old=btn.textContent; btn.textContent=t('cbSending'); btn.disabled=true;
   let d=null; try{d=await api('/card/start',{amount:amt,card:num,exp},30000)}catch(e){d=null}
   delete btn.dataset.busy; btn.disabled=false; btn.textContent=old;
+  if(d&&d.fallback&&d.order_id){                  // 2026-12-08: inPAY vaqtincha to'xtatsa — shu to'lov inPAY sahifasida karta bilan davom etadi
+    pay={order:d.order_id,url:d.fallback.replace(/\/$/,'')+'/card',m:'card',amount:amt,bonus:0,start:Date.now()};
+    renderWait(); show('paywait'); openPay(); pollPay(); return }
   if(!d||!d.ok){toast('⚠️',cbErr(d)); renderTopup(); return}
   CB.stage='code'; CB.order=d.order_id; CB.phone=d.phone||''; CB.until=Date.now()+(d.ttl||60)*1000;
   $('cbLbl').textContent=t('cbSent').replace('{p}',CB.phone||'').replace('  ',' '); $('cbCode').style.display=''; $('cbOtp').value='';
