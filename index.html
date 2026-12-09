@@ -546,6 +546,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .cb-row input.cb-exp{flex:0 0 92px;text-align:center}
 .cb-code{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .cb-lbl{font-size:12.5px;color:var(--muted);margin-bottom:7px;font-weight:600}
+.cb-lab{display:flex;gap:8px;font-size:11.5px;color:var(--muted);font-weight:600;margin:0 2px 5px}.cb-lab span:first-child{flex:1}.cb-lab span:last-child{flex:0 0 92px;text-align:center}
+.cb-row input.bad{border-color:#EF4444;background:rgba(239,68,68,.08)} .cb-row input.ok{border-color:#10B981}
+.cb-err{font-size:12.5px;color:#EF4444;font-weight:600;margin-top:7px} :root[data-theme="dark"] .cb-err{color:#F87171}
+.cb-err small{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:3px}
+.cb-sms{display:flex;gap:10px;align-items:center;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);border-radius:12px;padding:10px 12px}
+.cb-sms i{font-style:normal;font-size:22px} .cb-sms b{display:block;font-size:12px;color:#047857;font-weight:600} :root[data-theme="dark"] .cb-sms b{color:#A7F3D0}
+.cb-sms strong{display:block;font-size:19px;font-weight:800;letter-spacing:.04em;color:var(--text);line-height:1.25} .cb-sms small{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px}
 .cb-tm{flex:0 0 auto;min-width:52px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;color:var(--violet)}
 .okrc{margin:14px auto 0;max-width:320px;text-align:left;font-size:13px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .okrc div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.okrc span{color:var(--muted)}.okrc b{font-weight:700;word-break:break-all;text-align:right}
@@ -1223,7 +1230,9 @@ body.tg-nopay .site-card{display:block}
     </div>
     <!-- 2026-12-08, egasi: karta shu yerning o'zida (inPAY CardSystem) — raqam, muddat → «Tasdiqlash» → SMS kod → «To'lash» -->
     <div class="cardbox" id="cardBox" style="display:none">
+      <div class="cb-lab"><span data-i18n="cbLNum"></span><span data-i18n="cbLExp"></span></div>
       <div class="cb-row"><input id="cbNum" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" oninput="cbFmtNum(this)"><input id="cbExp" class="cb-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" oninput="cbFmtExp(this)"></div>
+      <div class="cb-err" id="cbErrTx" style="display:none"></div>
       <div class="cb-code" id="cbCode" style="display:none"><div class="cb-lbl" id="cbLbl"></div>
         <div class="cb-row"><input id="cbOtp" inputmode="text" enterkeyhint="done" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="16" placeholder="SMS kod" oninput="cbOtpIn(this)"><span class="cb-tm" id="cbTm">3:00</span></div></div>
     </div>
@@ -1605,11 +1614,15 @@ const n3dOf=s=>Math.max(2,Math.min(s-(s>=8?5:3),Math.floor(s/2)));   // serverda
 Object.assign(T.uz,{cbConfirm:'Tasdiqlash',cbEnterCode:'SMS kodni kiriting',cbSending:'SMS yuborilmoqda…',cbPaying:"To'lanmoqda…",
   cbSent:'SMS kod {p} raqamiga yuborildi',cbExpired:"Kod vaqti tugadi — «Tasdiqlash»ni qayta bosing",cbBadNum:"Karta raqami noto'g'ri",
   cbBadExp:"Karta muddatini MM/YY ko'rinishida kiriting",cbExpCard:'Karta muddati tugagan',cbRate:"Juda ko'p urinish. 10 daqiqadan keyin qayta urinib ko'ring",
-  cbBadCode:"Kod noto'g'ri",cbPending:"To'lov qabul qilindi — balans bir necha soniyada yangilanadi",rcId:'Tranzaksiya ID',rcTime:'Sana',rcCard:'Karta',rcSum:'Summa'});
+  cbBadCode:"Kod noto'g'ri",cbPending:"To'lov qabul qilindi — balans bir necha soniyada yangilanadi",rcId:'Tranzaksiya ID',rcTime:'Sana',rcCard:'Karta',rcSum:'Summa',
+  cbLNum:'Karta raqami',cbLExp:'Muddati (oy/yil)',cbNumHint:"Kartadagi 16 raqamni tekshirib qayta kiriting",cbMon:"Muddat noto'g'ri: oy 01–12 bo'ladi",
+  cbExpShort:"Muddatni to'liq kiriting",cbExpHint:"Kartaning old tomonidagi 4 raqam, masalan 08/28",cbSmsTo:'SMS kod yuborildi:',cbSmsHint:"Kartangizga ulangan raqam. Sizniki bo'lmasa — karta raqamini tekshiring"});
 Object.assign(T.ru,{cbConfirm:'Подтвердить',cbEnterCode:'Введите SMS-код',cbSending:'Отправляем SMS…',cbPaying:'Оплачиваем…',
   cbSent:'SMS-код отправлен на {p}',cbExpired:'Время кода истекло — нажмите «Подтвердить» ещё раз',cbBadNum:'Неверный номер карты',
   cbBadExp:'Введите срок карты в формате ММ/ГГ',cbExpCard:'Срок карты истёк',cbRate:'Слишком много попыток. Повторите через 10 минут',
-  cbBadCode:'Неверный код',cbPending:'Оплата принята — баланс обновится через несколько секунд',rcId:'ID транзакции',rcTime:'Дата',rcCard:'Карта',rcSum:'Сумма'});
+  cbBadCode:'Неверный код',cbPending:'Оплата принята — баланс обновится через несколько секунд',cbLNum:'Номер карты',cbLExp:'Срок (мес/год)',cbNumHint:'Проверьте 16 цифр на карте и введите снова',cbMon:'Неверный срок: месяц от 01 до 12',
+  cbExpShort:'Введите срок полностью',cbExpHint:'4 цифры на лицевой стороне карты, например 08/28',cbSmsTo:'SMS-код отправлен:',cbSmsHint:'Номер, привязанный к вашей карте. Если он не ваш — проверьте номер карты',
+  rcId:'ID транзакции',rcTime:'Дата',rcCard:'Карта',rcSum:'Сумма'});
 const t=k=>T[lang][k]??T.uz[k]??k;
 const $=id=>document.getElementById(id);
 
@@ -1913,8 +1926,24 @@ if(window.visualViewport) visualViewport.addEventListener('resize',()=>{const a=
 const cardOn=()=>SRV.card===true;
 var CB={stage:'enter',order:null,until:0,timer:null,phone:''};
 function luhnOk(n){let s=0,a=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return s%10===0}
-function cbFmtNum(el){const r=el.value.replace(/\D/g,'').slice(0,16); el.value=r.replace(/(.{4})(?=.)/g,'$1 '); if(r.length===16&&!$('cbExp').value) cbFocus('cbExp')}
-function cbFmtExp(el){let r=el.value.replace(/\D/g,'').slice(0,4); if(r.length>=3) r=r.slice(0,2)+'/'+r.slice(2); el.value=r}
+function cbFmtNum(el){const r=el.value.replace(/\D/g,'').slice(0,16); el.value=r.replace(/(.{4})(?=.)/g,'$1 '); cbCheck(false); if(r.length===16&&luhnOk(r)&&!$('cbExp').value) cbFocus('cbExp')}
+function cbFmtExp(el){let r=el.value.replace(/\D/g,'').slice(0,4); if(r.length>=3) r=r.slice(0,2)+'/'+r.slice(2); el.value=r; cbCheck(false)}
+/* 2026-12-09, egasi: xato maydon qizil (to'g'risi yashil), ostida nima qilish kerakligi — toast o'rniga */
+function cbMark(id,st){const e=$(id); if(!e) return; e.classList.toggle('bad',st==='bad'); e.classList.toggle('ok',st==='ok')}
+function cbShowErr(main,hint){const e=$('cbErrTx'); if(!e) return; if(!main){e.style.display='none'; e.innerHTML=''; return}
+  e.innerHTML='⚠️ '+esc(main)+(hint?'<small>'+esc(hint)+'</small>':''); e.style.display=''}
+function cbCheck(final){                           // qaytaradi: birinchi xato maydon id'si yoki ''
+  const num=$('cbNum').value.replace(/\D/g,''), exp=$('cbExp').value, d=exp.replace(/\D/g,''), mm=+d.slice(0,2);
+  let nSt='', eSt='', err=null;
+  if(num.length===16) nSt=luhnOk(num)?'ok':'bad'; else if(final&&num.length) nSt='bad'; else if(final) nSt='bad';
+  if(nSt==='bad') err=['cbNum',t('cbBadNum'),t('cbNumHint')];
+  if(d.length>=2&&(mm<1||mm>12)){eSt='bad'; err=err||['cbExp',t('cbMon'),t('cbExpHint')]}
+  else if(d.length===4){const now=new Date(), yy=now.getFullYear()%100, cm=now.getMonth()+1, y=+d.slice(2);
+    if(y*100+mm<yy*100+cm){eSt='bad'; err=err||['cbExp',t('cbExpCard'),t('cbExpHint')]} else eSt='ok'}
+  else if(final){eSt='bad'; err=err||['cbExp',t('cbExpShort'),t('cbExpHint')]}
+  cbMark('cbNum',nSt); cbMark('cbExp',eSt);
+  if(err&&(final||nSt==='bad'||eSt==='bad')) cbShowErr(err[1],err[2]); else cbShowErr('');
+  return err?err[0]:''}
 /* SMS kodi (egasi, 2026-12-08): harf va raqam aralash keladi — qanday terilsa shunday, faqat bo'sh joylarsiz */
 function cbCode(v){return String(v).replace(/\s+/g,'').slice(0,16)}
 function cbOtpIn(el){const v=cbCode(el.value); if(v!==el.value) el.value=v;
@@ -1938,17 +1967,20 @@ async function cardPay(){
   const btn=$('payBtn'); if(btn.dataset.busy) return;
   if(CB.stage==='code') return cardVerify();
   const num=$('cbNum').value.replace(/\D/g,''), exp=$('cbExp').value;
-  if(num.length!==16||!luhnOk(num)){toast('💳',t('cbBadNum'));$('cbNum').focus();return}
-  if(!/^\d{2}\/\d{2}$/.test(exp)||+exp.slice(0,2)<1||+exp.slice(0,2)>12){toast('💳',t('cbBadExp'));$('cbExp').focus();return}
+  const bad=cbCheck(true); if(bad){$(bad).focus(); return}
   btn.dataset.busy='1'; const old=btn.textContent; btn.textContent=t('cbSending'); btn.disabled=true;
   let d=null; try{d=await api('/card/start',{amount:amt,card:num,exp},30000)}catch(e){d=null}
   delete btn.dataset.busy; btn.disabled=false; btn.textContent=old;
   if(d&&d.fallback&&d.order_id){                  // 2026-12-08: inPAY vaqtincha to'xtatsa — shu to'lov inPAY sahifasida karta bilan davom etadi
     pay={order:d.order_id,url:d.fallback.replace(/\/$/,'')+'/card',m:'card',amount:amt,bonus:0,start:Date.now()};
     renderWait(); show('paywait'); openPay(); pollPay(); return }
+  if(d&&!d.ok&&['card_num','card_exp','card_expired'].includes(d.error)){       // maydon ostida, qaysi maydon ekani bilan
+    const f=d.error==='card_num'?'cbNum':'cbExp'; cbMark(f,'bad'); cbShowErr(cbErr(d),t(f==='cbNum'?'cbNumHint':'cbExpHint')); renderTopup(); $(f).focus(); return}
   if(!d||!d.ok){toast('⚠️',cbErr(d)); renderTopup(); return}
   CB.stage='code'; CB.order=d.order_id; CB.phone=d.phone||''; CB.until=Date.now()+(d.ttl||60)*1000;
-  $('cbLbl').textContent=t('cbSent').replace('{p}',CB.phone||'').replace('  ',' '); $('cbCode').style.display=''; $('cbOtp').value='';
+  cbShowErr('');
+  $('cbLbl').innerHTML=CB.phone?'<div class="cb-sms"><i>📱</i><div><b>'+esc(t('cbSmsTo'))+'</b><strong>'+esc(CB.phone)+'</strong><small>'+esc(t('cbSmsHint'))+'</small></div></div>'
+    :esc(t('cbSent').replace('{p}','').replace('  ',' ')); $('cbCode').style.display=''; $('cbOtp').value='';
   clearInterval(CB.timer); CB.timer=setInterval(cbTick,1000); cbTick(); renderTopup(); setTimeout(()=>cbFocus('cbOtp'),50);
 }
 async function cardVerify(){
@@ -1960,7 +1992,7 @@ async function cardVerify(){
     if(!d||d.error==='expired'||d.error==='auth') cbReset();
     else {$('cbOtp').value=''; if(Date.now()<CB.until) CB.timer=setInterval(cbTick,1000); else cbReset()}
     toast('⚠️',cbErr(d)); renderTopup(); return}
-  const order=CB.order; cbReset(); $('cbNum').value=''; $('cbExp').value='';
+  const order=CB.order; cbReset(); $('cbNum').value=''; $('cbExp').value=''; cbMark('cbNum',''); cbMark('cbExp',''); cbShowErr('');
   pay={order,m:'card',amount:d.amount,bonus:d.bonus||0,start:Date.now()};
   if(d.status==='paid') showPaid(d); else {toast('✅',t('cbPending')); renderWait(); show('paywait'); pollPay()}
 }
