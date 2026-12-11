@@ -507,6 +507,38 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .iex{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 0}
 .iex div{padding:9px 4px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-align:center;font-size:11.5px;color:var(--muted)}
 .iex b{display:block;color:#10B981;font-size:14px}
+/* 2026-12-11: Do'st hamyoni */
+.hwal{position:relative;margin-top:12px;border-radius:20px;padding:15px;background:linear-gradient(160deg,rgba(16,185,129,.18),rgba(16,185,129,.06));border:1.5px solid rgba(16,185,129,.45)}
+.hwal .hl{font-size:12.5px;color:#059669;font-weight:700;display:flex;justify-content:space-between;gap:8px} :root[data-theme="dark"] .hwal .hl{color:#A7F3D0}
+.hwal .hl i{font-style:normal;color:var(--muted);font-weight:600}
+.hwal .hv{font-size:30px;font-weight:800;letter-spacing:-.5px;margin:2px 0 8px}
+.hbar{height:9px;border-radius:9px;background:rgba(148,163,184,.2);overflow:hidden}.hbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#10B981,#34D399)}
+.hwal .hh{font-size:12.5px;color:var(--muted);margin-top:7px}.hwal .hh b{color:#10B981}
+.hbtn{margin-top:11px;display:grid;grid-template-columns:1.35fr 1fr;gap:8px}
+.hbtn button{padding:12px 8px;border-radius:14px;font-weight:800;font-size:13.5px}
+.hb1{color:#fff;background:linear-gradient(120deg,#10B981,#059669);box-shadow:0 10px 24px -12px rgba(16,185,129,.9)}
+.hbtn button:disabled{background:rgba(148,163,184,.14);color:#64748B;box-shadow:none;border:0}
+.hb2{background:var(--field);border:1.5px solid var(--line);color:var(--chip-text)}
+.hsin{position:absolute;top:-9px;right:12px;font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:999px;background:#F59E0B;color:#111}
+.hdemo{margin-top:8px;width:100%;padding:9px;border-radius:12px;border:1.5px dashed #F59E0B;color:#F59E0B;font-weight:700;font-size:12.5px;background:transparent}
+.hsheet h3{font-size:17px;margin-bottom:2px}.hsheet .hs{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.hlab{font-size:11.5px;color:var(--muted);font-weight:600;margin:0 2px 5px}
+.hinp{width:100%;padding:12px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--text);font-size:16px;letter-spacing:.04em}
+.hinp.ok{border-color:#10B981}.hinp.bad{border-color:#EF4444}
+.hchips{display:flex;gap:6px;margin:7px 0 12px}.hchips button{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1.5px solid var(--line);color:var(--muted);background:transparent}
+.hchips button.on{border-color:#10B981;color:#10B981;background:rgba(16,185,129,.1)}
+.hhold{margin-top:9px;display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:12px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.4)}
+.hhold b{display:block;font-size:16px;letter-spacing:.03em}.hhold small{font-size:11.5px;color:var(--muted)}
+.hhold.no{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.4);color:#EF4444;font-weight:600;font-size:13px}
+.hchk{display:flex;gap:9px;align-items:center;margin-top:10px;font-size:13.5px;font-weight:600}.hchk input{width:20px;height:20px;accent-color:#10B981}
+.hnote{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.45}
+.hcta{margin-top:12px;width:100%;padding:15px;border-radius:16px;color:#fff;font-weight:800;font-size:15.5px;background:linear-gradient(120deg,#10B981,#059669)}
+.hcta:disabled{opacity:.45}
+.hok{text-align:center;padding:4px 0}.hok .c{width:62px;height:62px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:30px;background:rgba(16,185,129,.15);border:2px solid #10B981}
+.hok h3{font-size:20px}.hok p{font-size:13px;color:var(--muted);margin-top:3px}
+.hrc{margin-top:12px;border-radius:14px;background:var(--field);border:1px solid var(--line);padding:4px 12px;font-size:13px}
+.hrc div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}.hrc div:last-child{border:0}.hrc span{color:var(--muted)}
+.fr .out{font-weight:800;font-size:12.5px}.fr .bad{color:#EF4444;font-weight:700;font-size:12px}.fr .av.w{background:linear-gradient(135deg,#10B981,#059669)}
 .icred{margin:10px 0 0;padding:10px 13px;border-radius:14px;background:rgba(16,185,129,.14);color:#10B981;font-size:13px;font-weight:600;border:1px solid rgba(16,185,129,.35)}
 .fr .pd{color:var(--muted);font-weight:700;font-size:12px;white-space:nowrap}
 .okloy{margin:14px auto 0;max-width:330px;padding:12px 14px;border-radius:16px;background:linear-gradient(120deg,#FEF3C7,#FDE68A);color:#78350F;font-size:13.5px;line-height:1.45;border:1px solid #FCD34D}
@@ -1251,6 +1283,7 @@ body.tg-nopay .site-card{display:block}
     <div class="ihero"><span class="gift">💰</span><h2 data-i18n="invTitle"></h2><p id="invLead"></p></div>
     <div class="ilink"><span id="invLink"></span><button type="button" onclick="copyInvite()" data-i18n="invCopy"></button></div>
     <button type="button" class="ishare" onclick="shareInvite()" data-i18n="invShare"></button>
+    <div id="invWal"></div>
     <div id="invLock"></div>
     <div class="iex" id="invEx" style="display:none"></div>
     <div class="istats" id="invStats"><div><b id="invCnt">0</b><span data-i18n="invCnt"></span></div><div><b id="invSum" class="nw">0</b><span data-i18n="invSum"></span></div></div>
@@ -1318,6 +1351,8 @@ body.tg-nopay .site-card{display:block}
   </section>
 </div>
 
+<!-- 2026-12-11, egasi: Do'st hamyoni — kartaga yechish va balansga o'tkazish oynasi -->
+<div class="sheetw" id="hmSheet" onclick="if(event.target===this)hmClose()"><div class="sheet hsheet" id="hmBody"></div></div>
 <div class="sheetw" id="pmSheet" onclick="if(event.target===this)closeMore()"><div class="sheet"><div class="grab"></div>
   <h3 data-i18n="moreTitle"></h3>
   <button type="button" class="mrow" onclick="payNow('card')"><span class="lg" style="background:#334155">💳</span><span data-i18n="pmCard"></span><em>Uzcard · Humo · Visa</em></button>
@@ -1476,6 +1511,18 @@ Object.assign(T.uz,{lyBadge:'⭐ Doimiy foydalanuvchi', lyProg:'{n}/{m} to\'lov'
  lyPer:'har to\'lovidan 10%', lyLead:'Havolani do\'stlaringizga yoki guruhingizga jo\'nating. Shu havola orqali kelib to\'lagan har bir yaqiningiz pulidan <b class="nw">10%</b> balansingizga bonus bo\'lib tushadi.', lyLock:'🔒 Mukofot doimiy foydalanuvchilarga beriladi. Yana <b>{n}</b> marta balans to\'ldirsangiz, do\'stlaringiz to\'lovidan 10% ola boshlaysiz.', lyLockBtn:'💳 Balansni to\'ldirish',
  lyEx:'do\'st to\'ladi', lyCnt:'taklif qilingan', lyPaid:'to\'lagan', lyMonth:'bu oy, so\'m', lyCredT:'💚 Do\'st bonusi: <b>{x}</b> · {d}gacha ishlating', lyFrPaid:'to\'lagan', lyFrWait:'hali to\'lamagan',
  lyS1:'Havolani do\'stingizga yuboring yoki guruhga tashlang.', lyS2:'Do\'stingiz havola orqali kirib, balansini to\'ldiradi.', lyS3:'Uning har to\'lovidan 10% balansingizga tushadi — 30 kun ichida istalgan xizmatga ishlatasiz.',
+ hmTitle:"Do'st pullari hamyoni",hmNoExp:"yonmaydi",hmCard:"Kartaga yechish",hmBal:"Balansga",hmNeed:"Yana <b>{x}</b> — kartangizga yechib olasiz",
+ hmReady:"✅ <b>Yechib olsa bo'ladi</b> — kartangizga bir necha soniyada tushadi",hmToday:"Bugun yechib bo'ldingiz — ertaga yana yechish mumkin",
+ hmHist:"Yechib olinganlar",hmToCard:"Kartaga",hmSt_succeeded:"yuborildi",hmSt_failed:"o'tmadi, qaytarildi",hmSt_processing:"jarayonda",hmSt_pending:"jarayonda",
+ hmIn:"Hamyonda: {x} · eng kami 10 000 so'm",hmSum:"Summa",hmAll:"Hammasi",hmCardL:"Karta raqami (Uzcard yoki Humo)",hmChecking:"Karta tekshirilmoqda…",
+ hmNotFound:"Karta topilmadi — raqamni tekshiring",hmMine:"Ha, bu mening kartam",hmGo:"{x}ni yechish",hmSending:"Yuborilmoqda…",
+ hmNote:"Komissiya yo'q — summa kartangizga to'liq tushadi. Karta raqamingiz faqat pul o'tkazish uchun inPAY'ga yuboriladi va bizda saqlanmaydi. Noto'g'ri kartaga ketgan pulni qaytarib bo'lmaydi.",
+ hmOkT:"{x} yuborildi",hmOkP:"Odatda bir necha soniyada kartangizga tushadi",hmProcT:"So'rov qabul qilindi",hmProcP:"Bank tasdiqlashi bilan kartangizga tushadi, natija botga keladi",
+ hmRcCard:"Karta",hmRcHolder:"Egasi",hmRcSum:"Summa",hmRcDate:"Sana",hmRcId:"Raqam",hmClose:"Yopish",
+ hmErrAmt:"Summa {min} dan {max} gacha bo'lishi kerak",hmErrRate:"Juda ko'p tekshiruv — 1 soatdan keyin urinib ko'ring",hmErrBusy:"Oldingi so'rov hali tugamadi",
+ hmErrFail:"O'tkazma bajarilmadi: {x}. Pul hamyonga qaytdi.",hmErrNet:"Aloqa yo'q — birozdan keyin urinib ko'ring",
+ hmBalT:"Balansga o'tkazish",hmBalS:"Hamyondagi pul botdagi balansingizga o'tadi va xaridlarda ishlatiladi",hmBalGo:"{x}ni balansga o'tkazish",hmBalOk:"Balansga o'tkazildi",
+ lyRulesH:'• Mukofot do\'stingizning har bir to\'lovidan beriladi (10%), muddatsiz.<br>• Mukofot «Do\'st hamyoni»ga tushadi: yonmaydi, xaridda o\'zi yechilmaydi.<br>• <span class="nw">10&nbsp;000&nbsp;so\'m</span> yig\'ilganda kartaga (Uzcard, Humo) yechib olasiz — komissiya yo\'q, kuniga 1 marta. Yoki balansga o\'tkazib ishlatasiz.<br>• Bir oyda <span class="nw">300&nbsp;000&nbsp;so\'m</span>gacha; hisob har oyning 1-sanasida yangilanadi.<br>• O\'zingizni yoki soxta akkauntlarni taklif qilish hisoblanmaydi.',
  lyRules:'• Mukofot do\'stingizning har bir to\'lovidan beriladi, muddatsiz.<br>• Do\'st bonusi 30 kun amal qiladi; xarid qilganingizda birinchi shu bonus ishlatiladi.<br>• Bir oyda <span class="nw">300&nbsp;000&nbsp;so\'m</span>gacha; hisob har oyning 1-sanasida yangilanadi.<br>• Bonus naqd pul qilib yechib olinmaydi.<br>• O\'zingizni yoki soxta akkauntlarni taklif qilish hisoblanmaydi.',
  lyOk:'⭐ <b>Tabriklaymiz! Endi siz doimiy foydalanuvchisiz.</b><br>Har to\'ldirishda +20–30% bonus olasiz. Do\'stlaringizni ham taklif qiling: ularning har to\'lovidan 10% sizga.', lyOkBtn:'👥 Do\'stlarni taklif qilish', lyOkRef:'👥 <b>Do\'stlaringizni taklif qiling.</b><br>Havolangiz orqali kelib to\'lagan har bir yaqiningiz pulidan 10% sizga bonus bo\'lib tushadi.', op_ref_exp:'Do\'st bonusi muddati tugadi',
  lyShare:'TadrisAI — prezentatsiya va mustaqil ishni 2–4 daqiqada tayyorlab beradigan bot. Shu havola orqali kiring 👇'});
@@ -1484,6 +1531,18 @@ Object.assign(T.ru,{lyBadge:'⭐ Постоянный пользователь',
  lyPer:'10% с каждого платежа', lyLead:'Отправьте ссылку друзьям или в группу. С каждого платежа тех, кто придёт по ней, <b class="nw">10%</b> поступит на ваш баланс бонусом.', lyLock:'🔒 Награда — для постоянных пользователей. Пополните баланс ещё <b>{n}</b> раз(а), и вы начнёте получать 10% с платежей друзей.', lyLockBtn:'💳 Пополнить баланс',
  lyEx:'друг оплатил', lyCnt:'приглашено', lyPaid:'оплатили', lyMonth:'за месяц, сум', lyCredT:'💚 Бонус за друзей: <b>{x}</b> · используйте до {d}', lyFrPaid:'оплатил', lyFrWait:'ещё не оплатил',
  lyS1:'Отправьте ссылку другу или в группу.', lyS2:'Друг переходит по ссылке и пополняет баланс.', lyS3:'10% с каждого его платежа поступает вам — используйте в течение 30 дней на любые услуги.',
+ hmTitle:'Кошелёк друзей',hmNoExp:'не сгорает',hmCard:'Вывести на карту',hmBal:'На баланс',hmNeed:'Ещё <b>{x}</b> — и можно вывести на карту',
+ hmReady:'✅ <b>Можно вывести</b> — поступит на карту за несколько секунд',hmToday:'Сегодня вы уже выводили — завтра можно снова',
+ hmHist:'Выводы',hmToCard:'На карту',hmSt_succeeded:'отправлено',hmSt_failed:'не прошло, возвращено',hmSt_processing:'в обработке',hmSt_pending:'в обработке',
+ hmIn:'В кошельке: {x} · минимум 10 000 сум',hmSum:'Сумма',hmAll:'Всё',hmCardL:'Номер карты (Uzcard или Humo)',hmChecking:'Проверяем карту…',
+ hmNotFound:'Карта не найдена — проверьте номер',hmMine:'Да, это моя карта',hmGo:'Вывести {x}',hmSending:'Отправляем…',
+ hmNote:'Без комиссии — сумма поступит на карту полностью. Номер карты передаётся в inPAY только для перевода и у нас не хранится. Деньги, отправленные на чужую карту, вернуть нельзя.',
+ hmOkT:'{x} отправлено',hmOkP:'Обычно поступает на карту за несколько секунд',hmProcT:'Запрос принят',hmProcP:'Поступит на карту после подтверждения банка, результат придёт в бот',
+ hmRcCard:'Карта',hmRcHolder:'Владелец',hmRcSum:'Сумма',hmRcDate:'Дата',hmRcId:'Номер',hmClose:'Закрыть',
+ hmErrAmt:'Сумма должна быть от {min} до {max}',hmErrRate:'Слишком много проверок — попробуйте через час',hmErrBusy:'Предыдущий запрос ещё не завершён',
+ hmErrFail:'Перевод не выполнен: {x}. Деньги вернулись в кошелёк.',hmErrNet:'Нет связи — попробуйте чуть позже',
+ hmBalT:'Перевести на баланс',hmBalS:'Деньги из кошелька перейдут на ваш баланс в боте и пойдут на покупки',hmBalGo:'Перевести {x} на баланс',hmBalOk:'Переведено на баланс',
+ lyRulesH:'• Награда начисляется с каждого платежа друга (10%), бессрочно.<br>• Награда поступает в «Кошелёк друзей»: не сгорает и не списывается при покупке.<br>• С <span class="nw">10&nbsp;000&nbsp;сум</span> можно вывести на карту (Uzcard, Humo) — без комиссии, раз в день. Или перевести на баланс.<br>• До <span class="nw">300&nbsp;000&nbsp;сум</span> в месяц; счётчик обнуляется 1-го числа.<br>• Приглашение себя или фейковых аккаунтов не засчитывается.',
  lyRules:'• Награда начисляется с каждого платежа друга, бессрочно.<br>• Бонус за друзей действует 30 дней; при покупке сначала списывается он.<br>• До <span class="nw">300&nbsp;000&nbsp;сум</span> в месяц; счётчик обнуляется 1-го числа.<br>• Бонус нельзя вывести деньгами.<br>• Приглашение себя или фейковых аккаунтов не засчитывается.',
  lyOk:'⭐ <b>Поздравляем! Теперь вы постоянный пользователь.</b><br>+20–30% к каждому пополнению и 10% с платежей друзей.', lyOkBtn:'👥 Пригласить друзей', lyOkRef:'👥 <b>Пригласите друзей.</b><br>С каждого платежа тех, кто придёт по вашей ссылке, 10% поступит вам бонусом.', op_ref_exp:'Бонус за друзей сгорел',
  lyShare:'TadrisAI — бот, который делает презентацию и самостоятельную работу за 2–4 минуты. Заходите по ссылке 👇'});
@@ -1868,6 +1927,7 @@ const baseAmounts=()=>offerOn()?[[10000,0],[20000,5000],[50000,12000],[100000,30
 /* 2026-11-26: doimiy foydalanuvchi bonusi (serverdagi LOYAL_* bilan bir xil; qiymatlar /me dan keladi) */
 function unpack(f){try{const b=atob(f.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((f.length+3)%4)); return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))}catch(e){return null}}
 let LOY=(qs.get('loy')&&unpack(qs.get('loy')))||{on:false};
+let HAMYON=null, HM=null;
 const loyElig=()=>!!(LOY&&LOY.on&&(LOY.n||0)+1>=(LOY.from||2));
 const loyIs=()=>!!(LOY&&LOY.on&&(LOY.n||0)>=(LOY.need||2));
 function loyPct(a){if(!loyElig()) return 0; let p=0; (LOY.pct||[]).forEach(([v,x])=>{if(a>=v)p=x}); return p}
@@ -2046,6 +2106,7 @@ async function refreshMe(){
     if(Array.isArray(d.tx)) TXS=d.tx;
     if(d.loy&&typeof d.loy==='object') LOY=d.loy;
     if(Array.isArray(d.ref)) REF=d.ref;
+    HAMYON=(d.hamyon&&typeof d.hamyon==='object')?d.hamyon:null;   // 2026-12-11: Do'st hamyoni
     if(typeof d.free==='number') FREE=d.free;
     if(typeof d.live==='boolean') SRV.live=d.live;               // ochilish va chegirma — server soati bo'yicha
     if(typeof d.prem_disc==='number') SRV.disc=d.prem_disc;
@@ -2167,6 +2228,7 @@ function renderInvite(){
     list.map(([n,d,ok])=>`<div class="fr"><span class="av">${esc((n||'?').trim().charAt(0).toUpperCase())}</span><span class="t">${esc(n)}<i>${esc(d.split('-').reverse().join('.'))}</i></span>${ok?`<span class="ok">+${nbMoney(REF_BONUS).replace(/\u00a0[^\d]+$/,'')}</span>`:`<span class="wait">${t('invWait')}</span>`}</div>`).join('')+'</div>':'';
   $('invSteps').innerHTML=[t('invS1'),t('invS2'),t('invS3').replace('{x}',plus)].map((x,i)=>`<div class="isp"><span class="n">${i+1}</span><span>${x}</span></div>`).join('');
   $('invRules').innerHTML=t('invRules');
+  renderHamyon();
 }
 function renderInvite2(){
   const sh=x=>nbMoney(x).replace(/\u00a0[^\d]+$/,'');
@@ -2183,7 +2245,92 @@ function renderInvite2(){
   $('invFriends').innerHTML=(list||[]).length?`<div class="seg-label" style="margin-top:14px">${t('invFriends')}</div><div class="list">`+
     list.map(([n,d,rw,pd])=>`<div class="fr"><span class="av">${esc((n||'?').trim().charAt(0).toUpperCase())}</span><span class="t">${esc(n)}<i>${esc(d.split('-').reverse().join('.'))}</i></span>${rw>1?`<span class="ok">+${sh(rw)}</span>`:pd?`<span class="pd">${t('lyFrPaid')}</span>`:`<span class="wait">${t('lyFrWait')}</span>`}</div>`).join('')+'</div>':'';
   $('invSteps').innerHTML=[t('lyS1'),t('lyS2'),t('lyS3')].map((x,i)=>`<div class="isp"><span class="n">${i+1}</span><span>${x}</span></div>`).join('');
-  $('invRules').innerHTML=t('lyRules');
+  $('invRules').innerHTML=t(HAMYON&&HAMYON.live?'lyRulesH':'lyRules');
+  renderHamyon();
+}
+/* ---------- 2026-12-11: Do'st hamyoni (inPAY PayOut) ---------- */
+function hmCardFmt(v){return v.replace(/\D/g,'').slice(0,16).replace(/(.{4})(?=.)/g,'$1 ')}
+function renderHamyon(){
+  const el=$('invWal'); if(!el) return; if(!HAMYON){el.innerHTML=''; return}
+  const H=HAMYON, min=H.min||10000, bal=H.bal||0, pct=Math.min(100,Math.round(bal*100/min)), can=bal>=min&&H.today&&H.max>=min;
+  const hint=bal<min?t('hmNeed').replace('{x}',nbMoney(min-bal)):(!H.today?t('hmToday'):t('hmReady'));
+  const list=(H.list||[]).map(([a,m,st,dt,hd,fl])=>`<div class="fr"><span class="av w">↗</span><span class="t">${t('hmToCard')} · ${esc(m)}<i>${esc(dt.slice(3,5)+'.'+dt.slice(0,2)+' '+dt.slice(6))} · ${t('hmSt_'+st)||st}</i></span><span class="${st==='failed'?'bad':'out'}">${nbMoney(a)}</span></div>`).join('');
+  el.innerHTML=`<div class="hwal">${H.live?'':'<span class="hsin">SINOV</span>'}<div class="hl">💚 ${t('hmTitle')}<i>${t('hmNoExp')}</i></div>
+    <div class="hv">${nbMoney(bal)}</div><div class="hbar"><i style="width:${pct}%"></i></div><div class="hh">${hint}</div>
+    <div class="hbtn"><button type="button" class="hb1" ${can?'':'disabled'} onclick="hmOpen()">💳 ${t('hmCard')}</button><button type="button" class="hb2" ${bal>0?'':'disabled'} onclick="hmBalOpen()">↻ ${t('hmBal')}</button></div>
+    ${H.live?'':'<button type="button" class="hdemo" onclick="hmDemo()">+25 000 sinov puli (faqat sinov rejimi)</button>'}</div>`+
+    (list?`<div class="seg-label" style="margin-top:14px">${t('hmHist')}</div><div class="list">${list}</div>`:'');
+}
+function hmClose(){$('hmSheet').classList.remove('on'); HM=null}
+function hmOpen(){
+  const H=HAMYON; if(!H) return; const amt=Math.min(H.bal,H.max);
+  HM={amount:amt,card:'',info:null,busy:false};
+  $('hmBody').innerHTML=`<div class="grab"></div><h3>💳 ${t('hmCard')}</h3><div class="hs">${t('hmIn').replace('{x}',nbMoney(H.bal))}</div>
+    <div class="hlab">${t('hmSum')}</div><input class="hinp" id="hmAmt" inputmode="numeric" value="${amt}" oninput="hmAmtIn(this)">
+    <div class="hchips"><button type="button" id="hmC1" onclick="hmSetAmt(${amt})">${t('hmAll')} · ${hmShort(amt)}</button>${amt>H.min?`<button type="button" id="hmC2" onclick="hmSetAmt(${H.min})">${hmShort(H.min)}</button>`:''}</div>
+    <div class="hlab">${t('hmCardL')}</div><input class="hinp" id="hmCard" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" oninput="hmCardIn(this)">
+    <div id="hmHolder"></div><label class="hchk" id="hmMineL" style="display:none"><input type="checkbox" id="hmMine" onchange="hmUpd()">${t('hmMine')}</label>
+    <div class="hnote">ℹ️ ${t('hmNote')}</div><button type="button" class="hcta" id="hmGo" disabled onclick="hmPay()"></button>`;
+  $('hmSheet').classList.add('on'); hmUpd(); setTimeout(()=>{try{$('hmCard').focus()}catch(e){}},250);
+}
+function hmShort(x){return nbMoney(x).replace(/\u00a0[^\d]+$/,'')}
+function hmSetAmt(v){if(!HM) return; HM.amount=v; $('hmAmt').value=v; hmUpd()}
+function hmAmtIn(el){el.value=el.value.replace(/\D/g,'').slice(0,7); if(HM){HM.amount=+el.value||0; hmUpd()}}
+async function hmCardIn(el){
+  el.value=hmCardFmt(el.value); const n=el.value.replace(/\D/g,''); if(!HM) return;
+  if(n===HM.card) return; HM.card=n; HM.info=null; $('hmMine').checked=false; $('hmMineL').style.display='none'; el.classList.remove('ok','bad');
+  if(n.length<16){$('hmHolder').innerHTML=''; hmUpd(); return}
+  if(!luhnOk(n)&&!(HAMYON&&!HAMYON.live&&n.startsWith('86000000000000'))){el.classList.add('bad'); $('hmHolder').innerHTML=`<div class="hhold no">⚠️ ${t('cbBadNum')}</div>`; hmUpd(); return}
+  $('hmHolder').innerHTML=`<div class="hnote">⏳ ${t('hmChecking')}</div>`;
+  let d=null; try{d=await api('/hamyon/card',{card:n},30000)}catch(e){d=null}
+  if(!HM||HM.card!==n) return;
+  if(d&&d.ok&&d.found){HM.info=d; el.classList.add('ok');
+    $('hmHolder').innerHTML=`<div class="hhold"><span style="font-size:20px">👤</span><div><b>${esc(d.holder||'—')}</b><small>${esc([d.bank,d.processing,d.mask].filter(Boolean).join(' · '))}</small></div></div>`;
+    $('hmMineL').style.display='flex';
+  }else{el.classList.add('bad');
+    const m=!d?t('hmErrNet'):d.ok?t('hmNotFound'):d.error==='rate'?t('hmErrRate'):d.error==='card_num'?t('cbBadNum'):(d.msg||t('hmErrNet'));
+    $('hmHolder').innerHTML=`<div class="hhold no">⚠️ ${esc(m)}</div>`}
+  hmUpd();
+}
+function hmUpd(){
+  if(!HM||!HAMYON) return; const H=HAMYON, a=HM.amount, ok=a>=H.min&&a<=H.max;
+  $('hmAmt').classList.toggle('bad',!ok&&a>0);
+  const c1=$('hmC1'), c2=$('hmC2'); if(c1) c1.classList.toggle('on',a===Math.min(H.bal,H.max)); if(c2) c2.classList.toggle('on',a===H.min);
+  const b=$('hmGo'); b.textContent=HM.busy?t('hmSending'):t('hmGo').replace('{x}',nbMoney(ok?a:0));
+  b.disabled=HM.busy||!ok||!HM.info||!$('hmMine').checked;
+}
+async function hmPay(){
+  if(!HM||HM.busy) return; HM.busy=true; hmUpd();
+  let d=null; try{d=await api('/hamyon/payout',{card:HM.card,amount:HM.amount},75000)}catch(e){d=null}
+  if(!HM) return; HM.busy=false;
+  if(d&&d.hamyon) HAMYON=d.hamyon;
+  if(d&&d.ok){
+    const proc=d.status!=='succeeded';
+    $('hmBody').innerHTML=`<div class="grab"></div><div class="hok"><div class="c">${proc?'⏳':'✅'}</div><h3>${proc?t('hmProcT'):t('hmOkT').replace('{x}',nbMoney(d.amount))}</h3><p>${proc?t('hmProcP'):t('hmOkP')}</p></div>
+      <div class="hrc"><div><span>${t('hmRcCard')}</span><b>${esc(d.mask||'')}</b></div><div><span>${t('hmRcHolder')}</span><b>${esc(d.holder||'')}</b></div><div><span>${t('hmRcSum')}</span><b>${nbMoney(d.amount)}</b></div><div><span>${t('hmRcDate')}</span><b>${esc((d.at||'').replace(/^(\d{4})-(\d\d)-(\d\d)/,'$3.$2.$1'))}</b></div><div><span>${t('hmRcId')}</span><b>${esc(d.id||'')}</b></div></div>
+      <button type="button" class="hcta" onclick="hmClose()">${t('hmClose')}</button>`;
+    renderHamyon(); return}
+  const e=d&&d.error, m=!d?t('hmErrNet'):e==='today'?t('hmToday'):e==='amount'?t('hmErrAmt').replace('{min}',nbMoney(d.min||10000)).replace('{max}',nbMoney(d.max||0))
+    :e==='not_found'?t('hmNotFound'):e==='rate'?t('hmErrRate'):e==='busy'?t('hmErrBusy'):e==='failed'?t('hmErrFail').replace('{x}',d.msg||'—'):e==='card_num'?t('cbBadNum'):(d.msg||t('payErr'));
+  toast('⚠️',m); renderHamyon(); hmUpd();
+  if(e==='failed'||e==='today') hmClose();
+}
+function hmBalOpen(){
+  const H=HAMYON; if(!H||!H.bal) return; HM={amount:H.bal,bal:true,busy:false};
+  $('hmBody').innerHTML=`<div class="grab"></div><h3>↻ ${t('hmBalT')}</h3><div class="hs">${t('hmBalS')}</div>
+    <div class="hlab">${t('hmSum')}</div><input class="hinp" id="hmBalAmt" inputmode="numeric" value="${H.bal}" oninput="this.value=this.value.replace(/\D/g,'').slice(0,7);HM.amount=+this.value||0;$('hmBalGo').textContent=t('hmBalGo').replace('{x}',nbMoney(HM.amount));$('hmBalGo').disabled=!(HM.amount>0&&HM.amount<=HAMYON.bal)">
+    <button type="button" class="hcta" id="hmBalGo" onclick="hmBalGo()">${t('hmBalGo').replace('{x}',nbMoney(H.bal))}</button>`;
+  $('hmSheet').classList.add('on');
+}
+async function hmBalGo(){
+  if(!HM||HM.busy) return; HM.busy=true; $('hmBalGo').disabled=true;
+  let d=null; try{d=await api('/hamyon/balance',{amount:HM.amount},30000)}catch(e){d=null}
+  if(d&&d.ok){HAMYON=d.hamyon; if(typeof d.balance==='number') BALANCE=d.balance; toast('✅',t('hmBalOk')); hmClose(); renderHamyon(); try{renderProfile()}catch(e){} return}
+  if(HM){HM.busy=false; $('hmBalGo').disabled=false} toast('⚠️',t('payErr'));
+}
+async function hmDemo(){
+  let d=null; try{d=await api('/hamyon/demo',{},20000)}catch(e){d=null}
+  if(d&&d.ok){HAMYON=d.hamyon; renderHamyon(); toast('🧪','+25 000 sinov puli')} else toast('⚠️',t('payErr'));
 }
 function copyInvite(){
   const u=invUrl(), done=()=>toast('✅',t('invCopied'));
