@@ -538,6 +538,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 @keyframes cdBlink{to{visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.cd-why i{animation:none}}
 .pms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* 2026-12-11, egasi (B varianti): Payme · Click · Paynet bir qatorda, «Bank kartasi» ostida keng */
+.pms .pm-wide{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:10px} .pms .pm-wide .pm-logos{margin-top:0} .pms .pm-wide .cw-tx{flex-basis:100%}
 .cardbox{margin-top:10px;padding:12px;border-radius:14px;border:1.5px solid var(--violet);background:var(--chip);animation:cbIn .25s ease}
 @keyframes cbIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .cb-row{display:flex;gap:8px;align-items:center}
@@ -1226,7 +1228,8 @@ body.tg-nopay .site-card{display:block}
     <div class="pms" id="pms">
       <button type="button" class="pm-payme" data-pm="payme" onclick="setPm('payme')">Payme</button>
       <button type="button" class="pm-click" data-pm="click" onclick="setPm('click')">Click</button>
-      <button type="button" class="pm-card" data-pm="card" onclick="setPm('card')"><span data-i18n="pmCard"></span><i class="pm-logos"><b>Uzcard<img src="img/uzcard-ic.svg" alt=""></b><b>Humo<img src="img/humo-ic.svg" alt=""></b></i><em id="cwTx" class="cw-tx" style="display:none"></em></button>
+      <button type="button" class="pm-paynet" data-pm="paynet" onclick="setPm('paynet')">Paynet</button>
+      <button type="button" class="pm-card pm-wide" data-pm="card" onclick="setPm('card')"><span data-i18n="pmCard"></span><i class="pm-logos"><b>Uzcard<img src="img/uzcard-ic.svg" alt=""></b><b>Humo<img src="img/humo-ic.svg" alt=""></b></i><em id="cwTx" class="cw-tx" style="display:none"></em></button>
     </div>
     <!-- 2026-12-08, egasi: karta shu yerning o'zida (inPAY CardSystem) — raqam, muddat → «Tasdiqlash» → SMS kod → «To'lash» -->
     <div class="cardbox" id="cardBox" style="display:none">
