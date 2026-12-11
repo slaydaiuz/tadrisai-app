@@ -2334,7 +2334,9 @@ async function hmDemo(){
   let d=null; try{d=await api('/hamyon/demo',{},20000)}catch(e){d=null}
   if(d&&d.ok){HAMYON=d.hamyon; renderHamyon(); toast('🧪','+25 000 sinov puli')} else toast('⚠️',t('payErr'));
 }
+function refShareLog(how){try{api('/ref/share',{how,web:WEB?1:0},5000).catch(()=>{})}catch(e){}}   // 2026-12-12: Admin Bro → Do'st havolasi statistikasi
 function copyInvite(){
+  refShareLog('copy');
   const u=invUrl(), done=()=>toast('✅',t('invCopied'));
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done,()=>fallbackCopy(u,done));
   else fallbackCopy(u,done);
@@ -2344,6 +2346,7 @@ function fallbackCopy(u,done){
   document.body.appendChild(a); a.select(); try{document.execCommand('copy'); done()}catch(e){} a.remove();
 }
 function shareInvite(){
+  refShareLog('share');
   const url='https://t.me/share/url?url='+encodeURIComponent(invUrl())+'&text='+encodeURIComponent(t(LOY&&LOY.on?'lyShare':'invShareText'));
   if(tg&&tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url,'_blank');
 }
