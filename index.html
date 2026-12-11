@@ -1511,7 +1511,7 @@ Object.assign(T.uz,{lyBadge:'⭐ Doimiy foydalanuvchi', lyProg:'{n}/{m} to\'lov'
  lyPer:'har to\'lovidan 10%', lyLead:'Havolani do\'stlaringizga yoki guruhingizga jo\'nating. Shu havola orqali kelib to\'lagan har bir yaqiningiz pulidan <b class="nw">10%</b> balansingizga bonus bo\'lib tushadi.', lyLock:'🔒 Mukofot doimiy foydalanuvchilarga beriladi. Yana <b>{n}</b> marta balans to\'ldirsangiz, do\'stlaringiz to\'lovidan 10% ola boshlaysiz.', lyLockBtn:'💳 Balansni to\'ldirish',
  lyEx:'do\'st to\'ladi', lyCnt:'taklif qilingan', lyPaid:'to\'lagan', lyMonth:'bu oy, so\'m', lyCredT:'💚 Do\'st bonusi: <b>{x}</b> · {d}gacha ishlating', lyFrPaid:'to\'lagan', lyFrWait:'hali to\'lamagan',
  lyS1:'Havolani do\'stingizga yuboring yoki guruhga tashlang.', lyS2:'Do\'stingiz havola orqali kirib, balansini to\'ldiradi.', lyS3:'Uning har to\'lovidan 10% balansingizga tushadi — 30 kun ichida istalgan xizmatga ishlatasiz.',
- hmTitle:"Do'st pullari hamyoni",hmNoExp:"yonmaydi",hmCard:"Kartaga yechish",hmBal:"Balansga",hmNeed:"Yana <b>{x}</b> — kartangizga yechib olasiz",
+ hmTitle:"Do'st pullari hamyoni",hmNoExp:"yonmaydi",hmCard:"Kartaga yechish",hmBal:"Balansga",hmNeed:"Kartaga eng kamida <b>{m}</b> bo'lganda yechib olish mumkin — yana <b>{x}</b> qoldi",hmFrom:"{m}dan",
  hmReady:"✅ <b>Yechib olsa bo'ladi</b> — kartangizga bir necha soniyada tushadi",hmToday:"Bugun yechib bo'ldingiz — ertaga yana yechish mumkin",
  hmHist:"Yechib olinganlar",hmToCard:"Kartaga",hmSt_succeeded:"yuborildi",hmSt_failed:"o'tmadi, qaytarildi",hmSt_processing:"jarayonda",hmSt_pending:"jarayonda",
  hmIn:"Hamyonda: {x} · eng kami 10 000 so'm",hmSum:"Summa",hmAll:"Hammasi",hmCardL:"Karta raqami (Uzcard yoki Humo)",hmChecking:"Karta tekshirilmoqda…",
@@ -1531,7 +1531,7 @@ Object.assign(T.ru,{lyBadge:'⭐ Постоянный пользователь',
  lyPer:'10% с каждого платежа', lyLead:'Отправьте ссылку друзьям или в группу. С каждого платежа тех, кто придёт по ней, <b class="nw">10%</b> поступит на ваш баланс бонусом.', lyLock:'🔒 Награда — для постоянных пользователей. Пополните баланс ещё <b>{n}</b> раз(а), и вы начнёте получать 10% с платежей друзей.', lyLockBtn:'💳 Пополнить баланс',
  lyEx:'друг оплатил', lyCnt:'приглашено', lyPaid:'оплатили', lyMonth:'за месяц, сум', lyCredT:'💚 Бонус за друзей: <b>{x}</b> · используйте до {d}', lyFrPaid:'оплатил', lyFrWait:'ещё не оплатил',
  lyS1:'Отправьте ссылку другу или в группу.', lyS2:'Друг переходит по ссылке и пополняет баланс.', lyS3:'10% с каждого его платежа поступает вам — используйте в течение 30 дней на любые услуги.',
- hmTitle:'Кошелёк друзей',hmNoExp:'не сгорает',hmCard:'Вывести на карту',hmBal:'На баланс',hmNeed:'Ещё <b>{x}</b> — и можно вывести на карту',
+ hmTitle:'Кошелёк друзей',hmNoExp:'не сгорает',hmCard:'Вывести на карту',hmBal:'На баланс',hmNeed:'Вывести на карту можно от <b>{m}</b> — осталось ещё <b>{x}</b>',hmFrom:'от {m}',
  hmReady:'✅ <b>Можно вывести</b> — поступит на карту за несколько секунд',hmToday:'Сегодня вы уже выводили — завтра можно снова',
  hmHist:'Выводы',hmToCard:'На карту',hmSt_succeeded:'отправлено',hmSt_failed:'не прошло, возвращено',hmSt_processing:'в обработке',hmSt_pending:'в обработке',
  hmIn:'В кошельке: {x} · минимум 10 000 сум',hmSum:'Сумма',hmAll:'Всё',hmCardL:'Номер карты (Uzcard или Humo)',hmChecking:'Проверяем карту…',
@@ -2253,11 +2253,11 @@ function hmCardFmt(v){return v.replace(/\D/g,'').slice(0,16).replace(/(.{4})(?=.
 function renderHamyon(){
   const el=$('invWal'); if(!el) return; if(!HAMYON){el.innerHTML=''; return}
   const H=HAMYON, min=H.min||10000, bal=H.bal||0, pct=Math.min(100,Math.round(bal*100/min)), can=bal>=min&&H.today&&H.max>=min;
-  const hint=bal<min?t('hmNeed').replace('{x}',nbMoney(min-bal)):(!H.today?t('hmToday'):t('hmReady'));
+  const hint=bal<min?t('hmNeed').replace('{m}',nbMoney(min)).replace('{x}',nbMoney(min-bal)):(!H.today?t('hmToday'):t('hmReady'));
   const list=(H.list||[]).map(([a,m,st,dt,hd,fl])=>`<div class="fr"><span class="av w">↗</span><span class="t">${t('hmToCard')} · ${esc(m)}<i>${esc(dt.slice(3,5)+'.'+dt.slice(0,2)+' '+dt.slice(6))} · ${t('hmSt_'+st)||st}</i></span><span class="${st==='failed'?'bad':'out'}">${nbMoney(a)}</span></div>`).join('');
   el.innerHTML=`<div class="hwal">${H.live?'':'<span class="hsin">SINOV</span>'}<div class="hl">💚 ${t('hmTitle')}<i>${t('hmNoExp')}</i></div>
     <div class="hv">${nbMoney(bal)}</div><div class="hbar"><i style="width:${pct}%"></i></div><div class="hh">${hint}</div>
-    <div class="hbtn"><button type="button" class="hb1" ${can?'':'disabled'} onclick="hmOpen()">💳 ${t('hmCard')}</button><button type="button" class="hb2" ${bal>0?'':'disabled'} onclick="hmBalOpen()">↻ ${t('hmBal')}</button></div>
+    <div class="hbtn"><button type="button" class="hb1" ${can?'':'disabled'} onclick="hmOpen()">💳 ${t('hmCard')}${bal<min?`<small style="display:block;font-size:11px;font-weight:600;opacity:.85">${t('hmFrom').replace('{m}',hmShort(min))}</small>`:''}</button><button type="button" class="hb2" ${bal>0?'':'disabled'} onclick="hmBalOpen()">↻ ${t('hmBal')}</button></div>
     ${H.live?'':'<button type="button" class="hdemo" onclick="hmDemo()">+25 000 sinov puli (faqat sinov rejimi)</button>'}</div>`+
     (list?`<div class="seg-label" style="margin-top:14px">${t('hmHist')}</div><div class="list">${list}</div>`:'');
 }
