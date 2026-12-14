@@ -232,6 +232,79 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .themes-wrap.open{grid-template-rows:1fr}
 .themes-wrap>.themes{overflow:hidden;min-height:0;padding:0 3px;opacity:0;visibility:hidden;transition:opacity .3s,padding .4s,visibility 0s .4s}
 .themes-wrap.open>.themes{padding:3px;opacity:1;visibility:visible;transition:opacity .3s,padding .4s,visibility 0s}
+
+/* ---------- Dizayn tanlash (prototip) ---------- */
+.dzon #themeGrid{display:block}
+.dz-lbl{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600;margin:2px 2px 8px}
+.dz-lbl em{font-style:normal;color:var(--chip-text)}
+.dz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dz-grid.g2{grid-template-columns:1fr 1fr;gap:10px}
+.dzc{position:relative;display:block;width:100%;padding:4px;border-radius:12px;border:2px solid var(--line);background:var(--surface);text-align:left;transition:border-color .2s,transform .15s}
+.dzc:active{transform:scale(.97)}
+.dzc .im{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#1e293b}
+.dzc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.dzc .nm{display:flex;align-items:center;gap:5px;margin:5px 2px 1px;min-width:0}
+.dzc .nm b{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g2 .dzc .nm b{font-size:12.5px}
+.dzc .bn{flex:none;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.03em;padding:2px 6px;border-radius:999px;background:rgba(16,185,129,.18);color:#10B981}
+.dzc .ba{position:absolute;left:5px;bottom:5px;font-style:normal;font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;backdrop-filter:blur(4px)}
+.dzc[aria-pressed="true"]{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+.dzc[aria-pressed="true"]::after{content:"✓";position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--violet);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.dz-all{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:11px 12px;border-radius:var(--r-sm);border:1.5px dashed rgba(139,92,246,.55);background:var(--chip);color:var(--chip-text);font-weight:600;font-size:13.5px}
+.dz-all .st{display:flex}
+.dz-all .st img{width:34px;height:20px;object-fit:cover;border-radius:4px;border:1.5px solid var(--surface-solid);margin-left:-9px}
+.dz-all .st img:first-child{margin-left:0}
+.dz-all .go{margin-left:auto;font-size:17px}
+/* sheet */
+.dzs-bg{position:fixed;inset:0;z-index:55;background:rgba(2,6,23,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+.dzs-bg.on{opacity:1;pointer-events:auto}
+.dzs{position:fixed;left:0;right:0;bottom:0;z-index:56;max-width:480px;margin:0 auto;height:90vh;display:flex;flex-direction:column;
+  background:var(--surface-solid);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -20px 50px -20px rgba(0,0,0,.7);
+  transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.dzs.on{transform:none}
+.dzs .hd{padding:8px 16px 0}
+.dzs .hnd{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 10px}
+.dzs .t{display:flex;align-items:center;justify-content:space-between}
+.dzs .t h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.dzs .t h3 small{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:6px}
+.dzs .x{width:34px;height:34px;border-radius:50%;background:var(--chip);color:var(--chip-text);font-size:15px}
+.dz-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.dz-tabs button{padding:8px 4px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);transition:background .25s,color .25s}
+.dz-tabs button[aria-pressed="true"]{background:linear-gradient(120deg,var(--indigo),var(--violet));color:#fff;box-shadow:0 8px 18px -8px rgba(93,69,245,.9)}
+.dz-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.dz-chips::-webkit-scrollbar{display:none}
+.dz-chips button{flex:none;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);font-size:12.5px;font-weight:600;color:var(--muted)}
+.dz-chips button[aria-pressed="true"]{border-color:var(--violet);background:var(--chip);color:var(--chip-text)}
+.dz-chips button i{font-style:normal;opacity:.7;margin-left:3px;font-weight:500}
+.dzs .bd{flex:1;overflow-y:auto;padding:10px 16px 16px;overscroll-behavior:contain}
+.dzs .note{font-size:12.5px;color:var(--muted);margin:2px 2px 10px;line-height:1.4}
+.dzs .ft{display:flex;align-items:center;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0));border-top:1px solid var(--line);background:var(--surface-solid)}
+.dzs .ft .sel{min-width:0;flex:1;display:flex;align-items:center;gap:9px}
+.dzs .ft .sel img{width:54px;height:30px;object-fit:cover;border-radius:6px;flex:none}
+.dzs .ft .sel span{font-size:11.5px;color:var(--muted);line-height:1.2}
+.dzs .ft .sel b{display:block;font-size:14px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dz-ok{flex:none;padding:12px 20px;border-radius:12px;background:linear-gradient(120deg,#5D45F5,#8B5CF6);color:#fff;font-weight:700;font-size:14.5px;box-shadow:0 8px 18px -8px rgba(93,69,245,.9)}
+/* preview */
+.dzp{position:fixed;inset:0;z-index:70;background:rgba(2,6,23,.94);display:none;flex-direction:column;justify-content:center;padding:16px}
+.dzp.on{display:flex;animation:fadeUp .2s ease}
+.dzp .box{width:100%;max-width:720px;margin:0 auto}
+.dzp .top{display:flex;align-items:center;gap:8px;color:#fff;margin-bottom:12px}
+.dzp .top b{font-size:18px;font-weight:700}
+.dzp .top .bn,.dzp .top .ba{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px}
+.dzp .top .bn{background:rgba(16,185,129,.18);color:#34D399}
+.dzp .top .ba{background:rgba(252,211,77,.16);color:#FCD34D}
+.dzp .top .x{margin-left:auto;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:16px}
+.dzp .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px}
+.dzp .strip::-webkit-scrollbar{display:none}
+.dzp .strip img{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;scroll-snap-align:center;background:#fff;box-shadow:0 20px 40px -18px rgba(0,0,0,.8)}
+.dzp .dots{display:flex;justify-content:center;gap:6px;margin:12px 0 4px}
+.dzp .dots i{width:7px;height:7px;border-radius:7px;background:rgba(255,255,255,.3);transition:width .2s,background .2s}
+.dzp .dots i.on{width:20px;background:#fff}
+.dzp .cap{text-align:center;font-size:12px;color:#94A3B8}
+.dzp .nav{display:flex;gap:8px;margin-top:14px}
+.dzp .nav button:not(.pick){flex:none;width:48px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:20px}
+.dzp .pick{flex:1;padding:14px;border-radius:12px;background:linear-gradient(120deg,#5D45F5,#8B5CF6);color:#fff;font-weight:700;font-size:15px}
+.dzp .pick.done{background:rgba(16,185,129,.22);color:#34D399}
 .imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .imgs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--surface);text-align:left}
 .imgs button b{font-size:13px}
@@ -2664,15 +2737,97 @@ function toggleOpt(force){
 }
 function syncCity(){ $('fCity').style.display=$('cityOn').checked?'block':'none'; $('cityLbl').textContent=t('cityLbl'); }
 const THEMES={"tadris": {"name": "TadrisAI", "title_bg": "0F172A", "title_text": "F8FAFC", "title_kicker": "F2A65A", "circle": "1E1B4B", "paper": "F7F7FB", "dots": ["E07A5F", "F2A65A", "2A9D8F", "5B7DB1", "5D45F5"]}, "okean": {"name": "Okean", "title_bg": "0B2545", "title_text": "F1F7FB", "title_kicker": "5CE1E6", "circle": "13315C", "paper": "F2F8FB", "dots": ["1B98E0", "5CE1E6", "F4A261", "2A9D8F", "8EC9E8"]}, "zumrad": {"name": "Zumrad", "title_bg": "0F2E25", "title_text": "F3FAF6", "title_kicker": "F2C14E", "circle": "16443A", "paper": "F3F8F4", "dots": ["1F9D6B", "F2C14E", "E07A5F", "3D7EA6", "9ED9BC"]}, "terrakota": {"name": "Terrakota", "title_bg": "F4ECE4", "title_text": "3B2416", "title_kicker": "C2593A", "circle": "EAD9C8", "paper": "FBF7F2", "dots": ["C2593A", "E9A178", "6B8F71", "D9A441", "8A5A44"]}, "shafaq": {"name": "Shafaq", "title_bg": "2B1340", "title_text": "FFF4EC", "title_kicker": "FF7A59", "circle": "41205E", "paper": "FFF8F3", "dots": ["FF7A59", "FFB547", "C86FC9", "5B7DB1", "2A9D8F"]}, "minimal": {"name": "Minimal", "title_bg": "FFFFFF", "title_text": "111827", "title_kicker": "2563EB", "circle": "F1F5F9", "paper": "FFFFFF", "dots": ["2563EB", "111827", "60A5FA", "9CA3AF", "1E40AF"]}, "oltin": {"name": "Oltin", "title_bg": "1C1917", "title_text": "FAF7F0", "title_kicker": "D4A017", "circle": "2E2A25", "paper": "FAF7F0", "dots": ["D4A017", "8C7B5B", "C2593A", "4F6D7A", "F0D27A"]}, "lola": {"name": "Lola", "title_bg": "FDF2F4", "title_text": "4A1D2C", "title_kicker": "D6336C", "circle": "F8DDE5", "paper": "FFF7F8", "dots": ["D6336C", "F28AA9", "7C9A6D", "E9A178", "9D4B67"]}, "grafit": {"name": "Grafit", "title_bg": "18181B", "title_text": "FAFAFA", "title_kicker": "84CC16", "circle": "27272A", "paper": "18181B", "dots": ["65A30D", "0891B2", "F59E0B", "71717A", "84CC16"]}, "osmon": {"name": "Osmon", "title_bg": "E0F2FE", "title_text": "0C4A6E", "title_kicker": "0284C7", "circle": "C7E6FA", "paper": "F8FCFF", "dots": ["0284C7", "38BDF8", "F59E0B", "10B981", "6366F1"]}};
-let theme=store.get('theme_deck')||'tadris'; if(!THEMES[theme]) theme='tadris';
+let theme=store.get('theme_deck')||'tadris'; if(!THEMES[theme]&&!(qs.get('dz')==='1'&&/^[a-z0-9]{2,12}$/.test(theme))) theme='tadris';
 let img=store.get('img')||'photo'; if(!['art','photo','premium'].includes(img)) img='photo';
+const DZON=qs.get('dz')==='1'; if(DZON) document.documentElement.classList.add('dzon');
+const DZD={"art": [{"k": "talim", "n": "Ta'lim", "nw": 1, "anim": 1, "p": ["dz/a-talim-1.jpg?v=1", "dz/a-talim-3.jpg?v=1", "dz/a-talim-5.jpg?v=1"], "tone": "l"}, {"k": "qish", "n": "Qish", "nw": 1, "anim": 1, "p": ["dz/a-qish-1.jpg?v=1", "dz/a-qish-3.jpg?v=1", "dz/a-qish-5.jpg?v=1"], "tone": "l"}, {"k": "albom", "n": "Albom", "nw": 1, "anim": 1, "p": ["dz/a-albom-1.jpg?v=1", "dz/a-albom-3.jpg?v=1", "dz/a-albom-5.jpg?v=1"], "tone": "l"}, {"k": "gazeta", "n": "Gazeta", "nw": 1, "anim": 0, "p": ["dz/a-gazeta-1.jpg?v=1", "dz/a-gazeta-3.jpg?v=1", "dz/a-gazeta-5.jpg?v=1"], "tone": "l"}, {"k": "sepiya", "n": "Sepiya", "nw": 1, "anim": 0, "p": ["dz/a-sepiya-1.jpg?v=1", "dz/a-sepiya-3.jpg?v=1", "dz/a-sepiya-5.jpg?v=1"], "tone": "l"}, {"k": "qoraoltin", "n": "Qora-oltin", "nw": 1, "anim": 0, "p": ["dz/a-qoraoltin-1.jpg?v=1", "dz/a-qoraoltin-3.jpg?v=1", "dz/a-qoraoltin-5.jpg?v=1"], "tone": "d"}, {"k": "maktab", "n": "Maktab", "nw": 1, "anim": 0, "p": ["dz/a-maktab-1.jpg?v=1", "dz/a-maktab-3.jpg?v=1", "dz/a-maktab-5.jpg?v=1"], "tone": "l"}, {"k": "shisha", "n": "Shisha", "nw": 1, "anim": 0, "p": ["dz/a-shisha-1.jpg?v=1", "dz/a-shisha-3.jpg?v=1", "dz/a-shisha-5.jpg?v=1"], "tone": "l"}, {"k": "boron", "n": "Boron", "nw": 1, "anim": 0, "p": ["dz/a-boron-1.jpg?v=1", "dz/a-boron-3.jpg?v=1", "dz/a-boron-5.jpg?v=1"], "tone": "d"}, {"k": "muharrir", "n": "Muharrir", "nw": 1, "anim": 0, "p": ["dz/a-muharrir-1.jpg?v=1", "dz/a-muharrir-3.jpg?v=1", "dz/a-muharrir-5.jpg?v=1"], "tone": "l"}, {"k": "himoya2", "n": "Himoya", "nw": 1, "anim": 0, "p": ["dz/a-himoya2-1.jpg?v=1", "dz/a-himoya2-3.jpg?v=1", "dz/a-himoya2-5.jpg?v=1"], "tone": "l"}, {"k": "tun", "n": "Tun", "nw": 1, "anim": 0, "p": ["dz/a-tun-1.jpg?v=1", "dz/a-tun-3.jpg?v=1", "dz/a-tun-5.jpg?v=1"], "tone": "d"}, {"k": "olti", "n": "Olti burchak", "nw": 1, "anim": 0, "p": ["dz/a-olti-1.jpg?v=1", "dz/a-olti-3.jpg?v=1", "dz/a-olti-5.jpg?v=1"], "tone": "l"}, {"k": "laym", "n": "Laym", "nw": 1, "anim": 0, "p": ["dz/a-laym-1.jpg?v=1", "dz/a-laym-3.jpg?v=1", "dz/a-laym-5.jpg?v=1"], "tone": "l"}, {"k": "aksent", "n": "Aksent", "nw": 1, "anim": 0, "p": ["dz/a-aksent-1.jpg?v=1", "dz/a-aksent-3.jpg?v=1", "dz/a-aksent-5.jpg?v=1"], "tone": "l"}, {"k": "krem", "n": "Krem", "nw": 1, "anim": 0, "p": ["dz/a-krem-1.jpg?v=1", "dz/a-krem-3.jpg?v=1", "dz/a-krem-5.jpg?v=1"], "tone": "l"}, {"k": "jigarrang", "n": "Jigarrang", "nw": 1, "anim": 0, "p": ["dz/a-jigarrang-1.jpg?v=1", "dz/a-jigarrang-3.jpg?v=1", "dz/a-jigarrang-5.jpg?v=1"], "tone": "l"}, {"k": "dengiz", "n": "Dengiz-qizil", "nw": 1, "anim": 0, "p": ["dz/a-dengiz-1.jpg?v=1", "dz/a-dengiz-3.jpg?v=1", "dz/a-dengiz-5.jpg?v=1"], "tone": "l"}, {"k": "moviy", "n": "Moviy", "nw": 1, "anim": 0, "p": ["dz/a-moviy-1.jpg?v=1", "dz/a-moviy-3.jpg?v=1", "dz/a-moviy-5.jpg?v=1"], "tone": "l"}, {"k": "kokqiya", "n": "Ko'k qiya", "nw": 1, "anim": 0, "p": ["dz/a-kokqiya-1.jpg?v=1", "dz/a-kokqiya-3.jpg?v=1", "dz/a-kokqiya-5.jpg?v=1"], "tone": "l"}, {"k": "bordo", "n": "Bordo", "nw": 1, "anim": 0, "p": ["dz/a-bordo-1.jpg?v=1", "dz/a-bordo-3.jpg?v=1", "dz/a-bordo-5.jpg?v=1"], "tone": "d"}, {"k": "qiziloltin", "n": "Qizil-oltin", "nw": 1, "anim": 0, "p": ["dz/a-qiziloltin-1.jpg?v=1", "dz/a-qiziloltin-3.jpg?v=1", "dz/a-qiziloltin-5.jpg?v=1"], "tone": "l"}, {"k": "muzey", "n": "Muzey", "nw": 1, "anim": 0, "p": ["dz/a-muzey-1.jpg?v=1", "dz/a-muzey-3.jpg?v=1", "dz/a-muzey-5.jpg?v=1"], "tone": "l"}, {"k": "kampus", "n": "Kampus", "nw": 1, "anim": 0, "p": ["dz/a-kampus-1.jpg?v=1", "dz/a-kampus-3.jpg?v=1", "dz/a-kampus-5.jpg?v=1"], "tone": "l"}, {"k": "binafsha", "n": "Binafsha", "nw": 1, "anim": 0, "p": ["dz/a-binafsha-1.jpg?v=1", "dz/a-binafsha-3.jpg?v=1", "dz/a-binafsha-5.jpg?v=1"], "tone": "d"}, {"k": "daftar", "n": "Daftar", "nw": 1, "anim": 0, "p": ["dz/a-daftar-1.jpg?v=1", "dz/a-daftar-3.jpg?v=1", "dz/a-daftar-5.jpg?v=1"], "tone": "l"}, {"k": "qorazarg", "n": "Qora-zarg", "nw": 1, "anim": 0, "p": ["dz/a-qorazarg-1.jpg?v=1", "dz/a-qorazarg-3.jpg?v=1", "dz/a-qorazarg-5.jpg?v=1"], "tone": "d"}, {"k": "firuza", "n": "Firuza", "nw": 1, "anim": 0, "p": ["dz/a-firuza-1.jpg?v=1", "dz/a-firuza-3.jpg?v=1", "dz/a-firuza-5.jpg?v=1"], "tone": "l"}, {"k": "chiziqli", "n": "Chiziqli", "nw": 1, "anim": 0, "p": ["dz/a-chiziqli-1.jpg?v=1", "dz/a-chiziqli-3.jpg?v=1", "dz/a-chiziqli-5.jpg?v=1"], "tone": "l"}, {"k": "korporativ", "n": "Korporativ", "nw": 1, "anim": 0, "p": ["dz/a-korporativ-1.jpg?v=1", "dz/a-korporativ-3.jpg?v=1", "dz/a-korporativ-5.jpg?v=1"], "tone": "l"}, {"k": "tadris", "n": "TadrisAI", "nw": 0, "anim": 0, "p": ["dz/a-tadris-1.jpg?v=1", "dz/a-tadris-3.jpg?v=1", "dz/a-tadris-5.jpg?v=1"], "tone": "l"}, {"k": "okean", "n": "Okean", "nw": 0, "anim": 0, "p": ["dz/a-okean-1.jpg?v=1", "dz/a-okean-3.jpg?v=1", "dz/a-okean-5.jpg?v=1"], "tone": "l"}, {"k": "zumrad", "n": "Zumrad", "nw": 0, "anim": 0, "p": ["dz/a-zumrad-1.jpg?v=1", "dz/a-zumrad-3.jpg?v=1", "dz/a-zumrad-5.jpg?v=1"], "tone": "l"}, {"k": "terrakota", "n": "Terrakota", "nw": 0, "anim": 0, "p": ["dz/a-terrakota-1.jpg?v=1", "dz/a-terrakota-3.jpg?v=1", "dz/a-terrakota-5.jpg?v=1"], "tone": "l"}, {"k": "shafaq", "n": "Shafaq", "nw": 0, "anim": 0, "p": ["dz/a-shafaq-1.jpg?v=1", "dz/a-shafaq-3.jpg?v=1", "dz/a-shafaq-5.jpg?v=1"], "tone": "l"}, {"k": "minimal", "n": "Minimal", "nw": 0, "anim": 0, "p": ["dz/a-minimal-1.jpg?v=1", "dz/a-minimal-3.jpg?v=1", "dz/a-minimal-5.jpg?v=1"], "tone": "l"}, {"k": "oltin", "n": "Oltin", "nw": 0, "anim": 0, "p": ["dz/a-oltin-1.jpg?v=1", "dz/a-oltin-3.jpg?v=1", "dz/a-oltin-5.jpg?v=1"], "tone": "l"}, {"k": "lola", "n": "Lola", "nw": 0, "anim": 0, "p": ["dz/a-lola-1.jpg?v=1", "dz/a-lola-3.jpg?v=1", "dz/a-lola-5.jpg?v=1"], "tone": "l"}, {"k": "grafit", "n": "Grafit", "nw": 0, "anim": 0, "p": ["dz/a-grafit-1.jpg?v=1", "dz/a-grafit-3.jpg?v=1", "dz/a-grafit-5.jpg?v=1"], "tone": "d"}, {"k": "osmon", "n": "Osmon", "nw": 0, "anim": 0, "p": ["dz/a-osmon-1.jpg?v=1", "dz/a-osmon-3.jpg?v=1", "dz/a-osmon-5.jpg?v=1"], "tone": "l"}], "photo": [{"k": "f01", "n": "Nur", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f01-1.jpg?v=1", "dz/s-f01-3.jpg?v=1", "dz/s-f01-6.jpg?v=1"]}, {"k": "f02", "n": "Sahifa", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f02-1.jpg?v=1", "dz/s-f02-3.jpg?v=1", "dz/s-f02-6.jpg?v=1"]}, {"k": "f03", "n": "Shimol", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f03-1.jpg?v=1", "dz/s-f03-3.jpg?v=1", "dz/s-f03-6.jpg?v=1"]}, {"k": "f05", "n": "Afisha", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f05-1.jpg?v=1", "dz/s-f05-3.jpg?v=1", "dz/s-f05-6.jpg?v=1"]}, {"k": "f07", "n": "Kesim", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f07-1.jpg?v=1", "dz/s-f07-3.jpg?v=1", "dz/s-f07-6.jpg?v=1"]}, {"k": "f08", "n": "Galereya", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f08-1.jpg?v=1", "dz/s-f08-3.jpg?v=1", "dz/s-f08-6.jpg?v=1"]}, {"k": "f12", "n": "Polaroid", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f12-1.jpg?v=1", "dz/s-f12-3.jpg?v=1", "dz/s-f12-6.jpg?v=1"]}, {"k": "f13", "n": "Asal", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f13-1.jpg?v=1", "dz/s-f13-3.jpg?v=1", "dz/s-f13-6.jpg?v=1"]}, {"k": "f14", "n": "Stol", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f14-1.jpg?v=1", "dz/s-f14-3.jpg?v=1", "dz/s-f14-6.jpg?v=1"]}, {"k": "f15", "n": "Kino", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f15-1.jpg?v=1", "dz/s-f15-3.jpg?v=1", "dz/s-f15-6.jpg?v=1"]}, {"k": "f16", "n": "Mozaika", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f16-1.jpg?v=1", "dz/s-f16-3.jpg?v=1", "dz/s-f16-6.jpg?v=1"]}, {"k": "f20", "n": "Chet", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f20-1.jpg?v=1", "dz/s-f20-3.jpg?v=1", "dz/s-f20-6.jpg?v=1"]}, {"k": "f21", "n": "Ikki", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f21-1.jpg?v=1", "dz/s-f21-3.jpg?v=1", "dz/s-f21-6.jpg?v=1"]}], "rec": ["talim", "muzey", "korporativ", "sepiya", "kokqiya", "firuza"]};
+const DZ_BY={};DZD.art.concat(DZD.photo).forEach(d=>DZ_BY[(d.std?'s:':'a:')+d.k]=d);
+let themeS=store.get('theme_std')||'', pickS=store.get('pickS')||'auto';
+let dzTab='rec', dzChip='all', dzCur=null;
+const dzList=()=>img==='photo'?DZD.photo:DZD.art;
+const dzSel=()=>img==='photo'?themeS:theme;
+function dzCard(d){
+  return `<button type="button" class="dzc" data-dz="${d.k}" aria-pressed="${d.k===dzSel()}" onclick="dzOpen('${d.k}')">
+    <span class="im"><img src="${d.p[0]}" alt="" loading="lazy">${d.anim?'<i class="ba">▶ Animatsiya</i>':''}</span>
+    <span class="nm"><b>${d.n}</b>${d.nw?'<i class="bn">YANGI</i>':''}</span></button>`;
+}
 function buildThemes(){
+  if(!DZON) return buildThemesOld();
+  const L=dzList(), sel=dzSel();
+  if(img==='photo'){
+    $('themeGrid').innerHTML=`<div class="dz-lbl"><span>13 ta uslub · hammasi real fotosuratli</span></div><div class="dz-grid">${L.map(dzCard).join('')}</div>`;
+    return;
+  }
+  const rec=DZD.rec.map(k=>L.find(d=>d.k===k)).filter(Boolean);
+  const cur=L.find(d=>d.k===sel);
+  const top=(cur&&!DZD.rec.includes(sel)?[cur].concat(rec.slice(0,5)):rec.slice(0,6));
+  const others=L.filter(d=>!top.includes(d)).slice(0,4);
+  $('themeGrid').innerHTML=`<div class="dz-lbl"><span>✨ Mavzuingizga mos</span><em>AI tavsiyasi</em></div>
+    <div class="dz-grid">${top.map(dzCard).join('')}</div>
+    <button type="button" class="dz-all" onclick="dzSheet(1)"><span class="st">${others.map(d=>`<img src="${d.p[0]}" alt="">`).join('')}</span>
+      <span>Barcha dizaynlar · ${L.length} ta</span><span class="go">›</span></button>`;
+}
+function dzSheet(on){
+  $('dzs').classList.toggle('on',!!on); $('dzsBg').classList.toggle('on',!!on);
+  document.body.style.overflow=on?'hidden':'';
+  if(on) dzRender();
+}
+function dzRender(){
+  const L=DZD.art, cnt=f=>L.filter(f).length;
+  const tabs=[['rec','Tavsiya'],['all','Hammasi'],['anim','▶ Animatsiyali']];
+  $('dzsCnt').textContent=L.length+' ta';
+  $('dzTabs').innerHTML=tabs.map(([k,n])=>`<button type="button" aria-pressed="${dzTab===k}" onclick="dzTab='${k}';dzChip='all';dzRender()">${n}</button>`).join('');
+  const chips=[['all','Hammasi',()=>1],['new','✦ Yangi',d=>d.nw],['light','☀️ Yorug‘',d=>d.tone==='l'],['dark','🌙 To‘q',d=>d.tone==='d']];
+  $('dzChips').style.display=dzTab==='all'?'flex':'none';
+  $('dzChips').innerHTML=chips.map(([k,n,f])=>`<button type="button" aria-pressed="${dzChip===k}" onclick="dzChip='${k}';dzRender()">${n}<i>${cnt(f)}</i></button>`).join('');
+  let items, note='';
+  if(dzTab==='rec'){items=DZD.rec.map(k=>L.find(d=>d.k===k)).filter(Boolean); note='AI mavzuingizni o‘qib, shu dizaynlarni mos deb topdi. «AI tanlasin» desangiz shulardan birini o‘zi oladi.'}
+  else if(dzTab==='anim'){items=L.filter(d=>d.anim); note='Slaydlar PowerPoint’da ochilganda jonlanadi: matn va rasmlar ketma-ket chiqadi.'}
+  else {const f=chips.find(c=>c[0]===dzChip)[2]; items=L.filter(f)}
+  $('dzsBody').innerHTML=(note?`<div class="note">${note}</div>`:'')+`<div class="dz-grid g2">${items.map(dzCard).join('')}</div>`;
+  const c=L.find(d=>d.k===theme);
+  $('dzsSel').innerHTML=c?`<img src="${c.p[0]}" alt=""><span>Tanlangan<b>${c.n}</b></span>`:'<span>Hali tanlanmagan</span>';
+  $('dzsBody').scrollTop=0;
+}
+let dzOrder=[];
+function dzOpen(k){
+  dzCur=k;
+  const box=$('dzs').classList.contains('on')?$('dzsBody'):$('themeGrid');
+  dzOrder=[...box.querySelectorAll('[data-dz]')].map(b=>b.dataset.dz);
+  const d=dzList().find(x=>x.k===k);
+  $('dzpTop').innerHTML=`<b>${d.n}</b>${d.nw?'<span class="bn">YANGI</span>':''}${d.anim?'<span class="ba">▶ Animatsiya</span>':''}<button type="button" class="x" onclick="dzClose()">✕</button>`;
+  $('dzpStrip').innerHTML=d.p.map(u=>`<img src="${u}" alt="">`).join('');
+  const st=$('dzpStrip'); st.style.scrollSnapType='none'; st.scrollLeft=0; requestAnimationFrame(()=>{st.scrollLeft=0; st.style.scrollSnapType=''});
+  $('dzpDots').innerHTML=d.p.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+  const done=k===dzSel();
+  $('dzpPick').className='pick'+(done?' done':''); $('dzpPick').textContent=done?'✓ Tanlangan':'Shu dizaynni tanlash';
+  $('dzp').classList.add('on');
+}
+function dzDots(){const s=$('dzpStrip'),i=Math.round(s.scrollLeft/s.clientWidth);[...$('dzpDots').children].forEach((e,j)=>e.classList.toggle('on',i===j))}
+function dzStep(n){const i=dzOrder.indexOf(dzCur);const k=dzOrder[(i+n+dzOrder.length)%dzOrder.length];if(k)dzOpen(k)}
+function dzClose(){$('dzp').classList.remove('on')}
+function dzChoose(){
+  if(img==='photo'){themeS=dzCur;store.set('theme_std',dzCur)} else {theme=dzCur;store.set('theme_deck',dzCur)}
+  dzClose(); syncDesign(); if($('dzs').classList.contains('on')) dzRender();
+}
+
+// 2026-12-14: «Mavzuingizga mos» — AI mavzuga qarab 6 ta dizayn tanlaydi (faqat admin)
+let dzRecT=null, dzRecK='';
+function dzRecFetch(){
+  if(!DZON) return; const tp=(($('fMav')||{}).value||'').trim(); if(tp.length<3||tp===dzRecK) return;
+  clearTimeout(dzRecT); dzRecT=setTimeout(async()=>{dzRecK=tp;
+    try{const r=await api('/dzrec',{topic:tp},20000); if(r&&r.rec&&r.rec.length>=3){DZD.rec=r.rec; if(img==='art') buildThemes(); if($('dzs').classList.contains('on')) dzRender(); dzSync()}}catch(e){}},900);
+}
+document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='fMav') dzRecFetch()});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='fMav') dzRecFetch()});
+function dzSync(){document.querySelectorAll('[data-dz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dz===dzSel()))}
+function buildThemesOld(){
   $('themeGrid').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button type="button" class="th" data-th="${k}" onclick="setTheme2('${k}')">
     <img class="mini" src="thumbs/${k}.jpg?v=2" alt="" loading="lazy" style="background:#${t.title_bg}">
     <b>${t.name}</b></button>`).join('');
 }
 let pick=store.get('pick')||'auto'; if(pick!=='own') pick='auto';
-function setPick(v){pick=v;store.set('pick',v);syncDesign()}
+function setPick(v){if(DZON&&img==='photo'){pickS=v;store.set('pickS',v)}else{pick=v;store.set('pick',v)}syncDesign()}
 function setTheme2(k){theme=k;store.set('theme_deck',k);syncDesign()}
 function setImg(v){img=v;store.set('img',v);syncDesign();syncSize();if(v==='premium'&&window.checkSuit)checkSuit()}
 /* ---------- Narxlar va slaydlar soni (surgich) ---------- */
@@ -2828,9 +2983,17 @@ function syncDesign(){
   document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===theme));
   document.querySelectorAll('[data-img]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.img===img));
   $('designWrap').style.display=mode==='prez'?'block':'none';
+  if(DZON){
+    $('themeBlock').style.display=img!=='premium'?'block':'none';
+    const pk=img==='photo'?pickS:pick;
+    document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===pk));
+    const od=document.querySelector('[data-pick="own"] [data-i18n="pickOwnD"]'); if(od) od.textContent=img==='photo'?'13 ta uslubdan birini':DZD.art.length+' ta dizayndan birini';
+    buildThemes(); $('themeWrap').classList.toggle('open',pk==='own');
+  } else {
   $('themeBlock').style.display=img==='art'?'block':'none';
   document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===pick));
   $('themeWrap').classList.toggle('open',pick==='own');
+  }
   const info=$('imgInfo');
   if(img==='premium'){
     info.innerHTML=(live()?discCard():'')+t('premNote')+'<div class="prem-phone"><span class="pp-ic">📱<i>✕</i></span><span>'+t('noPhone')+'</span></div>'+
@@ -2887,7 +3050,7 @@ function submitForm(){
       inputs.find(i=>!i.value.trim()).focus(); toast('✍️',t('planFill')); return}
   }
   const who=mode==='ish'?'student':as;
-  const data={mode,lang,doc_lang:mode==='prez'?docLang:lang,theme:(img==='art'&&pick==='own')?theme:'auto',img,as:who,role,topic:v('fMav'),size,subject:v('fFan'),
+  const data={mode,lang,doc_lang:mode==='prez'?docLang:lang,theme:(img==='art'&&pick==='own')?theme:(DZON&&img==='photo'&&pickS==='own'&&themeS)?themeS:'auto',img,as:who,role,topic:v('fMav'),size,subject:v('fFan'),
     university:v('fUni'),faculty:v('fFak'),direction:v('fYon'),grade:v('fCls'),group:v('fGrp'),
     student:who==='student'?v('fName'):'',teacher:who==='teacher'?v('fName'):v('fTea'),
     city:(used.has('city')&&$('cityOn').checked)?$('fCity').value.trim():'', plan, extra:optOn, dens:mode==='prez'?dens:'full',
@@ -3745,5 +3908,25 @@ if(WEB&&WS&&/^\d+$/.test(qs.get('quizfile')||'')){const qf=+qs.get('quizfile'); 
 </div></div>
 <div class="exm" id="exm"><div class="exm-h"><span id="exmTitle"></span><button type="button" onclick="closeEx()" id="exmClose"></button></div>
   <div class="exm-list" id="exmList"></div></div>
+
+<div class="dzs-bg" id="dzsBg" onclick="dzSheet(0)"></div>
+<div class="dzs" id="dzs" role="dialog" aria-label="Dizayn">
+  <div class="hd"><div class="hnd"></div>
+    <div class="t"><h3>Dizayn tanlang<small id="dzsCnt"></small></h3><button type="button" class="x" onclick="dzSheet(0)">✕</button></div>
+    <div class="dz-tabs" id="dzTabs"></div>
+    <div class="dz-chips" id="dzChips"></div>
+  </div>
+  <div class="bd" id="dzsBody"></div>
+  <div class="ft"><div class="sel" id="dzsSel"></div><button type="button" class="dz-ok" onclick="dzSheet(0)">Tayyor</button></div>
+</div>
+<div class="dzp" id="dzp" onclick="if(event.target===this)dzClose()">
+  <div class="box">
+    <div class="top" id="dzpTop"></div>
+    <div class="strip" id="dzpStrip" onscroll="dzDots()"></div>
+    <div class="dots" id="dzpDots"></div>
+    <div class="cap">Surib ko‘ring: muqova, reja va ichki slayd</div>
+    <div class="nav"><button type="button" onclick="dzStep(-1)" aria-label="oldingi">‹</button><button type="button" class="pick" id="dzpPick" onclick="dzChoose()"></button><button type="button" onclick="dzStep(1)" aria-label="keyingi">›</button></div>
+  </div>
+</div>
 </body>
 </html>
