@@ -2841,7 +2841,7 @@ const LAUNCH=Date.parse('2026-11-09T17:00:00+05:00'), live=()=>UNL||(SRV.live!==
 // Premium test rejimi chegirmasi: 3 kun har hajmga −1 000 so'm (bot bilan bir xil)
 const PREM_DISC=1000, DISC_END=Date.parse('2026-11-12T17:00:00+05:00'), discOn=()=>SRV.disc!==null?SRV.disc>0:Date.now()<DISC_END;
 const SMALL_PRICE=1990, GIFT_SUM=2000;   // 2026-11-21, egasi: Standart 6 slaydgacha 1 990 (botdagi SMALL_PRICE bilan bir xil)
-const fullOf=(n,tier)=>((!tier||tier==='photo')&&n<=6)?SMALL_PRICE:(PRICES[tier]||PRICES.photo)[bucket(n)];
+const fullOf=(n,tier)=>((!tier||tier==='photo')&&n<=6)?SMALL_PRICE:(PRICES[tier]||PRICES.photo)[bucket(n)]+(DZON&&(!tier||tier==='photo'||tier==='art')?1000:0);   // 2026-12-15: +1 000 — hozircha faqat admin (botdagi PRICE_UP)
 const priceOf=(n,tier)=>fullOf(n,tier)-(tier==='premium'&&discOn()?PREM_DISC:0);
 const discNow=()=>img==='premium'&&discOn();
 const nosum=v=>money(v).replace(/ (so'm|söm|swm|сум|сӯм)$/,'');
