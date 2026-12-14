@@ -2743,9 +2743,27 @@ function toggleOpt(force){
 }
 function syncCity(){ $('fCity').style.display=$('cityOn').checked?'block':'none'; $('cityLbl').textContent=t('cityLbl'); }
 const THEMES={"tadris": {"name": "TadrisAI", "title_bg": "0F172A", "title_text": "F8FAFC", "title_kicker": "F2A65A", "circle": "1E1B4B", "paper": "F7F7FB", "dots": ["E07A5F", "F2A65A", "2A9D8F", "5B7DB1", "5D45F5"]}, "okean": {"name": "Okean", "title_bg": "0B2545", "title_text": "F1F7FB", "title_kicker": "5CE1E6", "circle": "13315C", "paper": "F2F8FB", "dots": ["1B98E0", "5CE1E6", "F4A261", "2A9D8F", "8EC9E8"]}, "zumrad": {"name": "Zumrad", "title_bg": "0F2E25", "title_text": "F3FAF6", "title_kicker": "F2C14E", "circle": "16443A", "paper": "F3F8F4", "dots": ["1F9D6B", "F2C14E", "E07A5F", "3D7EA6", "9ED9BC"]}, "terrakota": {"name": "Terrakota", "title_bg": "F4ECE4", "title_text": "3B2416", "title_kicker": "C2593A", "circle": "EAD9C8", "paper": "FBF7F2", "dots": ["C2593A", "E9A178", "6B8F71", "D9A441", "8A5A44"]}, "shafaq": {"name": "Shafaq", "title_bg": "2B1340", "title_text": "FFF4EC", "title_kicker": "FF7A59", "circle": "41205E", "paper": "FFF8F3", "dots": ["FF7A59", "FFB547", "C86FC9", "5B7DB1", "2A9D8F"]}, "minimal": {"name": "Minimal", "title_bg": "FFFFFF", "title_text": "111827", "title_kicker": "2563EB", "circle": "F1F5F9", "paper": "FFFFFF", "dots": ["2563EB", "111827", "60A5FA", "9CA3AF", "1E40AF"]}, "oltin": {"name": "Oltin", "title_bg": "1C1917", "title_text": "FAF7F0", "title_kicker": "D4A017", "circle": "2E2A25", "paper": "FAF7F0", "dots": ["D4A017", "8C7B5B", "C2593A", "4F6D7A", "F0D27A"]}, "lola": {"name": "Lola", "title_bg": "FDF2F4", "title_text": "4A1D2C", "title_kicker": "D6336C", "circle": "F8DDE5", "paper": "FFF7F8", "dots": ["D6336C", "F28AA9", "7C9A6D", "E9A178", "9D4B67"]}, "grafit": {"name": "Grafit", "title_bg": "18181B", "title_text": "FAFAFA", "title_kicker": "84CC16", "circle": "27272A", "paper": "18181B", "dots": ["65A30D", "0891B2", "F59E0B", "71717A", "84CC16"]}, "osmon": {"name": "Osmon", "title_bg": "E0F2FE", "title_text": "0C4A6E", "title_kicker": "0284C7", "circle": "C7E6FA", "paper": "F8FCFF", "dots": ["0284C7", "38BDF8", "F59E0B", "10B981", "6366F1"]}};
-let theme=store.get('theme_deck')||'tadris'; if(!THEMES[theme]&&!(qs.get('dz')==='1'&&/^[a-z0-9]{2,12}$/.test(theme))) theme='tadris';
+let theme=store.get('theme_deck')||'tadris'; if(!THEMES[theme]&&!/^[a-z0-9]{2,12}$/.test(theme)) theme='tadris';
 let img=store.get('img')||'photo'; if(!['art','photo','premium'].includes(img)) img='photo';
-const DZON=qs.get('dz')==='1'; if(DZON) document.documentElement.classList.add('dzon');
+const DZON=true; document.documentElement.classList.add('dzon');   // 2026-12-15 03:47, egasi: yangi dizaynlar va narx hammaga
+const DZL={
+ uz:{rec:'✨ Mavzuingizga mos',ai:'AI tavsiyasi',all:'Barcha dizaynlar · {n} ta',std:'{n} ta uslub · hammasi real fotosuratli',title:'Dizayn tanlang',pcs:'ta',
+  tRec:'Tavsiya',tAll:'Hammasi',tAnim:'▶ Animatsiyali',cAll:'Hammasi',cNew:'✦ Yangi',cL:'☀️ Yorug‘',cD:'🌙 To‘q',
+  nRec:'AI mavzuingizni o‘qib, shu dizaynlarni mos deb topdi.',nAnim:'PowerPoint’da namoyish rejimida slayd ochilganda matnlar va rasmlar o‘zi, ketma-ket pastdan chiqib keladi. Dizaynni bosib, animatsiyani ko‘ring.',
+  sel:'Tanlangan',none:'Hali tanlanmagan',ok:'Tayyor',nw:'YANGI',an:'▶ Animatsiya',pick:'Shu dizaynni tanlash',picked:'✓ Tanlangan',anc:' · animatsiya',
+  caps:['Muqova','Ichki slayd','Keyingi slaydlardan biri','Yakuniy slayd'],ownA:'{n} ta dizayndan birini',ownS:'{n} ta uslubdan birini'},
+ ru:{rec:'✨ Подходят к вашей теме',ai:'Совет ИИ',all:'Все дизайны · {n}',std:'{n} стилей · все с реальными фото',title:'Выберите дизайн',pcs:'',
+  tRec:'Советуем',tAll:'Все',tAnim:'▶ С анимацией',cAll:'Все',cNew:'✦ Новые',cL:'☀️ Светлые',cD:'🌙 Тёмные',
+  nRec:'ИИ прочитал вашу тему и подобрал эти дизайны.',nAnim:'В режиме показа PowerPoint тексты и картинки появляются сами, по очереди, снизу вверх. Нажмите на дизайн, чтобы увидеть анимацию.',
+  sel:'Выбрано',none:'Ещё не выбрано',ok:'Готово',nw:'НОВЫЙ',an:'▶ Анимация',pick:'Выбрать этот дизайн',picked:'✓ Выбрано',anc:' · анимация',
+  caps:['Обложка','Слайд внутри','Один из следующих слайдов','Последний слайд'],ownA:'Один из {n} дизайнов',ownS:'Один из {n} стилей'},
+ en:{rec:'✨ Fits your topic',ai:'AI pick',all:'All designs · {n}',std:'{n} styles · all with real photos',title:'Choose a design',pcs:'',
+  tRec:'Suggested',tAll:'All',tAnim:'▶ Animated',cAll:'All',cNew:'✦ New',cL:'☀️ Light',cD:'🌙 Dark',
+  nRec:'AI read your topic and picked these designs.',nAnim:'In PowerPoint slideshow, texts and pictures appear by themselves, one after another, rising from below. Tap a design to see the animation.',
+  sel:'Selected',none:'Not chosen yet',ok:'Done',nw:'NEW',an:'▶ Animated',pick:'Choose this design',picked:'✓ Selected',anc:' · animated',
+  caps:['Cover','Inside slide','One of the later slides','Final slide'],ownA:'One of {n} designs',ownS:'One of {n} styles'}};
+DZL.uzn=DZL.uz; DZL.kaa=DZL.uz; DZL.kk=DZL.ru; DZL.ky=DZL.ru; DZL.tg=DZL.ru;
+const dzt=(k,n)=>{const v=((DZL[lang]||DZL.uz)[k]??DZL.uz[k]); return typeof v==='string'&&n!==undefined?v.replace('{n}',n):v};
 const DZD={"art": [{"k": "talim", "n": "Ta'lim", "nw": 1, "anim": 0, "p": ["dz/a-talim-1.jpg?v=2", "dz/a-talim-3.jpg?v=2", "dz/a-talim-6.jpg?v=2", "dz/a-talim-10.jpg?v=2"], "tone": "l"}, {"k": "qish", "n": "Qish", "nw": 1, "anim": 0, "p": ["dz/a-qish-1.jpg?v=2", "dz/a-qish-3.jpg?v=2", "dz/a-qish-6.jpg?v=2", "dz/a-qish-10.jpg?v=2"], "tone": "l"}, {"k": "albom", "n": "Albom", "nw": 1, "anim": 0, "p": ["dz/a-albom-1.jpg?v=2", "dz/a-albom-3.jpg?v=2", "dz/a-albom-6.jpg?v=2", "dz/a-albom-10.jpg?v=2"], "tone": "l"}, {"k": "gazeta", "n": "Gazeta", "nw": 1, "anim": 0, "p": ["dz/a-gazeta-1.jpg?v=2", "dz/a-gazeta-3.jpg?v=2", "dz/a-gazeta-6.jpg?v=2", "dz/a-gazeta-10.jpg?v=2"], "tone": "l"}, {"k": "sepiya", "n": "Sepiya", "nw": 1, "anim": 0, "p": ["dz/a-sepiya-1.jpg?v=2", "dz/a-sepiya-3.jpg?v=2", "dz/a-sepiya-6.jpg?v=2", "dz/a-sepiya-10.jpg?v=2"], "tone": "l"}, {"k": "qoraoltin", "n": "Qora-oltin", "nw": 1, "anim": 0, "p": ["dz/a-qoraoltin-1.jpg?v=2", "dz/a-qoraoltin-3.jpg?v=2", "dz/a-qoraoltin-6.jpg?v=2", "dz/a-qoraoltin-10.jpg?v=2"], "tone": "d"}, {"k": "maktab", "n": "Maktab", "nw": 1, "anim": 0, "p": ["dz/a-maktab-1.jpg?v=2", "dz/a-maktab-3.jpg?v=2", "dz/a-maktab-6.jpg?v=2", "dz/a-maktab-10.jpg?v=2"], "tone": "l"}, {"k": "shisha", "n": "Shisha", "nw": 1, "anim": 0, "p": ["dz/a-shisha-1.jpg?v=2", "dz/a-shisha-3.jpg?v=2", "dz/a-shisha-6.jpg?v=2", "dz/a-shisha-10.jpg?v=2"], "tone": "l"}, {"k": "boron", "n": "Boron", "nw": 1, "anim": 0, "p": ["dz/a-boron-1.jpg?v=2", "dz/a-boron-3.jpg?v=2", "dz/a-boron-6.jpg?v=2", "dz/a-boron-10.jpg?v=2"], "tone": "d"}, {"k": "muharrir", "n": "Muharrir", "nw": 1, "anim": 0, "p": ["dz/a-muharrir-1.jpg?v=2", "dz/a-muharrir-3.jpg?v=2", "dz/a-muharrir-6.jpg?v=2", "dz/a-muharrir-10.jpg?v=2"], "tone": "l"}, {"k": "himoya2", "n": "Himoya", "nw": 1, "anim": 0, "p": ["dz/a-himoya2-1.jpg?v=2", "dz/a-himoya2-3.jpg?v=2", "dz/a-himoya2-6.jpg?v=2", "dz/a-himoya2-10.jpg?v=2"], "tone": "l"}, {"k": "tun", "n": "Tun", "nw": 1, "anim": 0, "p": ["dz/a-tun-1.jpg?v=2", "dz/a-tun-3.jpg?v=2", "dz/a-tun-6.jpg?v=2", "dz/a-tun-10.jpg?v=2"], "tone": "d"}, {"k": "olti", "n": "Olti burchak", "nw": 1, "anim": 0, "p": ["dz/a-olti-1.jpg?v=2", "dz/a-olti-3.jpg?v=2", "dz/a-olti-6.jpg?v=2", "dz/a-olti-10.jpg?v=2"], "tone": "l"}, {"k": "laym", "n": "Laym", "nw": 1, "anim": 0, "p": ["dz/a-laym-1.jpg?v=2", "dz/a-laym-3.jpg?v=2", "dz/a-laym-6.jpg?v=2", "dz/a-laym-10.jpg?v=2"], "tone": "l"}, {"k": "aksent", "n": "Aksent", "nw": 1, "anim": 0, "p": ["dz/a-aksent-1.jpg?v=2", "dz/a-aksent-3.jpg?v=2", "dz/a-aksent-6.jpg?v=2", "dz/a-aksent-10.jpg?v=2"], "tone": "l"}, {"k": "krem", "n": "Krem", "nw": 1, "anim": 0, "p": ["dz/a-krem-1.jpg?v=2", "dz/a-krem-3.jpg?v=2", "dz/a-krem-6.jpg?v=2", "dz/a-krem-10.jpg?v=2"], "tone": "l"}, {"k": "jigarrang", "n": "Jigarrang", "nw": 1, "anim": 0, "p": ["dz/a-jigarrang-1.jpg?v=2", "dz/a-jigarrang-3.jpg?v=2", "dz/a-jigarrang-6.jpg?v=2", "dz/a-jigarrang-10.jpg?v=2"], "tone": "l"}, {"k": "dengiz", "n": "Dengiz-qizil", "nw": 1, "anim": 0, "p": ["dz/a-dengiz-1.jpg?v=2", "dz/a-dengiz-3.jpg?v=2", "dz/a-dengiz-6.jpg?v=2", "dz/a-dengiz-10.jpg?v=2"], "tone": "l"}, {"k": "moviy", "n": "Moviy", "nw": 1, "anim": 0, "p": ["dz/a-moviy-1.jpg?v=2", "dz/a-moviy-3.jpg?v=2", "dz/a-moviy-6.jpg?v=2", "dz/a-moviy-10.jpg?v=2"], "tone": "l"}, {"k": "kokqiya", "n": "Ko'k qiya", "nw": 1, "anim": 0, "p": ["dz/a-kokqiya-1.jpg?v=2", "dz/a-kokqiya-3.jpg?v=2", "dz/a-kokqiya-6.jpg?v=2", "dz/a-kokqiya-10.jpg?v=2"], "tone": "l"}, {"k": "bordo", "n": "Bordo", "nw": 1, "anim": 0, "p": ["dz/a-bordo-1.jpg?v=2", "dz/a-bordo-3.jpg?v=2", "dz/a-bordo-6.jpg?v=2", "dz/a-bordo-10.jpg?v=2"], "tone": "d"}, {"k": "qiziloltin", "n": "Qizil-oltin", "nw": 1, "anim": 0, "p": ["dz/a-qiziloltin-1.jpg?v=2", "dz/a-qiziloltin-3.jpg?v=2", "dz/a-qiziloltin-6.jpg?v=2", "dz/a-qiziloltin-10.jpg?v=2"], "tone": "l"}, {"k": "muzey", "n": "Muzey", "nw": 1, "anim": 0, "p": ["dz/a-muzey-1.jpg?v=2", "dz/a-muzey-3.jpg?v=2", "dz/a-muzey-6.jpg?v=2", "dz/a-muzey-10.jpg?v=2"], "tone": "l"}, {"k": "kampus", "n": "Kampus", "nw": 1, "anim": 0, "p": ["dz/a-kampus-1.jpg?v=2", "dz/a-kampus-3.jpg?v=2", "dz/a-kampus-6.jpg?v=2", "dz/a-kampus-10.jpg?v=2"], "tone": "l"}, {"k": "binafsha", "n": "Binafsha", "nw": 1, "anim": 0, "p": ["dz/a-binafsha-1.jpg?v=2", "dz/a-binafsha-3.jpg?v=2", "dz/a-binafsha-6.jpg?v=2", "dz/a-binafsha-10.jpg?v=2"], "tone": "d"}, {"k": "daftar", "n": "Daftar", "nw": 1, "anim": 0, "p": ["dz/a-daftar-1.jpg?v=2", "dz/a-daftar-3.jpg?v=2", "dz/a-daftar-6.jpg?v=2", "dz/a-daftar-10.jpg?v=2"], "tone": "l"}, {"k": "qorazarg", "n": "Qora-zarg", "nw": 1, "anim": 0, "p": ["dz/a-qorazarg-1.jpg?v=2", "dz/a-qorazarg-3.jpg?v=2", "dz/a-qorazarg-6.jpg?v=2", "dz/a-qorazarg-10.jpg?v=2"], "tone": "d"}, {"k": "firuza", "n": "Firuza", "nw": 1, "anim": 0, "p": ["dz/a-firuza-1.jpg?v=2", "dz/a-firuza-3.jpg?v=2", "dz/a-firuza-6.jpg?v=2", "dz/a-firuza-10.jpg?v=2"], "tone": "l"}, {"k": "chiziqli", "n": "Chiziqli", "nw": 1, "anim": 0, "p": ["dz/a-chiziqli-1.jpg?v=2", "dz/a-chiziqli-3.jpg?v=2", "dz/a-chiziqli-6.jpg?v=2", "dz/a-chiziqli-10.jpg?v=2"], "tone": "l"}, {"k": "korporativ", "n": "Korporativ", "nw": 1, "anim": 0, "p": ["dz/a-korporativ-1.jpg?v=2", "dz/a-korporativ-3.jpg?v=2", "dz/a-korporativ-6.jpg?v=2", "dz/a-korporativ-10.jpg?v=2"], "tone": "l"}, {"k": "tadris", "n": "TadrisAI", "nw": 0, "anim": 0, "p": ["dz/a-tadris-1.jpg?v=2", "dz/a-tadris-3.jpg?v=2", "dz/a-tadris-6.jpg?v=2", "dz/a-tadris-10.jpg?v=2"], "tone": "l"}, {"k": "okean", "n": "Okean", "nw": 0, "anim": 0, "p": ["dz/a-okean-1.jpg?v=2", "dz/a-okean-3.jpg?v=2", "dz/a-okean-6.jpg?v=2", "dz/a-okean-10.jpg?v=2"], "tone": "l"}, {"k": "zumrad", "n": "Zumrad", "nw": 0, "anim": 0, "p": ["dz/a-zumrad-1.jpg?v=2", "dz/a-zumrad-3.jpg?v=2", "dz/a-zumrad-6.jpg?v=2", "dz/a-zumrad-10.jpg?v=2"], "tone": "l"}, {"k": "terrakota", "n": "Terrakota", "nw": 0, "anim": 0, "p": ["dz/a-terrakota-1.jpg?v=2", "dz/a-terrakota-3.jpg?v=2", "dz/a-terrakota-6.jpg?v=2", "dz/a-terrakota-10.jpg?v=2"], "tone": "l"}, {"k": "shafaq", "n": "Shafaq", "nw": 0, "anim": 0, "p": ["dz/a-shafaq-1.jpg?v=2", "dz/a-shafaq-3.jpg?v=2", "dz/a-shafaq-6.jpg?v=2", "dz/a-shafaq-10.jpg?v=2"], "tone": "l"}, {"k": "minimal", "n": "Minimal", "nw": 0, "anim": 0, "p": ["dz/a-minimal-1.jpg?v=2", "dz/a-minimal-3.jpg?v=2", "dz/a-minimal-6.jpg?v=2", "dz/a-minimal-10.jpg?v=2"], "tone": "l"}, {"k": "oltin", "n": "Oltin", "nw": 0, "anim": 0, "p": ["dz/a-oltin-1.jpg?v=2", "dz/a-oltin-3.jpg?v=2", "dz/a-oltin-6.jpg?v=2", "dz/a-oltin-10.jpg?v=2"], "tone": "l"}, {"k": "lola", "n": "Lola", "nw": 0, "anim": 0, "p": ["dz/a-lola-1.jpg?v=2", "dz/a-lola-3.jpg?v=2", "dz/a-lola-6.jpg?v=2", "dz/a-lola-10.jpg?v=2"], "tone": "l"}, {"k": "grafit", "n": "Grafit", "nw": 0, "anim": 0, "p": ["dz/a-grafit-1.jpg?v=2", "dz/a-grafit-3.jpg?v=2", "dz/a-grafit-6.jpg?v=2", "dz/a-grafit-10.jpg?v=2"], "tone": "d"}, {"k": "osmon", "n": "Osmon", "nw": 0, "anim": 0, "p": ["dz/a-osmon-1.jpg?v=2", "dz/a-osmon-3.jpg?v=2", "dz/a-osmon-6.jpg?v=2", "dz/a-osmon-10.jpg?v=2"], "tone": "l"}, {"k": "anmuzey", "n": "Muzey", "nw": 1, "anim": 1, "tone": "l", "p": ["dz/a-anmuzey-1.jpg?v=2", "dz/a-anmuzey-3.jpg?v=2", "dz/a-anmuzey-6.jpg?v=2", "dz/a-anmuzey-10.jpg?v=2"], "v": ["dz/v-anmuzey-1.mp4?v=3", "dz/v-anmuzey-3.mp4?v=3", "dz/v-anmuzey-6.mp4?v=3", "dz/v-anmuzey-10.mp4?v=3"]}, {"k": "ankorporativ", "n": "Korporativ", "nw": 1, "anim": 1, "tone": "l", "p": ["dz/a-ankorporativ-1.jpg?v=2", "dz/a-ankorporativ-3.jpg?v=2", "dz/a-ankorporativ-6.jpg?v=2", "dz/a-ankorporativ-10.jpg?v=2"], "v": ["dz/v-ankorporativ-1.mp4?v=3", "dz/v-ankorporativ-3.mp4?v=3", "dz/v-ankorporativ-6.mp4?v=3", "dz/v-ankorporativ-10.mp4?v=3"]}, {"k": "ankokqiya", "n": "Ko'k qiya", "nw": 1, "anim": 1, "tone": "l", "p": ["dz/a-ankokqiya-1.jpg?v=2", "dz/a-ankokqiya-3.jpg?v=2", "dz/a-ankokqiya-6.jpg?v=2", "dz/a-ankokqiya-10.jpg?v=2"], "v": ["dz/v-ankokqiya-1.mp4?v=3", "dz/v-ankokqiya-3.mp4?v=3", "dz/v-ankokqiya-6.mp4?v=3", "dz/v-ankokqiya-10.mp4?v=3"]}, {"k": "antun", "n": "Tun", "nw": 1, "anim": 1, "tone": "d", "p": ["dz/a-antun-1.jpg?v=2", "dz/a-antun-3.jpg?v=2", "dz/a-antun-6.jpg?v=2", "dz/a-antun-10.jpg?v=2"], "v": ["dz/v-antun-1.mp4?v=3", "dz/v-antun-3.mp4?v=3", "dz/v-antun-6.mp4?v=3", "dz/v-antun-10.mp4?v=3"]}, {"k": "anqoraoltin", "n": "Qora-oltin", "nw": 1, "anim": 1, "tone": "d", "p": ["dz/a-anqoraoltin-1.jpg?v=2", "dz/a-anqoraoltin-3.jpg?v=2", "dz/a-anqoraoltin-6.jpg?v=2", "dz/a-anqoraoltin-10.jpg?v=2"], "v": ["dz/v-anqoraoltin-1.mp4?v=3", "dz/v-anqoraoltin-3.mp4?v=3", "dz/v-anqoraoltin-6.mp4?v=3", "dz/v-anqoraoltin-10.mp4?v=3"]}], "photo": [{"k": "f01", "n": "Nur", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f01-1.jpg?v=2", "dz/s-f01-3.jpg?v=2", "dz/s-f01-6.jpg?v=2", "dz/s-f01-10.jpg?v=2"]}, {"k": "f02", "n": "Sahifa", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f02-1.jpg?v=2", "dz/s-f02-3.jpg?v=2", "dz/s-f02-6.jpg?v=2", "dz/s-f02-10.jpg?v=2"]}, {"k": "f03", "n": "Shimol", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f03-1.jpg?v=2", "dz/s-f03-3.jpg?v=2", "dz/s-f03-6.jpg?v=2", "dz/s-f03-10.jpg?v=2"]}, {"k": "f05", "n": "Afisha", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f05-1.jpg?v=2", "dz/s-f05-3.jpg?v=2", "dz/s-f05-6.jpg?v=2", "dz/s-f05-10.jpg?v=2"]}, {"k": "f07", "n": "Kesim", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f07-1.jpg?v=2", "dz/s-f07-3.jpg?v=2", "dz/s-f07-6.jpg?v=2", "dz/s-f07-10.jpg?v=2"]}, {"k": "f08", "n": "Galereya", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f08-1.jpg?v=2", "dz/s-f08-3.jpg?v=2", "dz/s-f08-6.jpg?v=2", "dz/s-f08-10.jpg?v=2"]}, {"k": "f12", "n": "Polaroid", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f12-1.jpg?v=2", "dz/s-f12-3.jpg?v=2", "dz/s-f12-6.jpg?v=2", "dz/s-f12-10.jpg?v=2"]}, {"k": "f13", "n": "Asal", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f13-1.jpg?v=2", "dz/s-f13-3.jpg?v=2", "dz/s-f13-6.jpg?v=2", "dz/s-f13-10.jpg?v=2"]}, {"k": "f14", "n": "Stol", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f14-1.jpg?v=2", "dz/s-f14-3.jpg?v=2", "dz/s-f14-6.jpg?v=2", "dz/s-f14-10.jpg?v=2"]}, {"k": "f15", "n": "Kino", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f15-1.jpg?v=2", "dz/s-f15-3.jpg?v=2", "dz/s-f15-6.jpg?v=2", "dz/s-f15-10.jpg?v=2"]}, {"k": "f16", "n": "Mozaika", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f16-1.jpg?v=2", "dz/s-f16-3.jpg?v=2", "dz/s-f16-6.jpg?v=2", "dz/s-f16-10.jpg?v=2"]}, {"k": "f20", "n": "Chet", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f20-1.jpg?v=2", "dz/s-f20-3.jpg?v=2", "dz/s-f20-6.jpg?v=2", "dz/s-f20-10.jpg?v=2"]}, {"k": "f21", "n": "Ikki", "std": 1, "nw": 0, "anim": 0, "p": ["dz/s-f21-1.jpg?v=2", "dz/s-f21-3.jpg?v=2", "dz/s-f21-6.jpg?v=2", "dz/s-f21-10.jpg?v=2"]}], "rec": ["talim", "muzey", "korporativ", "sepiya", "kokqiya", "firuza"]};
 const DZ_BY={};DZD.art.concat(DZD.photo).forEach(d=>DZ_BY[(d.std?'s:':'a:')+d.k]=d);
 let themeS=store.get('theme_std')||'', pickS=store.get('pickS')||'auto';
@@ -2754,24 +2772,24 @@ const dzList=()=>img==='photo'?DZD.photo:DZD.art;
 const dzSel=()=>img==='photo'?themeS:theme;
 function dzCard(d){
   return `<button type="button" class="dzc" data-dz="${d.k}" aria-pressed="${d.k===dzSel()}" onclick="dzOpen('${d.k}')">
-    <span class="im"><img src="${d.p[0]}" alt="" loading="lazy">${d.anim?'<i class="ba">▶ Animatsiya</i>':''}</span>
-    <span class="nm"><b>${d.n}</b>${d.nw?'<i class="bn">YANGI</i>':''}</span></button>`;
+    <span class="im"><img src="${d.p[0]}" alt="" loading="lazy">${d.anim?'<i class="ba">'+dzt('an')+'</i>':''}</span>
+    <span class="nm"><b>${d.n}</b>${d.nw?'<i class="bn">'+dzt('nw')+'</i>':''}</span></button>`;
 }
 function buildThemes(){
   if(!DZON) return buildThemesOld();
   const L=dzList(), sel=dzSel();
   if(img==='photo'){
-    $('themeGrid').innerHTML=`<div class="dz-lbl"><span>13 ta uslub · hammasi real fotosuratli</span></div><div class="dz-grid">${L.map(dzCard).join('')}</div>`;
+    $('themeGrid').innerHTML=`<div class="dz-lbl"><span>${dzt('std',L.length)}</span></div><div class="dz-grid">${L.map(dzCard).join('')}</div>`;
     return;
   }
   const rec=DZD.rec.map(k=>L.find(d=>d.k===k)).filter(d=>d&&!d.anim);
   const cur=L.find(d=>d.k===sel);
   const top=(cur&&!DZD.rec.includes(sel)?[cur].concat(rec.slice(0,5)):rec.slice(0,6));
   const others=L.filter(d=>!top.includes(d)&&!d.anim).slice(0,4);
-  $('themeGrid').innerHTML=`<div class="dz-lbl"><span>✨ Mavzuingizga mos</span><em>AI tavsiyasi</em></div>
+  $('themeGrid').innerHTML=`<div class="dz-lbl"><span>${dzt('rec')}</span><em>${dzt('ai')}</em></div>
     <div class="dz-grid">${top.map(dzCard).join('')}</div>
     <button type="button" class="dz-all" onclick="dzSheet(1)"><span class="st">${others.map(d=>`<img src="${d.p[0]}" alt="">`).join('')}</span>
-      <span>Barcha dizaynlar · ${L.filter(d=>!d.anim).length} ta</span><span class="go">›</span></button>`;
+      <span>${dzt('all',L.filter(d=>!d.anim).length)}</span><span class="go">›</span></button>`;
 }
 function dzSheet(on){
   $('dzs').classList.toggle('on',!!on); $('dzsBg').classList.toggle('on',!!on);
@@ -2780,19 +2798,20 @@ function dzSheet(on){
 }
 function dzRender(){
   const A=DZD.art, L=A.filter(d=>!d.anim), cnt=f=>L.filter(f).length;
-  const tabs=[['rec','Tavsiya'],['all','Hammasi'],['anim','▶ Animatsiyali']];
-  $('dzsCnt').textContent=(dzTab==='anim'?A.filter(d=>d.anim).length:L.length)+' ta';
+  const tabs=[['rec',dzt('tRec')],['all',dzt('tAll')],['anim',dzt('tAnim')]];
+  $('dzsTitle').textContent=dzt('title'); $('dzsOk').textContent=dzt('ok');
+  $('dzsCnt').textContent=(dzTab==='anim'?A.filter(d=>d.anim).length:L.length)+(dzt('pcs')?' '+dzt('pcs'):'');
   $('dzTabs').innerHTML=tabs.map(([k,n])=>`<button type="button" aria-pressed="${dzTab===k}" onclick="dzTab='${k}';dzChip='all';dzRender()">${n}</button>`).join('');
-  const chips=[['all','Hammasi',()=>1],['new','✦ Yangi',d=>d.nw],['light','☀️ Yorug‘',d=>d.tone==='l'],['dark','🌙 To‘q',d=>d.tone==='d']];
+  const chips=[['all',dzt('cAll'),()=>1],['new',dzt('cNew'),d=>d.nw],['light',dzt('cL'),d=>d.tone==='l'],['dark',dzt('cD'),d=>d.tone==='d']];
   $('dzChips').style.display=dzTab==='all'?'flex':'none';
   $('dzChips').innerHTML=chips.map(([k,n,f])=>`<button type="button" aria-pressed="${dzChip===k}" onclick="dzChip='${k}';dzRender()">${n}<i>${cnt(f)}</i></button>`).join('');
   let items, note='';
-  if(dzTab==='rec'){items=DZD.rec.map(k=>L.find(d=>d.k===k)).filter(Boolean); if(items.length<4) items=items.concat(L.filter(d=>d.nw&&!items.includes(d)).slice(0,6-items.length)); note='AI mavzuingizni o‘qib, shu dizaynlarni mos deb topdi. «AI tanlasin» desangiz shulardan birini o‘zi oladi.'}
-  else if(dzTab==='anim'){items=A.filter(d=>d.anim); note='PowerPoint’da namoyish rejimida slayd ochilganda matnlar va rasmlar o‘zi, ketma-ket pastdan chiqib keladi. Dizaynni bosib, animatsiyani ko‘ring.'}
+  if(dzTab==='rec'){items=DZD.rec.map(k=>L.find(d=>d.k===k)).filter(Boolean); if(items.length<4) items=items.concat(L.filter(d=>d.nw&&!items.includes(d)).slice(0,6-items.length)); note=dzt('nRec')}
+  else if(dzTab==='anim'){items=A.filter(d=>d.anim); note=dzt('nAnim')}
   else {const f=chips.find(c=>c[0]===dzChip)[2]; items=L.filter(f)}
   $('dzsBody').innerHTML=(note?`<div class="note">${note}</div>`:'')+`<div class="dz-grid g2">${items.map(dzCard).join('')}</div>`;
   const c=A.find(d=>d.k===theme);
-  $('dzsSel').innerHTML=c?`<img src="${c.p[0]}" alt=""><span>Tanlangan<b>${c.n}</b></span>`:'<span>Hali tanlanmagan</span>';
+  $('dzsSel').innerHTML=c?`<img src="${c.p[0]}" alt=""><span>${dzt('sel')}<b>${c.n}</b></span>`:'<span>'+dzt('none')+'</span>';
   $('dzsBody').scrollTop=0;
 }
 let dzOrder=[];
@@ -2801,14 +2820,14 @@ function dzOpen(k){
   const box=$('dzs').classList.contains('on')?$('dzsBody'):$('themeGrid');
   dzOrder=[...box.querySelectorAll('[data-dz]')].map(b=>b.dataset.dz);
   const d=dzList().find(x=>x.k===k);
-  $('dzpTop').innerHTML=`<b>${d.n}</b>${d.nw?'<span class="bn">YANGI</span>':''}${d.anim?'<span class="ba">▶ Animatsiya</span>':''}<button type="button" class="x" onclick="dzClose()">✕</button>`;
+  $('dzpTop').innerHTML=`<b>${d.n}</b>${d.nw?'<span class="bn">'+dzt('nw')+'</span>':''}${d.anim?'<span class="ba">'+dzt('an')+'</span>':''}<button type="button" class="x" onclick="dzClose()">✕</button>`;
   const media=d.v?d.v.map((u,i)=>`<video src="${u}" poster="${d.p[i]||''}" muted loop playsinline preload="${i?'metadata':'auto'}"></video>`):d.p.map(u=>`<img src="${u}" alt="">`);
-  dzCapL=d.v?DZCAP.map(c=>'▶ '+c+' · animatsiya'):DZCAP;
+  dzCapL=d.v?dzt('caps').map(c=>'▶ '+c+dzt('anc')):dzt('caps');
   $('dzpStrip').innerHTML=media.join('');
   const st=$('dzpStrip'); st.style.scrollSnapType='none'; st.scrollLeft=0; requestAnimationFrame(()=>{st.scrollLeft=0; st.style.scrollSnapType=''});
   $('dzpDots').innerHTML=media.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''); dzDots();
   const done=k===dzSel();
-  $('dzpPick').className='pick'+(done?' done':''); $('dzpPick').textContent=done?'✓ Tanlangan':'Shu dizaynni tanlash';
+  $('dzpPick').className='pick'+(done?' done':''); $('dzpPick').textContent=done?dzt('picked'):dzt('pick');
   $('dzp').classList.add('on');
 }
 const DZCAP=['Muqova','Ichki slayd','Keyingi slaydlardan biri','Yakuniy slayd']; let dzCapL=DZCAP;
@@ -3001,7 +3020,7 @@ function syncDesign(){
     $('themeBlock').style.display=img!=='premium'?'block':'none';
     const pk=img==='photo'?pickS:pick;
     document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===pk));
-    const od=document.querySelector('[data-pick="own"] [data-i18n="pickOwnD"]'); if(od) od.textContent=img==='photo'?'13 ta uslubdan birini':DZD.art.filter(d=>!d.anim).length+' ta dizayndan birini';
+    const od=document.querySelector('[data-pick="own"] [data-i18n="pickOwnD"]'); if(od) od.textContent=img==='photo'?dzt('ownS',DZD.photo.length):dzt('ownA',DZD.art.filter(d=>!d.anim).length);
     buildThemes(); $('themeWrap').classList.toggle('open',pk==='own');
   } else {
   $('themeBlock').style.display=img==='art'?'block':'none';
@@ -3926,12 +3945,12 @@ if(WEB&&WS&&/^\d+$/.test(qs.get('quizfile')||'')){const qf=+qs.get('quizfile'); 
 <div class="dzs-bg" id="dzsBg" onclick="dzSheet(0)"></div>
 <div class="dzs" id="dzs" role="dialog" aria-label="Dizayn">
   <div class="hd"><div class="hnd"></div>
-    <div class="t"><h3>Dizayn tanlang<small id="dzsCnt"></small></h3><button type="button" class="x" onclick="dzSheet(0)">✕</button></div>
+    <div class="t"><h3><span id="dzsTitle">Dizayn tanlang</span><small id="dzsCnt"></small></h3><button type="button" class="x" onclick="dzSheet(0)">✕</button></div>
     <div class="dz-tabs" id="dzTabs"></div>
     <div class="dz-chips" id="dzChips"></div>
   </div>
   <div class="bd" id="dzsBody"></div>
-  <div class="ft"><div class="sel" id="dzsSel"></div><button type="button" class="dz-ok" onclick="dzSheet(0)">Tayyor</button></div>
+  <div class="ft"><div class="sel" id="dzsSel"></div><button type="button" class="dz-ok" id="dzsOk" onclick="dzSheet(0)">Tayyor</button></div>
 </div>
 <div class="dzp" id="dzp" onclick="if(event.target===this)dzClose()">
   <div class="box">
