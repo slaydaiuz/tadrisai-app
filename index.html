@@ -1895,7 +1895,6 @@ const KPN=(()=>{
       <div class="kp-chips">${chip('lit',15,'15 ta')}${chip('lit',20,'20 ta')}${chip('lit',25,'25 ta')}</div>
       <div class="kp-group">Manbalar</div>
       ${tog('laws','Qonun va Prezident farmonlari','ro‘yxat boshida, 3–5 ta')}
-      ${tog('recent','Faqat 2020-yildan keyingi','darslik va maqolalar (qonunlardan tashqari)')}
       ${tog('sites','Internet saytlari','ko‘pi bilan 5 ta')}
       <div class="kp-group">Mazmun</div>
       ${tog('photos','Rasmlar','har bobga mavzuga mos 1 ta haqiqiy rasm')}
@@ -1909,7 +1908,7 @@ const KPN=(()=>{
     return `<div class="form-head"><div class="tool-ic">✅</div><div><h1>Hammasi to'g'rimi?</h1><p>Tasdiqlagach yozish boshlanadi</p></div></div>
       <div class="kp-sum"><div><span>Hajmi</span><b>${st.size} bet</b></div><div><span>Reja</span><b>${P.chapters.length} bob · ${np} paragraf</b></div>
         <div><span>Snoska</span><b>${o.sn==='none'?'snoskasiz (matn ichida)':'~'+o.sn+' ta'}</b></div>
-        <div><span>Adabiyotlar</span><b>${o.lit} ta${o.laws?' · farmonlar':''}${o.recent?' · 2020+':''}${o.sites?' · saytlar':''}</b></div>
+        <div><span>Adabiyotlar</span><b>${o.lit} ta${o.laws?' · farmonlar':''}${o.sites?' · saytlar':''}</b></div>
         <div><span>Rasmlar</span><b>${yes(o.photos,'har bobga 1 ta','yo‘q')}</b></div><div><span>Jadval va sxemalar</span><b>${yes(o.tables,'bor','yo‘q')}</b></div>
         <div><span>Formula va misollar</span><b>${yes(o.formulas,'bor','yo‘q')}</b></div></div>
       <div class="kp-group">Mundarija</div><div class="kp-card" style="font-size:13px;line-height:1.55">Kirish<br>${P.chapters.map((c,i)=>`<b>${R[i]} bob. ${esc(c.title)}</b><br>${c.paras.map((x,j)=>`&nbsp;&nbsp;${i+1}.${j+1}. ${esc(x.title)}`).join('<br>')}`).join('<br>')}<br>Xulosa va takliflar<br>Foydalanilgan adabiyotlar</div>
