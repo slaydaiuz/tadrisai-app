@@ -423,6 +423,61 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 #loyiha .lx-sec>div{flex:1;min-width:0}
 #loyiha .lx-hint{font-size:13px;color:var(--muted);margin:6px 2px 0;line-height:1.45}
 #loyiha .lx-assume{margin-top:12px;padding:11px 13px;border-radius:var(--r-sm);background:var(--chip);color:var(--chip-text);font-size:13px;line-height:1.45}
+/* 2026-12-14, egasi: kurs ishi — to'lovdan keyin reja (faqat admin sinovi) */
+#kplan .kp-group{font-size:13px;font-weight:600;color:var(--muted);margin:20px 2px 8px;display:flex;justify-content:space-between;gap:8px}
+#kplan .kp-in{display:block;width:100%;padding:10px 12px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:15px;outline:none}
+#kplan .kp-in:focus{border-color:var(--violet)}
+#kplan textarea.kp-in{min-height:110px;resize:vertical;line-height:1.45}
+#kplan .kp-paid{display:flex;gap:8px;align-items:center;padding:10px 13px;border-radius:var(--r-sm);background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);color:#10B981;font-weight:700;font-size:13.5px;margin-bottom:14px}
+#kplan .kp-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;margin-top:9px;position:relative}
+#kplan .kp-fix{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;padding:11px 13px}
+#kplan .kp-fix span{font-weight:500;font-size:12px;color:var(--muted)}
+#kplan .kp-bob small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--violet);margin-bottom:5px}
+#kplan .kp-bob .kp-in{font-weight:700}
+#kplan .kp-par{display:flex;gap:8px;align-items:center;margin-top:7px}
+#kplan .kp-par em{flex:none;width:28px;font-style:normal;font-size:12.5px;color:var(--muted)}
+#kplan .kp-par .kp-in{font-size:14px;padding:9px 11px}
+#kplan .kp-x{flex:none;width:30px;height:30px;border-radius:9px;color:var(--muted);font-size:16px}
+#kplan .kp-add{margin-top:9px;color:var(--violet);font-weight:700;font-size:13px;padding:4px 0}
+#kplan .kp-new{position:absolute;top:-9px;right:12px;background:#10B981;color:#04281C;font-size:11px;font-weight:800;border-radius:8px;padding:2px 8px}
+#kplan .kp-seg{display:flex;gap:4px;padding:4px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface)}
+#kplan .kp-seg button{flex:1;padding:10px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
+#kplan .kp-seg button[aria-pressed="true"]{background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff}
+#kplan .kp-chips{display:flex;flex-wrap:wrap;gap:8px}
+#kplan .kp-chips button{padding:9px 13px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:700;text-align:left}
+#kplan .kp-chips button i{display:block;font-style:normal;font-weight:500;font-size:11.5px;color:var(--muted)}
+#kplan .kp-chips button[aria-pressed="true"]{border-color:var(--violet);background:var(--chip);color:var(--chip-text)}
+#kplan .kp-tog{width:100%;display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--surface);text-align:left;font-weight:700;font-size:14px;margin-top:8px}
+#kplan .kp-tog i{display:block;font-style:normal;font-weight:500;font-size:12px;color:var(--muted)}
+#kplan .kp-tog .sw{flex:none;margin-left:auto;width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;transition:.2s}
+#kplan .kp-tog .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+#kplan .kp-tog[aria-pressed="true"] .sw{background:#10B981}#kplan .kp-tog[aria-pressed="true"] .sw::after{left:21px}
+#kplan .kp-hint{font-size:12.5px;color:var(--muted);margin:7px 2px 0;line-height:1.45}
+#kplan .kp-exp{margin-top:8px;padding:10px 12px;border-radius:var(--r-sm);background:var(--field);border:1px solid var(--line);font-size:12.5px;line-height:1.5}
+#kplan .kp-exp sup{color:var(--violet);font-weight:800}
+#kplan .kp-mund{border:1.5px dashed rgba(139,92,246,.55);border-radius:var(--r-md);padding:12px 13px;margin-bottom:6px;background:var(--surface)}
+#kplan .kp-mund b{display:block;font-size:14px}#kplan .kp-mund span{font-size:12.5px;color:var(--muted)}
+#kplan .kp-load{text-align:center;padding-top:30px}
+#kplan .kp-load .big{font-size:46px}
+#kplan .kp-load h2{font-size:20px;margin-top:8px}#kplan .kp-load p{color:var(--muted);font-size:13px}
+#kplan .kp-prog{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:18px 4px 6px}
+#kplan .kp-prog div{height:100%;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width .6s}
+#kplan .kp-st{display:flex;gap:11px;align-items:center;font-size:14px;margin:12px 4px;text-align:left}
+#kplan .kp-st .d{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+#kplan .kp-st.ok .d{background:#10B981;color:#04281C}
+#kplan .kp-st.now{font-weight:700}#kplan .kp-st.now .d{border:3px solid var(--violet);border-top-color:transparent;animation:kpspin 1s linear infinite}
+#kplan .kp-st.wait{color:var(--muted)}#kplan .kp-st.wait .d{border:2px solid var(--line)}
+@keyframes kpspin{to{transform:rotate(360deg)}}
+#kplan .kp-tip{margin-top:16px;padding:11px 13px;border-radius:var(--r-sm);background:var(--chip);color:var(--chip-text);font-size:13px;line-height:1.45;text-align:left}
+#kplan .kp-sum{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:6px 13px}
+#kplan .kp-sum div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+#kplan .kp-sum div:last-child{border:none}#kplan .kp-sum span{color:var(--muted)}#kplan .kp-sum b{text-align:right}
+#kplan .kp-chk{display:flex;gap:8px;font-size:13px;margin:7px 2px}#kplan .kp-chk b{color:#10B981}
+#kplan .kp-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,var(--bg) 62%,transparent)}
+#kplan .kp-bar>div{max-width:448px;margin:0 auto;display:grid;gap:8px}
+#kplan .kp-bar .cta{margin-top:0}
+#kplan .kp-link{font-size:13px;color:var(--muted);padding:4px;text-align:center}
+#kplan .kp-pad{height:150px}
 #loyiha .lx-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,var(--bg) 62%,transparent)}
 #loyiha .lx-bar>div{max-width:448px;margin:0 auto;display:grid;gap:8px}
 #loyiha .lx-bar .cta{margin-top:0}
@@ -1236,6 +1291,14 @@ body.tg-nopay .site-card{display:block}
     </div></div>
   </section>
 
+  <!-- 2026-12-14: kurs ishi — to'lovdan keyin reja -->
+  <section class="screen" id="kplan">
+    <button class="back" onclick="KPN.back()">← Orqaga</button>
+    <div id="kpBody"></div>
+    <div class="kp-pad"></div>
+    <div class="kp-bar"><div id="kpBar"></div></div>
+  </section>
+
   <!-- FILES -->
   <section class="screen" id="files">
     <div class="page-title" data-i18n="filesTitle"></div>
@@ -1761,6 +1824,192 @@ function syncDesk(){
 }
 window.addEventListener('resize',()=>{clearTimeout(window._dkT);window._dkT=setTimeout(syncDesk,120)});
 /* ---------- Loyiha ishi (2026-11-30, egasi: «men uchun och» — faqat admin; server ulanmaguncha demo) ---------- */
+// ------------------------------------------------------------------ 2026-12-14, egasi: kurs ishi — «To'lash va rejani ko'rish»
+// To'lov → AI reja (boblar, paragraflar) → mijoz o'zgartiradi → talablar (snoska, adabiyot, rasm...) → tasdiq → yoziladi. Hozircha faqat admin.
+const KPN=(()=>{
+  const R=['I','II','III','IV','V'];
+  let st={id:null,view:'load',plan:null,opts:null,base:null,regen:0,price:0,size:25,t0:0,poll:null,busy:false,newCh:-1,mund:false,err:''};
+  const q=id=>document.getElementById(id);
+  const som=n=>(n||0).toLocaleString('ru-RU').replace(/\s|,/g,' ');
+  async function call(body,ms){ return await api('/kurs',body,ms||30000) }
+  function stopPoll(){ if(st.poll){clearInterval(st.poll); st.poll=null} }
+  function poll(){
+    stopPoll(); st.t0=Date.now();
+    st.poll=setInterval(async()=>{
+      if(!q('kplan').classList.contains('on')&&st.view!=='load'){stopPoll();return}
+      let d={}; try{d=await call({bosqich:'holat',id:st.id},15000)}catch(e){}
+      if(st.view==='load') drawLoad();
+      if(!d||!d.ok) return;
+      if(d.status==='ready'){stopPoll(); take(d); st.view='plan'; draw()}
+      else if(d.status==='error'){stopPoll(); st.view='error'; draw()}
+    },1500);
+  }
+  function take(d){
+    st.plan=JSON.parse(JSON.stringify(d.plan||{chapters:[]})); st.base=JSON.stringify(st.plan);
+    st.opts=Object.assign({},d.opts||{}); st.def=Object.assign({},d.opts||{}); st.regen=d.regen||0; st.price=d.price||0; st.size=d.size||25; st.newCh=-1;
+  }
+  // ---------- zagruzka
+  function drawLoad(){
+    const sec=(Date.now()-st.t0)/1000, pct=Math.min(92,Math.round(100*(1-Math.exp(-sec/16))));
+    const S=[["Mavzu va fan tahlil qilindi",3],["Manbalar ko'rib chiqildi",8],["Boblar tuzilmoqda",18],["Paragraflar yozilmoqda",28],["Tekshirilmoqda",99]];
+    let cur=S.findIndex(x=>sec<x[1]); if(cur<0) cur=S.length-1;
+    q('kpBody').innerHTML=`${st.price?`<div class="kp-paid">✅ To'landi · ${som(st.price)} so'm</div>`:''}
+      <div class="kp-load"><div class="big">🧠</div><h2>Reja tuzilmoqda…</h2><p>Odatda 20–40 soniya. Oynani yopmang.</p>
+      <div class="kp-prog"><div style="width:${pct}%"></div></div><p>${pct}%</p>
+      ${S.map((x,i)=>`<div class="kp-st ${i<cur?'ok':i===cur?'now':'wait'}"><span class="d">${i<cur?'✓':''}</span>${x[0]}</div>`).join('')}
+      <div class="kp-tip">💡 Reja tayyor bo'lgach, uni o'zgartirishingiz mumkin. Yozish faqat siz tasdiqlaganingizdan keyin boshlanadi.</div></div>`;
+    q('kpBar').innerHTML='';
+  }
+  // ---------- reja
+  function planHtml(){
+    const P=st.plan, n=P.chapters.length;
+    const seg=(n===2||n===3)?`<div class="kp-group">Boblar soni</div><div class="kp-seg"><button type="button" aria-pressed="${n===2}" onclick="KPN.nch(2)">2 bob</button><button type="button" aria-pressed="${n===3}" onclick="KPN.nch(3)">3 bob</button></div>`:'';
+    const mund=st.mund?`<div class="kp-mund"><b>📎 Ustoz bergan mundarija</b><span>Matnini shu yerga yozing yoki rasmini yuklang — aynan o'sha bo'yicha yoziladi</span>
+        <textarea class="kp-in" id="kpMt" style="margin-top:9px" placeholder="Masalan:\nI BOB. ...\n1.1. ...\n1.2. ..."></textarea>
+        <label class="kp-add" style="display:block;cursor:pointer">📷 Rasmini yuklash<input type="file" id="kpMf" accept="image/*,.pdf" style="display:none" onchange="KPN.mfile()"></label><div class="kp-hint" id="kpMn"></div>
+        <button type="button" class="cta" style="margin-top:8px" onclick="KPN.mread()">Mundarijani o'qish</button></div>`
+      :`<button type="button" class="kp-mund" style="width:100%;text-align:left" onclick="KPN.mopen()"><b>📎 Ustoz bergan mundarija bormi?</b><span>Matnini yoki rasmini joylang — aynan o'sha bo'yicha yoziladi</span></button>`;
+    const ch=P.chapters.map((c,i)=>`<div class="kp-card kp-bob">${i===st.newCh?'<span class="kp-new">+ yangi</span>':''}<small>${R[i]} BOB</small>
+        <input class="kp-in" value="${esc(c.title)}" oninput="KPN.t(${i},-1,this.value)" aria-label="${R[i]} bob nomi">
+        ${c.paras.map((x,j)=>`<div class="kp-par"><em>${i+1}.${j+1}</em><input class="kp-in" value="${esc(x.title)}" oninput="KPN.t(${i},${j},this.value)"><button type="button" class="kp-x" onclick="KPN.del(${i},${j})" aria-label="O'chirish">✕</button></div>`).join('')}
+        ${c.paras.length<6?`<button type="button" class="kp-add" onclick="KPN.add(${i})">+ Paragraf qo'shish</button>`:''}</div>`).join('');
+    return `${st.price?`<div class="kp-paid">✅ To'landi · ${som(st.price)} so'm — rejani tekshiring</div>`:''}
+      <div class="form-head"><div class="tool-ic">📋</div><div><h1>Reja</h1><p>Yoqmasa — o'zgartiring, keyin davom eting</p></div></div>
+      ${mund}${seg}<div class="kp-group">Mundarija</div>
+      <div class="kp-card kp-fix">Kirish<span>doim bo'ladi</span></div>${ch}
+      <div class="kp-card kp-fix">Xulosa va takliflar<span>doim bo'ladi</span></div><div class="kp-card kp-fix">Foydalanilgan adabiyotlar<span>doim bo'ladi</span></div>
+      <div class="kp-hint">Har qatorni bosib o'zgartiring, ✕ bilan o'chiring. Qanday tasdiqlasangiz — aynan shunday yoziladi.</div>
+      <button type="button" class="kp-link" style="width:100%;margin-top:14px" onclick="KPN.cancel()">Bekor qilish — pul balansga qaytadi</button>`;
+  }
+  // ---------- talablar
+  function optsHtml(){
+    const o=st.opts, d=st.def||{};
+    const chip=(k,v,a,b)=>`<button type="button" aria-pressed="${o[k]===v}" onclick="KPN.o('${k}',${typeof v==='string'?`'${v}'`:v})">${a}${b||d[k]===v?`<i>${b||''}${d[k]===v?(b?' · ':'')+'tavsiya':''}</i>`:''}</button>`;
+    const tog=(k,a,b)=>`<button type="button" class="kp-tog" aria-pressed="${!!o[k]}" onclick="KPN.o('${k}',${!o[k]})"><span>${a}<i>${b}</i></span><span class="sw"></span></button>`;
+    return `<div class="form-head"><div class="tool-ic">⚙️</div><div><h1>Talablaringiz</h1><p>Ustozingiz talabiga moslang</p></div></div>
+      <div class="kp-group">Snoskalar — sahifa osti izohi</div>
+      <div class="kp-chips">${chip('sn','none','Snoskasiz','yangi nizom')}${chip('sn',20,'~20 ta')}${chip('sn',30,'~30 ta')}${chip('sn',50,'~50 ta')}</div>
+      <div class="kp-exp"><b>Snoska nima?</b> Matndagi fikr yonidagi kichik raqam<sup>¹</sup>, sahifa pastida esa u qaysi manbadan olingani.
+        ${o.sn==='none'?'<br>«Snoskasiz»da manba matn ichida ko‘rsatiladi: [3].':''}</div>
+      <div class="kp-group">Adabiyotlar soni</div>
+      <div class="kp-chips">${chip('lit',15,'15 ta')}${chip('lit',20,'20 ta')}${chip('lit',25,'25 ta')}</div>
+      <div class="kp-group">Manbalar</div>
+      ${tog('laws','Qonun va Prezident farmonlari','ro‘yxat boshida, 3–5 ta')}
+      ${tog('recent','Faqat 2020-yildan keyingi','darslik va maqolalar (qonunlardan tashqari)')}
+      ${tog('sites','Internet saytlari','ko‘pi bilan 5 ta')}
+      <div class="kp-group">Mazmun</div>
+      ${tog('photos','Rasmlar','har bobga mavzuga mos 1 ta haqiqiy rasm')}
+      ${tog('tables','Jadval va sxemalar','tasnif jadvallari, statistika grafigi, sxema')}
+      ${tog('formulas','Formula va hisob-misollar','iqtisodiyot, texnika, aniq fanlar uchun')}`;
+  }
+  // ---------- tasdiq
+  function sumHtml(){
+    const P=st.plan, o=st.opts, np=P.chapters.reduce((a,c)=>a+c.paras.length,0);
+    const yes=(v,a,b)=>v?a:b;
+    return `<div class="form-head"><div class="tool-ic">✅</div><div><h1>Hammasi to'g'rimi?</h1><p>Tasdiqlagach yozish boshlanadi</p></div></div>
+      <div class="kp-sum"><div><span>Hajmi</span><b>${st.size} bet</b></div><div><span>Reja</span><b>${P.chapters.length} bob · ${np} paragraf</b></div>
+        <div><span>Snoska</span><b>${o.sn==='none'?'snoskasiz (matn ichida)':'~'+o.sn+' ta'}</b></div>
+        <div><span>Adabiyotlar</span><b>${o.lit} ta${o.laws?' · farmonlar':''}${o.recent?' · 2020+':''}${o.sites?' · saytlar':''}</b></div>
+        <div><span>Rasmlar</span><b>${yes(o.photos,'har bobga 1 ta','yo‘q')}</b></div><div><span>Jadval va sxemalar</span><b>${yes(o.tables,'bor','yo‘q')}</b></div>
+        <div><span>Formula va misollar</span><b>${yes(o.formulas,'bor','yo‘q')}</b></div></div>
+      <div class="kp-group">Mundarija</div><div class="kp-card" style="font-size:13px;line-height:1.55">Kirish<br>${P.chapters.map((c,i)=>`<b>${R[i]} bob. ${esc(c.title)}</b><br>${c.paras.map((x,j)=>`&nbsp;&nbsp;${i+1}.${j+1}. ${esc(x.title)}`).join('<br>')}`).join('<br>')}<br>Xulosa va takliflar<br>Foydalanilgan adabiyotlar</div>
+      <div class="kp-group">Fayl tayyor bo'lgach o'zimiz tekshiramiz</div>
+      <div class="kp-chk"><b>✓</b>Boblar va paragraflar siz tasdiqlagandek</div><div class="kp-chk"><b>✓</b>Bet soni va snoska soni tanlaganingizdek</div>
+      <div class="kp-chk"><b>✓</b>14 shrift, 1,5 interval, mundarija</div>
+      <div class="kp-tip">Tayyor fayl 6–8 daqiqada botga keladi (Word va PDF).</div>`;
+  }
+  function draw(){
+    const b=q('kpBody'), bar=q('kpBar');
+    if(st.view==='load'){drawLoad(); return}
+    if(st.view==='error'){
+      b.innerHTML=`<div class="kp-load"><div class="big">⚠️</div><h2>Reja tuzilmadi</h2><p>Server band bo'ldi — bu kamdan-kam bo'ladi</p>
+        <div class="kp-tip">Pulingiz saqlangan. «Qayta urinish»ni bosing — boshqa model bilan qayta tuziladi.</div></div>`;
+      bar.innerHTML=`<button type="button" class="cta" onclick="KPN.regen(1)">🔄 Qayta urinish</button><button type="button" class="kp-link" onclick="KPN.cancel()">Yoki pulni balansga qaytarish</button>`; return}
+    if(st.view==='plan'){ b.innerHTML=planHtml();
+      bar.innerHTML=`<button type="button" class="cta" onclick="KPN.go('opts')">Davom etish →</button>${st.regen?`<button type="button" class="kp-link" onclick="KPN.regen()">🔄 Rejani qaytadan tuzish (${st.regen} marta)</button>`:''}`; return}
+    if(st.view==='opts'){ b.innerHTML=optsHtml(); bar.innerHTML=`<button type="button" class="cta" onclick="KPN.go('sum')">Davom etish →</button>`; return}
+    if(st.view==='sum'){ b.innerHTML=sumHtml();
+      bar.innerHTML=`<button type="button" class="cta" style="background:linear-gradient(90deg,#059669,#10B981)" onclick="KPN.ok()">✓ Tasdiqlash va yozishni boshlash</button><button type="button" class="kp-link" onclick="KPN.go('plan')">← Rejani o'zgartirish</button>`; }
+  }
+  function valid(){
+    const P=st.plan; if(!P.chapters.length) return 'Kamida bitta bob bo‘lsin';
+    for(const [i,c] of P.chapters.entries()){ if(!c.title.trim()) return `${R[i]} bob nomini yozing`; if(!c.paras.filter(x=>x.title.trim()).length) return `${R[i]} bobda paragraf yo‘q`; }
+    return '';
+  }
+  return {
+    async start(data){
+      if(st.busy) return; st.busy=true;
+      let d={}; try{d=await call({bosqich:'boshla',data},20000)}catch(e){}
+      st.busy=false;
+      if(!d||!d.ok){
+        if(d&&d.error==='balance'){openTopup(Math.max(1000,(d.need||0)-(d.balance||0)));return}
+        toast('⚠️',d&&d.error==='soon'?'Hozircha yopiq':d&&d.error==='busy'?'Oldingi buyurtmangiz tayyorlanmoqda':'Xatolik — qayta urinib ko‘ring'); return}
+      if(typeof d.balance==='number'){BALANCE=d.balance; try{renderWallet()}catch(e){}}
+      st=Object.assign(st,{id:d.id,view:'load',plan:null,price:0,mund:false});
+      try{const h=await call({bosqich:'holat',id:d.id},10000); if(h&&h.ok) st.price=h.price||0}catch(e){}
+      show('kplan'); window.scrollTo(0,0); drawLoad(); poll();
+    },
+    async resume(){                                   // to'langan, hali tasdiqlanmagan reja bo'lsa — o'sha yerdan davom
+      let d={}; try{d=await call({bosqich:'ochiq'},10000)}catch(e){}
+      if(!d||!d.ok||!d.id) return false;
+      st.id=d.id; st.price=d.price||0; st.mund=false;
+      if(d.status==='ready'){take(d); st.view='plan'} else if(d.status==='error') st.view='error'; else {st.view='load'; poll()}
+      show('kplan'); window.scrollTo(0,0); draw(); toast('📋','To‘langan rejangiz bor — davom eting'); return true;
+    },
+    back(){ if(st.view==='opts'){st.view='plan';draw();return} if(st.view==='sum'){st.view='opts';draw();return} stopPoll(); show('home') },
+    go(v){ if(v!=='plan'){const e=valid(); if(e){toast('✍️',e);return}} st.view=v; window.scrollTo(0,0); draw() },
+    t(i,j,v){ if(j<0) st.plan.chapters[i].title=v; else st.plan.chapters[i].paras[j].title=v },
+    add(i){ st.plan.chapters[i].paras.push({title:''}); draw(); const ins=document.querySelectorAll('#kplan .kp-bob')[i].querySelectorAll('.kp-par input'); ins[ins.length-1].focus() },
+    del(i,j){ const c=st.plan.chapters[i]; if(c.paras.length<=1){toast('✍️','Bobda kamida bitta paragraf bo‘lsin');return} c.paras.splice(j,1); draw() },
+    async nch(n){
+      const P=st.plan; if(P.chapters.length===n||st.busy) return;
+      if(n===2){ st.removed=P.chapters.pop(); st.newCh=-1; draw(); return }
+      if(st.removed){ P.chapters.push(st.removed); st.removed=null; st.newCh=2; draw(); return }
+      st.busy=true; toast('⏳','III bob tuzilmoqda…');
+      let d={}; try{d=await call({bosqich:'bob',id:st.id,plan:P},60000)}catch(e){}
+      st.busy=false;
+      if(d&&d.ok&&d.chapter){ P.chapters.push(d.chapter); st.newCh=P.chapters.length-1; draw() } else toast('⚠️','Bob qo‘shilmadi — qayta bosing');
+    },
+    mopen(){ st.mund=true; draw(); setTimeout(()=>q('kpMt')&&q('kpMt').focus(),50) },
+    mfile(){ const f=q('kpMf').files[0]; q('kpMn').textContent=f?'✓ '+f.name:'' },
+    async mread(){
+      const text=(q('kpMt').value||'').trim(), f=q('kpMf').files[0];
+      if(!text&&!f){toast('✍️','Mundarija matnini yozing yoki rasmini yuklang');return}
+      let rasm=null;
+      if(f){ try{ rasm=await new Promise((res,rej)=>{const rd=new FileReader(); rd.onerror=rej;
+          if(f.type==='application/pdf'){ rd.onload=()=>res({mime:'application/pdf',b64:String(rd.result).split(',')[1]}); rd.readAsDataURL(f); return }
+          rd.onload=()=>{const im=new Image(); im.onerror=rej; im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');
+            c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); res({mime:'image/jpeg',b64:c.toDataURL('image/jpeg',.85).split(',')[1]})}; im.src=rd.result};
+          rd.readAsDataURL(f)}) }catch(e){toast('⚠️','Rasm o‘qilmadi');return} }
+      toast('⏳','Mundarija o‘qilmoqda…');
+      let d={}; try{d=await call({bosqich:'mundarija',id:st.id,text,rasm},90000)}catch(e){}
+      if(d&&d.ok&&d.plan&&d.plan.chapters.length){ st.plan={chapters:d.plan.chapters}; st.mund=false; st.newCh=-1; st.removed=null; draw(); window.scrollTo(0,0); toast('✅','Mundarija joylandi — tekshirib chiqing') }
+      else toast('⚠️','Mundarija o‘qilmadi — matnini yozib ko‘ring');
+    },
+    o(k,v){ st.opts[k]=v; const y=window.scrollY; draw(); window.scrollTo(0,y) },
+    async regen(err){
+      if(st.busy) return; st.busy=true;
+      let d={}; try{d=await call({bosqich:'qayta',id:st.id,nch:st.plan?st.plan.chapters.length:undefined},15000)}catch(e){}
+      st.busy=false;
+      if(d&&d.ok){ st.view='load'; st.mund=false; window.scrollTo(0,0); drawLoad(); poll() } else toast('⚠️',d&&d.error==='limit'?'Qayta tuzish imkoniyati tugagan':'Xatolik');
+    },
+    async cancel(){
+      if(!confirm('Bekor qilinsinmi? To‘langan summa balansingizga qaytadi.')) return;
+      let d={}; try{d=await call({bosqich:'bekor',id:st.id},15000)}catch(e){}
+      if(d&&d.ok){ if(typeof d.balance==='number'){BALANCE=d.balance; try{renderWallet()}catch(e){}} stopPoll(); toast('↩️','Bekor qilindi — pul balansda'); show('home') }
+      else toast('⚠️','Xatolik');
+    },
+    async ok(){
+      if(st.busy) return; const e=valid(); if(e){toast('✍️',e);return}
+      st.busy=true;
+      const plan={chapters:st.plan.chapters.map(c=>({title:c.title.trim(),photo_q:c.photo_q||'',paras:c.paras.filter(x=>x.title.trim()).map(x=>({title:x.title.trim()}))}))};
+      let d={}; try{d=await call({bosqich:'tasdiq',id:st.id,plan,opts:st.opts},20000)}catch(e){}
+      st.busy=false;
+      if(d&&d.ok){ toast('⏳','Kurs ishi yozilmoqda — fayl 6–8 daqiqada botga keladi'); show('home'); try{if(tg)setTimeout(()=>{try{tg.close()}catch(e){}},1800)}catch(e){} }
+      else toast('⚠️','Xatolik — qayta urinib ko‘ring');
+    }
+  };
+})();
 const LX=(()=>{
   // 2026-12-02: serverga ulandi (/api/loyiha) — Opus topshiriqni o'qib reja tuzadi, Sonnet yozadi, Opus tekshiradi (faqat admin/yordamchi/sinovchi)
   const TIL={'O’zbek':'uz','Yangi lotin':'uzn','Qoraqalpoq':'kaa','Rus':'ru','Ingliz':'en'};
@@ -3147,7 +3396,9 @@ const IX=(()=>{
         $('ixSumL').textContent+=' · '+(KFT[lang]||KFT.uz);
       } else $('ixSumR').textContent=s.type===2?sum(KPRICE[s.pages])+' '+L('som'):L('test');
       $('ixBal').textContent=s.type===2?(UNL?L('admin'):L('bal',{b:sum(BALANCE)+' '+L('som')})):'';
-      $('ixCta').textContent=s.type===2?L('cta',{d:dn,p:sum(KP(s.pages))+' '+L('som')}):L('cta2',{d:dn}); return;
+      $('ixCta').textContent=s.type===2?(isAdmin()?'To‘lash va rejani ko‘rish · '+sum(KP(s.pages))+' '+L('som'):L('cta',{d:dn,p:sum(KP(s.pages))+' '+L('som')})):L('cta2',{d:dn});
+      if(s.type===2&&isAdmin()) document.querySelector('#ish [data-ix="hint"]').textContent='To‘lovdan keyin rejani ko‘rasiz, o‘zgartirasiz va tasdiqlaysiz';
+      return;
     }
     const price=PRICE[s.pages][s.tier];
     $('ixSumL').textContent=(s.tier?L('t1'):L('t0'))+' · '+s.pages+' '+L('bet'); $('ixSumR').textContent=sum(price)+' '+L('som');
@@ -3169,7 +3420,8 @@ const IX=(()=>{
       document.querySelectorAll('#ish [data-ix]').forEach(e=>{const k=e.dataset.ix; if(k.endsWith('Html')) e.innerHTML=L(k); else e.textContent=L(k)});
       document.querySelectorAll('#ish [data-ixph]').forEach(e=>e.placeholder=L(e.dataset.ixph));
       if(!this._l||this._t2!==AC()){ this._l=1; this._t2=AC(); s.lang=Math.max(0,LGX().findIndex(x=>x[1]===lang)); }   // hujjat tili: birinchi ochilganda ilova tili
-      fields(); draw(); show('ish'); },
+      fields(); draw(); show('ish');
+      if(s.type===2&&isAdmin()&&!this._kpr){ this._kpr=1; KPN.resume(); } },
     draw,
     set(k,v){ s[k]=v; if(k==='cover') sv('cover',v); if(k==='lang') fields(); draw(); },
     item(i,v){ s.items[i]=v; },
@@ -3195,6 +3447,7 @@ const IX=(()=>{
         doc_type:['ish','referat','kurs','maqola'][s.type],cover:CV[s.cover].k,kurs_cover:['logo','gerb'][s.kcover||0],ish_tier:s.tier?'ortacha':'standart',fmt:s.fmt?'pdf':'docx',
         ministry:(i.ministry||'').trim(),notes:val('ixNotes'),plan,university:(i.uni||'').trim(),faculty:(i.fac||'').trim(),
         student:(i.stu||'').trim(),group:(i.grp||'').trim(),teacher:(i.tea||'').trim(),city:(i.city||'').trim(),snoska:s.type===1&&s.sn===1};
+      if(s.type===2&&isAdmin()){ KPN.start(data); return; }   // 2026-12-14: kurs ishi — to'lovdan keyin reja (hozircha faqat admin)
       sendOrder(data);
     }
   };
@@ -3208,8 +3461,8 @@ function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
   const sub=['topup','invite','paywait','payok'].includes(id);
   if(id!=='paywait') stopPoll();
-  ['home','files','profile'].forEach(n=>$('nav-'+n).classList.toggle('on',n===id||((id==='form'||id==='ish'||id==='loyiha')&&n==='home')||(sub&&n==='profile')));
-  document.querySelector('nav').style.display=(id==='form'||id==='ish'||id==='qz'||id==='loyiha'||sub)?'none':'';
+  ['home','files','profile'].forEach(n=>$('nav-'+n).classList.toggle('on',n===id||((id==='form'||id==='ish'||id==='loyiha'||id==='kplan')&&n==='home')||(sub&&n==='profile')));
+  document.querySelector('nav').style.display=(id==='form'||id==='ish'||id==='qz'||id==='loyiha'||id==='kplan'||sub)?'none':'';
   document.querySelector('header').style.display=['topup','paywait','payok','qz'].includes(id)?'none':'';   // to'lov oynalarida tepa qism kerak emas
   window.scrollTo(0,0);
 }
