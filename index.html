@@ -2511,25 +2511,13 @@ function renderTopup(){
 const PM_NAME={payme:'Payme',click:'Click',paynet:'Paynet',plum:'Plum',card:'inPAY',other:'inPAY'};
 let pay=null, payTimer=null;
 function authBody(){return {init:(tg&&tg.initData)||'',uid:qs.get('uid')||'',sig:qs.get('sig')||'',ws:WS}}
-// 2026-12-15, egasi: server o'chib-yonayotganda (texnik ishlar) ochiq ilovada sariq yozuv; javob kelishi bilan yo'qoladi
-function maintShow(on){
-  let b=document.getElementById('maintBan');
-  if(!on){ if(b) b.remove(); return }
-  if(b) return;
-  b=document.createElement('div'); b.id='maintBan';
-  b.style.cssText='position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:99999;padding:12px 14px;border-radius:14px;background:#FCD34D;color:#1a1300;font-weight:700;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center';
-  const L=(typeof lang==='string'?lang:'uz');
-  b.textContent=L==='ru'?'🛠 На сервере идут работы — всё заработает через 5 минут':L==='en'?'🛠 Server maintenance — back in about 5 minutes':'🛠 Serverda ishlar olib borilmoqda — 5 daqiqada ishga tushadi';
-  document.body.appendChild(b);
-}
 async function api(path,body,ms){
   const ac=window.AbortController?new AbortController():null, tm=ac&&ms?setTimeout(()=>ac.abort(),ms):0;
   let r;
   try{
     r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign(authBody(),body)),signal:ac?ac.signal:undefined})
       .finally(()=>{if(tm) clearTimeout(tm)});
-  }catch(e){ if(!(e&&e.name==='AbortError')&&navigator.onLine!==false) maintShow(true); throw e }
-  maintShow(r.status>=502&&r.status<=504);
+  }catch(e){ throw e }
   let d={}; try{d=await r.json()}catch(e){}
   return d;
 }
