@@ -2786,13 +2786,18 @@ function buildThemes(){
   }
   const rec=DZD.rec.map(k=>L.find(d=>d.k===k)).filter(d=>d&&!d.anim);
   const cur=L.find(d=>d.k===sel);
-  const top=(cur&&!DZD.rec.includes(sel)?[cur].concat(rec.slice(0,5)):rec.slice(0,6));
+  // 2026-12-15, egasi: Tavsiya boshida 2 ta animatsiyali dizayn
+  let top=dzWithAn(rec).slice(0,6);
+  if(cur&&!top.includes(cur)) top=[cur].concat(top.slice(0,5));
   const others=L.filter(d=>!top.includes(d)&&!d.anim).slice(0,4);
   $('themeGrid').innerHTML=`<div class="dz-lbl"><span>${dzt('rec')}</span><em>${dzt('ai')}</em></div>
     <div class="dz-grid">${top.map(dzCard).join('')}</div>
     <button type="button" class="dz-all" onclick="dzSheet(1)"><span class="st">${others.map(d=>`<img src="${d.p[0]}" alt="">`).join('')}</span>
       <span>${dzt('all',L.filter(d=>!d.anim).length)}</span><span class="go">›</span></button>`;
 }
+const DZ_ANTOP=['antun','ankorporativ'];
+function dzAnTop(){return DZ_ANTOP.map(k=>DZD.art.find(d=>d.k===k)).filter(Boolean)}
+function dzWithAn(l){return dzAnTop().concat(l.filter(d=>!DZ_ANTOP.includes('an'+d.k)))}
 function dzSheet(on){
   $('dzs').classList.toggle('on',!!on); $('dzsBg').classList.toggle('on',!!on);
   document.body.style.overflow=on?'hidden':'';
@@ -2808,7 +2813,7 @@ function dzRender(){
   $('dzChips').style.display=dzTab==='all'?'flex':'none';
   $('dzChips').innerHTML=chips.map(([k,n,f])=>`<button type="button" aria-pressed="${dzChip===k}" onclick="dzChip='${k}';dzRender()">${n}<i>${cnt(f)}</i></button>`).join('');
   let items, note='';
-  if(dzTab==='rec'){items=DZD.rec.map(k=>L.find(d=>d.k===k)).filter(Boolean); if(items.length<4) items=items.concat(L.filter(d=>d.nw&&!items.includes(d)).slice(0,6-items.length)); note=dzt('nRec')}
+  if(dzTab==='rec'){items=dzWithAn(DZD.rec.map(k=>L.find(d=>d.k===k)).filter(Boolean)); if(items.length<4) items=items.concat(L.filter(d=>d.nw&&!items.includes(d)).slice(0,6-items.length)); note=dzt('nRec')}
   else if(dzTab==='anim'){items=A.filter(d=>d.anim); note=dzt('nAnim')}
   else {const f=chips.find(c=>c[0]===dzChip)[2]; items=L.filter(f)}
   $('dzsBody').innerHTML=(note?`<div class="note">${note}</div>`:'')+`<div class="dz-grid g2">${items.map(dzCard).join('')}</div>`;
