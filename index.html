@@ -2117,10 +2117,10 @@ const LX=(()=>{
     const PMIN=pmin(); pages=Math.max(PMIN,Math.min(PMAX,Math.round(n/5)*5));
     const pct=v=>(v-PMIN)/(PMAX-PMIN)*100;
     $('lxRng').min=PMIN; $('lxRng').value=pages; $('lxFill').style.width=pct(pages)+'%';
-    $('lxBub').style.left=pct(pages)+'%'; $('lxBub').textContent=pages+' bet';
-    $('lxTicks').innerHTML=pmarks().map(m=>`<div class="rng-tick ${m<=pages?'on':''} ${m===pages?'cur':''}" style="left:${pct(m)}%"><b>${m}</b><i></i>${UNL?'':`<span class="xs" style="position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;opacity:.75${(m===5?gift():lfirst())?';color:#10B981;font-weight:800':''}">${lp(m)===0?'Tekin':lsum(lp(m))}</span>`}</div>`).join('');
+    $('lxBub').style.left=pct(pages)+'%'; $('lxBub').textContent=(pages===5?7:pages)+' bet';   // 2026-12-16: sinov ishi aslida ~7 bet
+    $('lxTicks').innerHTML=pmarks().map(m=>`<div class="rng-tick ${m<=pages?'on':''} ${m===pages?'cur':''}" style="left:${pct(m)}%"><b>${m===5?7:m}</b><i></i>${UNL?'':`<span class="xs" style="position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;opacity:.75${(m===5?gift():lfirst())?';color:#10B981;font-weight:800':''}">${lp(m)===0?'Tekin':lsum(lp(m))}</span>`}</div>`).join('');
     const fr=$('lxFree');
-    if(pages===5){ fr.hidden=UNL; fr.textContent=gift()?'🎁 Sovg‘a: 5 betlik sinov loyiha ishi siz uchun tekin':'🧪 5 betlik sinov loyiha ishi — 2 000 so‘m'; }
+    if(pages===5){ fr.hidden=UNL; fr.textContent=gift()?'🎁 Sovg‘a: 7 betlik sinov loyiha ishi siz uchun tekin':'🧪 7 betlik sinov loyiha ishi — 2 000 so‘m'; }
     else { fr.hidden=!lfirst(); fr.textContent=`🎁 Birinchi loyiha ishingizga −${SRV.lx_disc||50}% chegirma: ${lsum(LPRICE[pages])} emas, ${lsum(lp(pages))} so‘m`; }
     try{ if(!$('lx2').hidden) screen(2) }catch(e){}
   }
@@ -2198,7 +2198,7 @@ const LX=(()=>{
   return {open(){init(); if(SRV.lx_gift&&!UNL) setPages(5); screen(1); show('loyiha'); seen()}, go(){ $('lx2').hidden?makePlan():createAll() }, screen, setPages};
 })();
 function loyihaCard(){                           // 2026-12-05, egasi: hammaga, «YANGI» belgisi bilan (10 bet 6 000, 15 bet 8 000, 20 bet 10 000)
-  return `<button class="tool" onclick="LX.open()"><span class="tool-ic green">${IC.ish}</span><span><h2>Loyiha ishi</h2><p>7–11-sinf va litsey · ${SRV.lx5?'5':'10'}–20 bet</p></span><span class="go">${IC.arrow}</span><span class="tbadge">${SRV.lx_gift===true&&!UNL?(lang==='ru'?'🎁 5 СТР. БЕСПЛАТНО':'🎁 5 BET TEKIN'):SRV.lx_first===true&&!UNL?(lang==='ru'?'ПЕРВАЯ −50%':'BIRINCHISI −50%'):qzTexts().nw}</span></button>`;
+  return `<button class="tool" onclick="LX.open()"><span class="tool-ic green">${IC.ish}</span><span><h2>Loyiha ishi</h2><p>7–11-sinf va litsey · ${SRV.lx5?'7':'10'}–20 bet</p></span><span class="go">${IC.arrow}</span><span class="tbadge">${SRV.lx_gift===true&&!UNL?(lang==='ru'?'🎁 7 СТР. БЕСПЛАТНО':'🎁 7 BET TEKIN'):SRV.lx_first===true&&!UNL?(lang==='ru'?'ПЕРВАЯ −50%':'BIRINCHISI −50%'):qzTexts().nw}</span></button>`;
 }
 function ixCard(type,title,desc,ic,badge){        // mustaqil ish oynasidagi bo'limlar: 0 mustaqil ish, 1 referat, 2 kurs ishi, 3 maqola
   return `<button class="tool" onclick="IX.open(${type})"><span class="tool-ic ${ic}">${IC.ish}</span><span><h2>${title}</h2><p>${desc}</p></span><span class="go">${IC.arrow}</span>${badge?`<span class="tbadge">${badge}</span>`:''}</button>`;
