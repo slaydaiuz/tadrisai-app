@@ -2003,9 +2003,13 @@ const KPN=(()=>{
       <div class="kp-exp"><b>Snoska nima?</b> Matndagi fikr yonidagi kichik raqam<sup>¹</sup>, sahifa pastida esa u qaysi manbadan olingani.</div>
       <div class="kp-group">Adabiyotlar soni</div>
       <div class="kp-chips">${chip('lit',5,'5 ta')}${chip('lit',10,'10 ta')}${chip('lit',15,'15 ta')}</div>
+      ${tog('recent','Yangi adabiyotlar','kamida yarmi 2020-yildan keyingi nashrlar')}
       <div class="kp-group">Mazmun</div>
       ${tog('photos','Rasmlar','har bandga mavzuga mos 1 ta haqiqiy rasm')}
-      ${tog('tables','Jadvallar','tasnif va taqqoslash jadvali (1–2 ta)')}`;
+      ${tog('tables','Jadvallar','tasnif va taqqoslash jadvali (1–2 ta)')}
+      ${tog('examples','Misollar','formula va yechim, kod, she\'r misralari — mavzuga qarab')}
+      <div class="kp-group">Titul varaq</div>
+      ${tog('ministry','Vazirlik nomi','«O‘zbekiston Respublikasi Ta‘lim va ilm-fan vazirligi» yozuvi')}`;
   }
   function sumIsh(){
     const P=st.plan, o=st.opts, T=st.titul||{};
@@ -2014,14 +2018,15 @@ const KPN=(()=>{
     return `<div class="form-head"><div class="tool-ic">✅</div><div><h1>Hammasi to'g'rimi?</h1><p>Tasdiqlagach yozish boshlanadi</p></div></div>
       <div class="kp-sum"><div><span>Turi</span><b>${DN()} · ${st.size} bet</b></div><div><span>Reja</span><b>${P.sections.length} ta band</b></div>
         <div><span>Snoska</span><b>${o.sn?'bor (sahifa ostida)':'yo‘q'}</b></div><div><span>Adabiyotlar</span><b>${o.lit} ta</b></div>
-        <div><span>Rasmlar</span><b>${o.photos?'har bandga 1 ta':'yo‘q'}</b></div><div><span>Jadvallar</span><b>${o.tables?'bor':'yo‘q'}</b></div></div>
+        <div><span>Rasmlar</span><b>${o.photos?'har bandga 1 ta':'yo‘q'}</b></div><div><span>Jadvallar</span><b>${o.tables?'bor':'yo‘q'}</b></div>
+        <div><span>Misollar</span><b>${o.examples!==false?'bor':'yo‘q'}</b></div><div><span>Adabiyot yili</span><b>${o.recent!==false?'2020+ ko‘proq':'farqi yo‘q'}</b></div></div>
       <div class="kp-group">Reja</div><div class="kp-card" style="font-size:13px;line-height:1.55">${esc(P.intro||'Kirish')}<br>${P.sections.map((c,i)=>`<b>${i+1}. ${esc(c.title)}</b>`).join('<br>')}<br>${esc(P.concl||'Xulosa')}<br>Foydalanilgan adabiyotlar</div>
       <div class="kp-group">Titul varaq${miss?' <span style="color:#F59E0B">· ismingiz yozilmagan</span>':''}</div>
       <div class="kp-card">${f('student','Bajardi (ism-familiya)','Masalan: Aliyev Vali')}${f('university','Universitet','Masalan: TDIU')}${f('faculty','Fakultet','ixtiyoriy')}${f('group','Guruh','ixtiyoriy')}${f('teacher','Tekshirdi (o‘qituvchi)','ixtiyoriy')}</div>
       <div class="kp-group">Fayl tayyor bo'lgach o'zimiz tekshiramiz</div>
       <div class="kp-chk"><b>✓</b>Reja bandlari siz tasdiqlagandek</div><div class="kp-chk"><b>✓</b>Bet soni tanlaganingizdek</div>
       <div class="kp-chk"><b>✓</b>14 shrift, 1,5 interval, titul va reja</div>
-      <div class="kp-tip">Tayyor fayl 3–5 daqiqada botga keladi (Word va PDF).</div>`;
+      <div class="kp-tip">Tayyor fayl 1–2 daqiqada botga keladi (Word va PDF).</div>`;
   }
   // ---------- talablar
   function optsHtml(){
