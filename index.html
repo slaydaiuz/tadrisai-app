@@ -1999,7 +1999,8 @@ const KPN=(()=>{
     const tog=(k,a,b)=>`<button type="button" class="kp-tog" aria-pressed="${!!o[k]}" onclick="KPN.o('${k}',${!o[k]})"><span>${a}<i>${b}</i></span><span class="sw"></span></button>`;
     return `<div class="form-head"><div class="tool-ic">⚙️</div><div><h1>Talablaringiz</h1><p>Ustozingiz talabiga moslang</p></div></div>
       <div class="kp-group">Manbalar</div>
-      ${tog('sn','Snoskalar (sahifa osti izohi)','har betda matndagi fikr qaysi kitobdan olingani')}
+      <div class="kp-group" style="margin-top:4px">Snoskalar soni</div>
+      <div class="kp-chips">${chip('sn',0,'Snoskasiz')}${chip('sn',5,'~5 ta')}${chip('sn',10,'~10 ta')}${chip('sn',15,'~15 ta')}${chip('sn',20,'~20 ta')}</div>
       <div class="kp-exp"><b>Snoska nima?</b> Matndagi fikr yonidagi kichik raqam<sup>¹</sup>, sahifa pastida esa u qaysi manbadan olingani.</div>
       <div class="kp-group">Adabiyotlar soni</div>
       <div class="kp-chips">${chip('lit',5,'5 ta')}${chip('lit',10,'10 ta')}${chip('lit',15,'15 ta')}</div>
@@ -2017,7 +2018,7 @@ const KPN=(()=>{
     const miss=!String(T.student||'').trim();
     return `<div class="form-head"><div class="tool-ic">✅</div><div><h1>Hammasi to'g'rimi?</h1><p>Tasdiqlagach yozish boshlanadi</p></div></div>
       <div class="kp-sum"><div><span>Turi</span><b>${DN()} · ${st.size} bet</b></div><div><span>Reja</span><b>${P.sections.length} ta band</b></div>
-        <div><span>Snoska</span><b>${o.sn?'bor (sahifa ostida)':'yo‘q'}</b></div><div><span>Adabiyotlar</span><b>${o.lit} ta</b></div>
+        <div><span>Snoska</span><b>${o.sn?'~'+o.sn+' ta (sahifa ostida)':'yo‘q'}</b></div><div><span>Adabiyotlar</span><b>${o.lit} ta</b></div>
         <div><span>Rasmlar</span><b>${o.photos?'har bandga 1 ta':'yo‘q'}</b></div><div><span>Jadvallar</span><b>${o.tables?'bor':'yo‘q'}</b></div>
         <div><span>Misollar</span><b>${o.examples!==false?'bor':'yo‘q'}</b></div><div><span>Adabiyot yili</span><b>${o.recent!==false?'2020+ ko‘proq':'farqi yo‘q'}</b></div></div>
       <div class="kp-group">Reja</div><div class="kp-card" style="font-size:13px;line-height:1.55">${esc(P.intro||'Kirish')}<br>${P.sections.map((c,i)=>`<b>${i+1}. ${esc(c.title)}</b>`).join('<br>')}<br>${esc(P.concl||'Xulosa')}<br>Foydalanilgan adabiyotlar</div>
