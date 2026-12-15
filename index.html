@@ -4005,6 +4005,7 @@ if(WEB&&qs.get('prez')){const tp=qs.get('prez'); history.replaceState(null,'',lo
   document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{openForm('prez'); setTimeout(()=>{const f=$('fMav'); if(f){f.value=tp; f.dispatchEvent(new Event('input',{bubbles:true}))}},60)},300))}
 if(qs.get('screen')==='topup'&&!qs.get('w')){if(WEB&&WS) openTopup(0)} else if(qs.get('screen')==='invite'&&!qs.get('w')){if(WEB&&WS) openInvite()} else if(qs.get('screen')) show(qs.get('screen'));
 if(qs.get('form')) openForm(qs.get('form'));
+else if(qs.get('home')==='loyiha'){ try{LX.open()}catch(e){} }   // 2026-12-16, egasi: «ad_loyiha» havolasidan kelgan — to'g'ri Loyiha oynasi
 if(WEB&&WS&&/^\d+$/.test(qs.get('quizfile')||'')){const qf=+qs.get('quizfile'); history.replaceState(null,'',location.pathname);   // botdagi «Test tuzish · −30%»
   document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{try{QZ.startFromFile(qf)}catch(e){}},400))}
 </script>
