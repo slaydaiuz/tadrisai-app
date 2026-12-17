@@ -562,9 +562,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 #kplan .kp-bar>div{max-width:448px;margin:0 auto;display:grid;gap:8px}
 #kplan .kp-bar .cta{margin-top:0}
 #kplan .kp-link{font-size:13px;color:var(--muted);padding:4px;text-align:center}
-#kplan .kp-warn{padding:11px 13px;border-radius:var(--r-sm);background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.45);color:#FBBF24;font-size:13.5px;line-height:1.45;margin:-6px 0 14px}
-#kplan .kp-warn b{color:#FCD34D}
-#kplan .kp-warn button{margin-top:8px;display:block;width:100%;padding:9px;border-radius:10px;border:1px solid rgba(239,68,68,.5);background:rgba(239,68,68,.1);color:#F87171;font-weight:700;font-size:13.5px}
 #kplan .kp-cancel{width:100%;margin-top:16px;padding:12px;border-radius:var(--r-sm);border:1px solid rgba(239,68,68,.45);background:rgba(239,68,68,.08);color:#F87171;font-weight:700;font-size:14px}
 #kplan .kp-pad{height:150px}
 #loyiha .lx-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,var(--bg) 62%,transparent)}
@@ -1968,7 +1965,7 @@ const KPN=(()=>{
         <input class="kp-in" value="${esc(c.title)}" oninput="KPN.t(${i},-1,this.value)" aria-label="${R[i]} bob nomi">
         ${c.paras.map((x,j)=>`<div class="kp-par"><em>${i+1}.${j+1}</em><input class="kp-in" value="${esc(x.title)}" oninput="KPN.t(${i},${j},this.value)"><button type="button" class="kp-x" onclick="KPN.del(${i},${j})" aria-label="O'chirish">✕</button></div>`).join('')}
         ${c.paras.length<6?`<button type="button" class="kp-add" onclick="KPN.add(${i})">+ Paragraf qo'shish</button>`:''}</div>`).join('');
-    return `${st.price?`<div class="kp-paid">✅ To'landi · ${som(st.price)} so'm — rejani tekshiring</div>${KWON?KPWARN():''}`:''}
+    return `${st.price?`<div class="kp-paid">✅ To'landi · ${som(st.price)} so'm — rejani tekshiring</div>`:''}
       <div class="form-head"><div class="tool-ic">📋</div><div><h1>Reja</h1><p>Yoqmasa — o'zgartiring, keyin davom eting</p></div></div>
       ${mund}${seg}<div class="kp-group">Mundarija</div>
       <div class="kp-card kp-fix">Kirish<span>doim bo'ladi</span></div>${ch}
@@ -1976,10 +1973,6 @@ const KPN=(()=>{
       <div class="kp-hint">Har qatorni bosib o'zgartiring, ✕ bilan o'chiring. Qanday tasdiqlasangiz — aynan shunday yoziladi.</div>
       ${KWON?`<button type="button" class="kp-cancel" onclick="KPN.cancel()">✕ Bekor qilish — pul balansga qaytadi</button>`:`<button type="button" class="kp-link" style="width:100%;margin-top:14px" onclick="KPN.cancel()">Bekor qilish — pul balansga qaytadi</button>`}`;
   }
-
-  // 2026-12-17, egasi: pul yechilgani va bekor qilish yo'li — reja oynasining eng tepasida
-  function KPWARN(){ return `<div class="kp-warn">⚠️ <b>Pul yechildi.</b> Rejani tasdiqlang — faylingiz yoziladi. Tasdiqlamasangiz, 24 soatdan keyin shu reja bo'yicha o'zi yoziladi.
-      <button type="button" onclick="KPN.cancel()">✕ Kerak emas — bekor qilish (pul balansga qaytadi)</button></div>` }
 
   // ---------- 2026-12-15: mustaqil ish / referat — reja bandlari
   function planIsh(){
@@ -1993,7 +1986,7 @@ const KPN=(()=>{
         <div class="kp-hint" style="margin:8px 2px 4px">Bu bandda yoritiladi:</div>
         ${(c.points||[]).map((x,j)=>`<div class="kp-par"><em>•</em><input class="kp-in" value="${esc(x)}" oninput="KPN.ts(${i},${j},this.value)"><button type="button" class="kp-x" onclick="KPN.delp(${i},${j})" aria-label="O'chirish">✕</button></div>`).join('')}
         ${(c.points||[]).length<5?`<button type="button" class="kp-add" onclick="KPN.addp(${i})">+ Masala qo'shish</button>`:''}</div>`).join('');
-    return `${st.price?`<div class="kp-paid">✅ To'landi · ${som(st.price)} so'm — rejani tekshiring</div>${KWON?KPWARN():''}`:''}
+    return `${st.price?`<div class="kp-paid">✅ To'landi · ${som(st.price)} so'm — rejani tekshiring</div>`:''}
       <div class="form-head"><div class="tool-ic">📋</div><div><h1>Reja</h1><p>${DN()} · ${st.size} bet. Yoqmasa — o'zgartiring</p></div></div>
       ${ust}<div class="kp-group">Reja</div>
       <div class="kp-card kp-fix">${esc(P.intro||'Kirish')}<span>doim bo'ladi</span></div>${cards}
