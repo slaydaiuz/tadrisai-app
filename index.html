@@ -2326,12 +2326,12 @@ function renderHome(){
   if(R==='pupil'){                                  // 2026-12-02, egasi: Loyiha ishi — Maktab o'quvchisi bo'limida (hozircha faqat admin)
     h+=loyihaCard()+'</div>';
   }else if(R==='student'&&NEWUI()){
-    const adm=ixCard(2,t('kursT'),t('kursDesc'),'green',qzTexts().nw)+ixCard(3,t('maqT'),t('maqDesc'),'green','SINOV');
+    const adm=ixCard(2,t('kursT'),t('kursDesc'),'green')+ixCard(3,t('maqT'),t('maqDesc'),'green','SINOV');
     h+=tool('prez','prez',t('prez'),t('prezDesc2'))+ixCard(0,t('ish'),t('ishDesc'),'blue')+ixCard(1,t('refT'),t('refDesc'),'blue')+adm+`${isQuiz()?quizCard():''}</div>`;
   }else if(R==='student'){                          // oddiy foydalanuvchilar — avvalgi ko'rinish
     // 2026-12-03, egasi: Mustaqil ish va Referat alohida bo'limlar — hammaga; Kurs ishi, Maqola, O'quvchi (Loyiha ishi) — faqat adminlarga
-    // 2026-12-04, egasi: Kurs ishi hammaga ochildi, «YANGI» belgisi bilan
-    h+=tool('prez','prez',t('prez'),t('prezDesc'))+(ISH_LIVE||UNL?ixCard(0,t('ish'),t('ishDesc'),'blue')+ixCard(1,t('refT'),t('refDesc'),'blue')+ixCard(2,t('kursT'),t('kursDesc'),'green',qzTexts().nw)+`${isQuiz()?quizCard():''}</div>`:`<button class="tool" onclick="ishSoon()"><span class="tool-ic blue">${IC.ish}</span><span><h2>${t('ish')}</h2><p>${t('ishDesc')}</p></span><span class="soon">${t('soonTag')}</span></button></div>`);
+    // 2026-12-04, egasi: Kurs ishi hammaga ochildi; 2026-12-17, egasi: «YANGI» belgisi olib tashlandi
+    h+=tool('prez','prez',t('prez'),t('prezDesc'))+(ISH_LIVE||UNL?ixCard(0,t('ish'),t('ishDesc'),'blue')+ixCard(1,t('refT'),t('refDesc'),'blue')+ixCard(2,t('kursT'),t('kursDesc'),'green')+`${isQuiz()?quizCard():''}</div>`:`<button class="tool" onclick="ishSoon()"><span class="tool-ic blue">${IC.ish}</span><span><h2>${t('ish')}</h2><p>${t('ishDesc')}</p></span><span class="soon">${t('soonTag')}</span></button></div>`);
     const more=isQuiz()?crossRow():row('quiz',t('testS'),t('testSDesc'));
     if(more) h+=`<div class="sec-title">${t('more')}</div><div class="list">${more}</div>`;
   }else{
