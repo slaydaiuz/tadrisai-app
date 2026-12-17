@@ -562,6 +562,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 #kplan .kp-bar>div{max-width:448px;margin:0 auto;display:grid;gap:8px}
 #kplan .kp-bar .cta{margin-top:0}
 #kplan .kp-link{font-size:13px;color:var(--muted);padding:4px;text-align:center}
+#kpAsk{position:fixed;inset:0;z-index:9999;background:rgba(5,8,20,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+#kpAsk .box{width:100%;max-width:360px;background:var(--card,#161c33);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px 18px 16px;text-align:center}
+#kpAsk h3{margin:0 0 8px;font-size:18px}#kpAsk p{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.45}
+#kpAsk .row{display:flex;gap:10px}#kpAsk .row button{flex:1;padding:12px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:inherit}
+#kpAsk .row .yes{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.55);color:#F87171}
 #kplan .kp-cancel{width:100%;margin-top:16px;padding:12px;border-radius:var(--r-sm);border:1px solid rgba(239,68,68,.45);background:rgba(239,68,68,.08);color:#F87171;font-weight:700;font-size:14px}
 #kplan .kp-pad{height:150px}
 #loyiha .lx-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,var(--bg) 62%,transparent)}
@@ -1971,7 +1976,20 @@ const KPN=(()=>{
       <div class="kp-card kp-fix">Kirish<span>doim bo'ladi</span></div>${ch}
       <div class="kp-card kp-fix">Xulosa va takliflar<span>doim bo'ladi</span></div><div class="kp-card kp-fix">Foydalanilgan adabiyotlar<span>doim bo'ladi</span></div>
       <div class="kp-hint">Har qatorni bosib o'zgartiring, ✕ bilan o'chiring. Qanday tasdiqlasangiz — aynan shunday yoziladi.</div>
-      ${KWON?`<button type="button" class="kp-cancel" onclick="KPN.cancel()">✕ Bekor qilish — pul balansga qaytadi</button>`:`<button type="button" class="kp-link" style="width:100%;margin-top:14px" onclick="KPN.cancel()">Bekor qilish — pul balansga qaytadi</button>`}`;
+      ${KWON?`<button type="button" class="kp-cancel" onclick="KPN.cancel()">Bekor qilish</button>`:`<button type="button" class="kp-link" style="width:100%;margin-top:14px" onclick="KPN.cancel()">Bekor qilish — pul balansga qaytadi</button>`}`;
+  }
+
+  // 2026-12-17, egasi: bekor qilishdan oldin so'rash — «Ha» bossa bekor (bot xabar yuboradi), «Yo'q» — oyna davom etadi
+  function askCancel(){
+    const what=st.kind==='ish'?(st.dt==='referat'?'referatingiz':'mustaqil ishingiz'):'kurs ishingiz';
+    const m=document.createElement('div'); m.id='kpAsk';
+    m.innerHTML=`<div class="box" role="dialog" aria-modal="true"><h3>Rostan bekor qilasizmi?</h3>
+      <p>Bekor qilsangiz, ${what} yasalmaydi.${st.price?` ${String(som(st.price)).replace(/ /g,'\u00a0')}\u00a0so'm balansingizga qaytadi.`:''}</p>
+      <div class="row"><button type="button" class="no">Yo'q</button><button type="button" class="yes">Ha</button></div></div>`;
+    const close=()=>m.remove();
+    m.querySelector('.no').onclick=close; m.addEventListener('click',e=>{if(e.target===m) close()});
+    m.querySelector('.yes').onclick=()=>{close(); KPN.cancel(true)};
+    document.body.appendChild(m);
   }
 
   // ---------- 2026-12-15: mustaqil ish / referat — reja bandlari
@@ -1993,7 +2011,7 @@ const KPN=(()=>{
       ${n<6?`<button type="button" class="kp-add" style="width:100%" onclick="KPN.adds()">+ Reja bandi qo'shish (AI taklif qiladi)</button>`:''}
       <div class="kp-card kp-fix">${esc(P.concl||'Xulosa')}<span>doim bo'ladi</span></div><div class="kp-card kp-fix">Foydalanilgan adabiyotlar<span>doim bo'ladi</span></div>
       <div class="kp-hint">Har qatorni bosib o'zgartiring, ✕ bilan o'chiring. Qanday tasdiqlasangiz — aynan shunday yoziladi.</div>
-      ${KWON?`<button type="button" class="kp-cancel" onclick="KPN.cancel()">✕ Bekor qilish — pul balansga qaytadi</button>`:`<button type="button" class="kp-link" style="width:100%;margin-top:14px" onclick="KPN.cancel()">Bekor qilish — pul balansga qaytadi</button>`}`;
+      ${KWON?`<button type="button" class="kp-cancel" onclick="KPN.cancel()">Bekor qilish</button>`:`<button type="button" class="kp-link" style="width:100%;margin-top:14px" onclick="KPN.cancel()">Bekor qilish — pul balansga qaytadi</button>`}`;
   }
   function optsIsh(){
     const o=st.opts, d=st.def||{};
@@ -2163,8 +2181,9 @@ const KPN=(()=>{
       st.busy=false;
       if(d&&d.ok){ st.view='load'; st.mund=false; window.scrollTo(0,0); drawLoad(); poll() } else toast('⚠️',d&&d.error==='limit'?'Qayta tuzish imkoniyati tugagan':'Xatolik');
     },
-    async cancel(){
-      if(!confirm('Bekor qilinsinmi? To‘langan summa balansingizga qaytadi.')) return;
+    async cancel(sure){
+      if(KWON&&!sure){ askCancel(); return }       // 2026-12-17, egasi: o'z oynasi — «Rostan bekor qilasizmi?» Ha / Yo'q
+      if(!KWON&&!confirm('Bekor qilinsinmi? To‘langan summa balansingizga qaytadi.')) return;
       let d={}; try{d=await call({bosqich:'bekor',id:st.id},15000)}catch(e){}
       if(d&&d.ok){ if(typeof d.balance==='number'){BALANCE=d.balance; try{renderWallet()}catch(e){}} stopPoll(); toast('↩️','Bekor qilindi — pul balansda'); show('home') }
       else toast('⚠️','Xatolik');
