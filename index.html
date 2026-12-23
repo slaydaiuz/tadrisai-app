@@ -2315,6 +2315,9 @@ function loyihaCard(){                           // 2026-12-05, egasi: hammaga, 
 function ixCard(type,title,desc,ic,badge){        // mustaqil ish oynasidagi bo'limlar: 0 mustaqil ish, 1 referat, 2 kurs ishi, 3 maqola
   return `<button class="tool" onclick="IX.open(${type})"><span class="tool-ic ${ic}">${IC.ish}</span><span><h2>${title}</h2><p>${desc}</p></span><span class="go">${IC.arrow}</span>${badge?`<span class="tbadge">${badge}</span>`:''}</button>`;
 }
+function oqCard(){                              // 2026-12-23, egasi: o'qituvchilar bo'limi (/oqituvchi/) — hozircha faqat admin va yordamchi admin
+  return SRV.admin===true?`<button class="tool" onclick="location.href='/oqituvchi/'"><span class="tool-ic green">${IC.dars}</span><span><h2>Yangi oyna</h2><p>Dars ishlanmasi, 3D o'yinlar, jonli viktorina</p></span><span class="go">${IC.arrow}</span></button>`:'';
+}
 function renderHome(){
   $('hello').innerHTML=esc(t('hello'))+(userName?', <span class="nm">'+esc(userName)+'!</span>':'!');
   const R=roleOf();
@@ -2335,7 +2338,7 @@ function renderHome(){
     const more=isQuiz()?crossRow():row('quiz',t('testS'),t('testSDesc'));
     if(more) h+=`<div class="sec-title">${t('more')}</div><div class="list">${more}</div>`;
   }else{
-    h+=tool('prez','prez',t('prez'),t('prezDescT'))+`<button class="tool" onclick="soon()"><span class="tool-ic blue">${IC.dars}</span><span><h2>${t('dars')}</h2><p>${t('darsDesc')}</p></span><span class="soon">${t('soonTag')}</span></button>${isQuiz()?quizCard():''}</div>`;
+    h+=tool('prez','prez',t('prez'),t('prezDescT'))+oqCard()+`<button class="tool" onclick="soon()"><span class="tool-ic blue">${IC.dars}</span><span><h2>${t('dars')}</h2><p>${t('darsDesc')}</p></span><span class="soon">${t('soonTag')}</span></button>${isQuiz()?quizCard():''}</div>`;
     const more=isQuiz()?crossRow():row('test',t('testT'),t('testTDesc'));
     if(more) h+=`<div class="sec-title">${t('more')}</div><div class="list">${more}</div>`;
     h+=`<div class="site"><span class="row-ic" style="background:rgba(255,255,255,.18);color:#fff">${IC.grid}</span><span class="txt"><b>${t('site')}</b><i>${t('siteDesc')}</i></span><button class="btn" onclick="soon()">${t('siteBtn')}</button></div>`;
